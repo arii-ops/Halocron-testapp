@@ -1,0 +1,1262 @@
+import {
+  APPEARANCES,
+  CANTINA_DRINKS,
+  CANTINA_ENTERTAINMENT,
+  CANTINA_NOUNS,
+  CANTINA_PREFIXES,
+  CANTINA_RUMORS,
+  CANTINA_VIBES,
+  ENCOUNTER_OBJECTIVES,
+  FIRST_NAMES,
+  GALACTIC_REGIONS,
+  GOVERNMENTS,
+  JOB_HOOKS,
+  LAST_NAMES,
+  LOOT_CONSUMABLES,
+  LOOT_CONTAINERS,
+  LOOT_RELICS,
+  MANNERISMS,
+  MOTIVATIONS,
+  PLANET_BIOMES,
+  PLANET_COMPLICATIONS,
+  PLANET_EXPORTS,
+  PLANET_SYLLABLES_A,
+  PLANET_SYLLABLES_B,
+  SECRETS,
+  TERRAIN_TWISTS,
+} from './sw5eData';
+import {
+  SW5E_ARMOR,
+  SW5E_BACKGROUNDS,
+  SW5E_CLASSES,
+  SW5E_POWERS,
+  SW5E_SPECIES,
+  SW5E_WEAPONS,
+} from './sw5e/phbData';
+import { SCUM_STAT_BLOCKS } from './sw5e/scumData';
+import {
+  SHIELD_PROFILES,
+  SHIP_DEPLOYMENTS,
+  SHIP_NOUNS,
+  SHIP_PREFIXES,
+  SHIP_QUIRKS,
+  SHIP_SIZE_RULES,
+  STARSHIP_WEAPONS,
+  SHIP_MODIFICATIONS,
+} from './sw5e/starshipsData';
+import {
+  ARMOR_MATERIALS,
+  CYBERNETIC_AUGMENTATIONS,
+  DOWNTIME_ACTIVITIES,
+  ENHANCED_MODS,
+  ENHANCED_RARITIES,
+  type EnhancedRarity,
+} from './sw5e/wretchedData';
+import {
+  PARLEY_OR_ESCAPE_OPTIONS,
+  QUICK_LOOT_DROPS,
+  READ_ALOUD_OPENERS,
+  ROUND_ESCALATIONS,
+  SPACE_TRAVEL_EVENTS,
+  SURFACE_TRAVEL_EVENTS,
+} from './sw5e/travelEventsData';
+import {
+  FACTION_SHIP_FLAVOR,
+  LOOT_LOCK_CHECKS,
+  LOOT_ORIGINS,
+  NPC_PRESETS,
+  PLANET_ARRIVAL_OPENERS,
+  UNIFIED_FACTIONS,
+} from './sw5e/playabilityData';
+import type { AbilityScores, EncounterEnemy, GeneratedPayload, GeneratorCategory } from '../types';
+
+function pick<T>(arr: readonly T[]): T {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+function pickMany<T>(arr: readonly T[], count: number): T[] {
+  const pool = [...arr];
+  const out: T[] = [];
+  while (out.length < count && pool.length > 0) {
+    const idx = Math.floor(Math.random() * pool.length);
+    out.push(pool.splice(idx, 1)[0]);
+  }
+  return out;
+}
+
+function randInt(min: number, max: number): number {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+export function formatMod(score: number): string {
+  const mod = Math.floor((score - 10) / 2);
+  return mod >= 0 ? `+${mod}` : `${mod}`;
+}
+
+export interface GeneratorOptions {
+  // NPC
+  npcStyle: 'phb' | 'scum';
+  npcPreset: string; // 'none' or NPC_PRESETS[i].id
+  npcSpecies: string; // 'Any' or species name
+  npcClass: string; // 'Any' or class name
+  npcTier: 'any' | 'low' | 'mid' | 'high';
+  npcFaction: string;
+  // Planet
+  planetRegion: string;
+  planetBiome: string;
+  planetFaction: string;
+  // Loot
+  lootCategory: 'any' | 'weapon' | 'armor' | 'cybernetic' | 'chassis';
+  lootRarity: 'any' | EnhancedRarity;
+  lootOrigin: string;
+  lootMaterial: string;
+  lootTier: 'tier1' | 'tier2' | 'tier3';
+  lootIncludeRelic: boolean;
+  // Encounter
+  partySize: number;
+  partyLevel: number;
+  encounterMode: 'combat' | 'space' | 'travel';
+  encounterDifficulty: 'easy' | 'medium' | 'hard' | 'deadly';
+  encounterEnv: string;
+  spaceEnv: string;
+  // Starship
+  shipFaction: string;
+  shipSize: string;
+  shipShieldType: string;
+  // Power
+  powerTradition: 'any' | 'Force' | 'Tech';
+  powerAlignment: 'any' | 'Light' | 'Dark' | 'Universal';
+  powerLevelBand: 'any' | '0' | 'low' | 'mid' | 'high';
+  powerDamageType: string;
+  // Downtime
+  downtimeActivity: string;
+  downtimeFaction: string;
+  downtimeRisk: 'low' | 'mid' | 'high';
+  // Cantina
+  cantinaVibe: string;
+  cantinaFaction: string;
+}
+
+export const DEFAULT_OPTIONS: GeneratorOptions = {
+  npcStyle: 'phb',
+  npcPreset: 'none',
+  npcSpecies: 'Any',
+  npcClass: 'Any',
+  npcTier: 'any',
+  npcFaction: 'Any',
+  planetRegion: 'Any',
+  planetBiome: 'Any',
+  planetFaction: 'Any',
+  lootCategory: 'any',
+  lootRarity: 'any',
+  lootOrigin: 'Any',
+  lootMaterial: 'Any',
+  lootTier: 'tier1',
+  lootIncludeRelic: true,
+  partySize: 4,
+  partyLevel: 3,
+  encounterMode: 'combat',
+  encounterDifficulty: 'medium',
+  encounterEnv: 'Spaceport',
+  spaceEnv: 'Any',
+  shipFaction: 'Any',
+  shipSize: 'Any',
+  shipShieldType: 'Any',
+  powerTradition: 'any',
+  powerAlignment: 'any',
+  powerLevelBand: 'any',
+  powerDamageType: 'Any',
+  downtimeActivity: 'Any',
+  downtimeFaction: 'Any',
+  downtimeRisk: 'mid',
+  cantinaVibe: 'Any',
+  cantinaFaction: 'Any',
+};
+
+const CR_TABLE: { cr: string; xp: number; hpMult: number; acBase: number; prof: number }[] = [
+  { cr: '1/4', xp: 50, hpMult: 12, acBase: 12, prof: 2 },
+  { cr: '1/2', xp: 100, hpMult: 20, acBase: 12, prof: 2 },
+  { cr: '1', xp: 200, hpMult: 30, acBase: 13, prof: 2 },
+  { cr: '2', xp: 450, hpMult: 44, acBase: 14, prof: 2 },
+  { cr: '3', xp: 700, hpMult: 58, acBase: 14, prof: 2 },
+  { cr: '4', xp: 1100, hpMult: 74, acBase: 15, prof: 2 },
+  { cr: '5', xp: 1800, hpMult: 92, acBase: 16, prof: 3 },
+  { cr: '7', xp: 2900, hpMult: 124, acBase: 16, prof: 3 },
+];
+
+export function generateNpc(opts: GeneratorOptions): GeneratedPayload {
+  // Hard-set Preset Template (Stormtrooper, Clone Trooper, Jedi Knight, etc.)
+  if (opts.npcPreset !== 'none') {
+    const preset = NPC_PRESETS.find((p) => p.id === opts.npcPreset);
+    if (preset) {
+      const callsign =
+        preset.id === 'clone-trooper' || preset.id === 'clone-commander'
+          ? `CT-${randInt(1040, 9980)} "${pick(['Echo', 'Ridge', 'Sledge', 'Kix', 'Voss', 'Arc', 'Bolt', 'Rook', 'Grit', 'Ash'])}"`
+          : preset.id === 'stormtrooper' || preset.id === 'scout-trooper'
+            ? `TK-${randInt(102, 989)} (${pick(FIRST_NAMES)} ${pick(LAST_NAMES)})`
+            : preset.id === 'battle-droid-b2'
+              ? `B2-${randInt(10, 99)}${pick(['A', 'X', 'K', 'V'])}`
+              : `${pick(FIRST_NAMES)} ${pick(LAST_NAMES)}`;
+
+      const speciesName = opts.npcSpecies !== 'Any' ? opts.npcSpecies : preset.defaultSpecies;
+      const faction = opts.npcFaction !== 'Any' ? opts.npcFaction : preset.defaultFaction;
+      const hpVar = Math.max(8, preset.hp + randInt(-2, 4));
+      const secret = pick(SECRETS);
+      const quirk = pick(MANNERISMS);
+
+      const traitRows = [
+        { label: 'Armor / Hit Dice', value: `${preset.ac} (${preset.armorNote}) · ${preset.hitDice}` },
+        { label: 'Saving Throws', value: preset.saves },
+        { label: 'Skills', value: preset.skills },
+        { label: 'Senses', value: preset.senses },
+        { label: 'Languages', value: preset.languages },
+      ];
+
+      const markdown = [
+        `### ${callsign}`,
+        `*${speciesName} ${preset.label} · ${faction}*`,
+        '',
+        `- **AC** ${preset.ac} (${preset.armorNote}) | **HP** ${hpVar} (${preset.hitDice}) | **Speed** ${preset.speed} | **CR** ${preset.cr} (${preset.xp} XP)`,
+        `- **Abilities:** STR ${preset.abilities.str} (${formatMod(preset.abilities.str)}), DEX ${preset.abilities.dex} (${formatMod(preset.abilities.dex)}), CON ${preset.abilities.con} (${formatMod(preset.abilities.con)}), INT ${preset.abilities.int} (${formatMod(preset.abilities.int)}), WIS ${preset.abilities.wis} (${formatMod(preset.abilities.wis)}), CHA ${preset.abilities.cha} (${formatMod(preset.abilities.cha)})`,
+        ...traitRows.map((r) => `- **${r.label}:** ${r.value}`),
+        ...preset.actions.map((a) => `- **${a.name}:** ${a.detail}`),
+        `- **Gear:** ${preset.gear.join(', ')}`,
+      ].join('\n');
+
+      return {
+        title: callsign,
+        subtitle: `${speciesName} ${preset.label} · ${faction}`,
+        category: 'npc',
+        sourceBook: preset.defaultFaction === 'Galactic Empire' || preset.defaultFaction === 'CIS / Separatists' ? 'Scum & Villainy' : "Player's Handbook",
+        summary: `${preset.role}. ${quirk}.`,
+        meta: [`CR ${preset.cr} (${preset.xp} XP)`, preset.creatureType, speciesName],
+        stats: [
+          { label: 'AC', value: String(preset.ac) },
+          { label: 'HP', value: String(hpVar) },
+          { label: 'Speed', value: preset.speed.split(',')[0] },
+          { label: 'CR', value: preset.cr },
+        ],
+        abilities: preset.abilities,
+        traitRows,
+        actionRows: preset.actions,
+        enemies: [
+          {
+            name: `${preset.label} (${callsign.split(' (')[0]})`,
+            count: 1,
+            cr: preset.cr,
+            xpEach: preset.xp,
+            ac: preset.ac,
+            hp: hpVar,
+            role: preset.role,
+            signatureAction: preset.actions[0] ? `${preset.actions[0].name}: ${preset.actions[0].detail}` : '',
+          },
+        ],
+        sections: [
+          { heading: 'Preset Traits', items: preset.traits },
+          { heading: 'Equipped Loadout', items: preset.gear },
+          { heading: 'GM Hook / Secret', body: secret },
+        ],
+        markdown,
+      };
+    }
+  }
+
+  // Scum & Villainy Stat Block
+  if (opts.npcStyle === 'scum') {
+    const pool = SCUM_STAT_BLOCKS.filter((m) => {
+      if (opts.npcTier === 'low') return m.crNum <= 1;
+      if (opts.npcTier === 'mid') return m.crNum >= 2 && m.crNum <= 3;
+      if (opts.npcTier === 'high') return m.crNum >= 5;
+      return true;
+    });
+    const m = pick(pool.length > 0 ? pool : SCUM_STAT_BLOCKS);
+    const alias = `${pick(FIRST_NAMES)} ${pick(LAST_NAMES)}`;
+    const faction = opts.npcFaction !== 'Any' ? opts.npcFaction : pick(UNIFIED_FACTIONS);
+    const chosenSpecies = opts.npcSpecies !== 'Any' ? opts.npcSpecies : m.creatureType;
+
+    const traitRows = [
+      { label: 'Armor / Hit Dice', value: `${m.ac} (${m.armorNote}) · ${m.hitDice}` },
+      ...(m.saves ? [{ label: 'Saving Throws', value: m.saves }] : []),
+      ...(m.skills ? [{ label: 'Skills', value: m.skills }] : []),
+      ...(m.resistances ? [{ label: 'Resistances', value: m.resistances }] : []),
+      ...(m.immunities ? [{ label: 'Immunities', value: m.immunities }] : []),
+      ...(m.vulnerabilities ? [{ label: 'Vulnerabilities', value: m.vulnerabilities }] : []),
+      { label: 'Senses', value: m.senses },
+      { label: 'Languages', value: m.languages },
+    ];
+
+    const markdown = [
+      `### ${m.name} ("${alias}")`,
+      `*${m.size} ${chosenSpecies}, ${m.alignment} · ${faction} · Scum & Villainy*`,
+      '',
+      `- **AC** ${m.ac} (${m.armorNote}) | **HP** ${m.hp} (${m.hitDice}) | **Speed** ${m.speed} | **CR** ${m.cr} (${m.xp.toLocaleString()} XP)`,
+      `- **Abilities:** STR ${m.abilities.str} (${formatMod(m.abilities.str)}), DEX ${m.abilities.dex} (${formatMod(m.abilities.dex)}), CON ${m.abilities.con} (${formatMod(m.abilities.con)}), INT ${m.abilities.int} (${formatMod(m.abilities.int)}), WIS ${m.abilities.wis} (${formatMod(m.abilities.wis)}), CHA ${m.abilities.cha} (${formatMod(m.abilities.cha)})`,
+      ...traitRows.map((r) => `- **${r.label}:** ${r.value}`),
+      '',
+      ...m.actions.map((a) => `- **${a.name}:** ${a.detail}`),
+    ].join('\n');
+
+    return {
+      title: `${m.name} — ${alias}`,
+      subtitle: `${m.size} ${chosenSpecies} · ${m.role} · ${faction}`,
+      category: 'npc',
+      sourceBook: 'Scum & Villainy',
+      summary: `${pick(APPEARANCES)}. ${pick(MANNERISMS)}.`,
+      meta: [`CR ${m.cr} (${m.xp.toLocaleString()} XP)`, m.alignment, m.environments.join(', ')],
+      stats: [
+        { label: 'AC', value: `${m.ac}` },
+        { label: 'HP', value: `${m.hp}` },
+        { label: 'Speed', value: m.speed.split(',')[0] },
+        { label: 'CR', value: m.cr },
+      ],
+      abilities: m.abilities,
+      traitRows,
+      actionRows: m.actions,
+      enemies: [
+        {
+          name: `${m.name} (${alias})`,
+          count: 1,
+          cr: m.cr,
+          xpEach: m.xp,
+          ac: m.ac,
+          hp: m.hp,
+          role: m.role,
+          signatureAction: m.actions[0] ? `${m.actions[0].name}: ${m.actions[0].detail}` : '',
+        },
+      ],
+      sections: [
+        { heading: 'Special Traits', items: m.traits.map((t) => `${t.name}: ${t.detail}`) },
+        { heading: 'Motivation & Secret', body: `${pick(MOTIVATIONS)}. Secret: ${pick(SECRETS)}.` },
+      ],
+      markdown,
+    };
+  }
+
+  // Player's Handbook Archetype NPC (hard-set Species, Class, Faction supported!)
+  const name = `${pick(FIRST_NAMES)} ${pick(LAST_NAMES)}`;
+  const species =
+    opts.npcSpecies !== 'Any'
+      ? SW5E_SPECIES.find((s) => s.name === opts.npcSpecies) ?? pick(SW5E_SPECIES)
+      : pick(SW5E_SPECIES);
+  const cls =
+    opts.npcClass !== 'Any'
+      ? SW5E_CLASSES.find((c) => c.name === opts.npcClass) ?? pick(SW5E_CLASSES)
+      : pick(SW5E_CLASSES);
+  const archetype = pick(cls.archetypes);
+  const bg = pick(SW5E_BACKGROUNDS);
+  const faction = opts.npcFaction !== 'Any' ? opts.npcFaction : pick(UNIFIED_FACTIONS);
+  const weapon = pick(SW5E_WEAPONS);
+  const armor = pick(SW5E_ARMOR.filter((a) => a.category !== 'Shield'));
+
+  const crPool =
+    opts.npcTier === 'low'
+      ? CR_TABLE.slice(0, 3)
+      : opts.npcTier === 'mid'
+        ? CR_TABLE.slice(3, 5)
+        : opts.npcTier === 'high'
+          ? CR_TABLE.slice(5)
+          : CR_TABLE.slice(0, 6);
+
+  const crEntry = pick(crPool);
+  const abilities: AbilityScores = {
+    str: randInt(9, 15),
+    dex: randInt(10, 16),
+    con: randInt(10, 15),
+    int: randInt(9, 16),
+    wis: randInt(10, 15),
+    cha: randInt(9, 16),
+  };
+  abilities[cls.primary] = Math.min(18, abilities[cls.primary] + 2);
+
+  const ac = Math.max(crEntry.acBase, 10 + Math.floor((abilities.dex - 10) / 2) + 2);
+  const hp = Math.max(12, crEntry.hpMult + randInt(-4, 10));
+  const hitDiceCount = Math.max(2, Math.round(hp / (cls.hitDie / 2 + 1)));
+  const atkMod =
+    crEntry.prof +
+    Math.floor(
+      ((weapon.properties.includes('Finesse')
+        ? Math.max(abilities.str, abilities.dex)
+        : weapon.family.includes('Blaster')
+          ? abilities.dex
+          : abilities.str) -
+        10) /
+        2
+    );
+  const saveDc = 8 + crEntry.prof + Math.floor((abilities[cls.primary] - 10) / 2);
+  const passivePerc = 10 + Math.floor((abilities.wis - 10) / 2) + crEntry.prof;
+  const credits = randInt(40, 220) * Math.max(1, Math.round(crEntry.xp / 250));
+
+  const powersPool = cls.casting.startsWith('Force')
+    ? pickMany(SW5E_POWERS.filter((p) => p.tradition === 'Force' && p.level <= 3), 3)
+    : cls.casting.startsWith('Tech')
+      ? pickMany(SW5E_POWERS.filter((p) => p.tradition === 'Tech' && p.level <= 3), 3)
+      : [];
+
+  const traitRows = [
+    { label: 'Species ASI & Vision', value: `${species.asi} · ${species.vision}` },
+    { label: 'Saving Throws', value: cls.saves },
+    { label: 'Background Skills', value: `${bg.name}: ${bg.skills}` },
+    { label: 'Languages', value: species.languages },
+    { label: 'Armor / Hit Dice', value: `${armor.name} (${armor.acFormula}) · ${hitDiceCount}d${cls.hitDie}` },
+    ...(powersPool.length > 0
+      ? [{ label: `${cls.casting} (DC ${saveDc})`, value: powersPool.map((p) => `${p.name} (${p.level === 0 ? 'At-Will' : `Lv ${p.level}`})`).join(', ') }]
+      : []),
+  ];
+
+  const actionRows = [
+    {
+      name: weapon.name,
+      tag: weapon.damageType,
+      detail: `+${atkMod} to hit, ${weapon.damage}${formatMod(abilities[cls.primary])} ${weapon.damageType.toLowerCase()} damage. Properties: ${weapon.properties.join(', ')}.`,
+    },
+    ...(powersPool[0]
+      ? [{ name: powersPool[0].name, tag: powersPool[0].tradition, detail: `DC ${saveDc} · ${powersPool[0].summary}` }]
+      : []),
+  ];
+
+  const title = name;
+  const subtitle = `${species.name} ${cls.name} (${archetype}) · ${faction}`;
+  const summary = `${bg.name} turned ${cls.role.toLowerCase()}. ${pick(MOTIVATIONS)}`;
+
+  const markdown = [
+    `### ${title}`,
+    `*${subtitle} · Player's Handbook*`,
+    '',
+    `- **AC** ${ac} (${armor.name}) | **HP** ${hp} (${hitDiceCount}d${cls.hitDie}) | **Speed** ${species.speed} | **CR** ${crEntry.cr} (${crEntry.xp.toLocaleString()} XP)`,
+    `- **Abilities:** STR ${abilities.str} (${formatMod(abilities.str)}), DEX ${abilities.dex} (${formatMod(abilities.dex)}), CON ${abilities.con} (${formatMod(abilities.con)}), INT ${abilities.int} (${formatMod(abilities.int)}), WIS ${abilities.wis} (${formatMod(abilities.wis)}), CHA ${abilities.cha} (${formatMod(abilities.cha)})`,
+    ...traitRows.map((r) => `- **${r.label}:** ${r.value}`),
+    '',
+    ...actionRows.map((a) => `- **${a.name}:** ${a.detail}`),
+    `- **Secret:** ${pick(SECRETS)}`,
+    `- **Credits:** ${credits.toLocaleString()} cr`,
+  ].join('\n');
+
+  return {
+    title,
+    subtitle,
+    category: 'npc',
+    sourceBook: "Player's Handbook",
+    summary,
+    meta: [`${species.size} ${species.name}`, `CR ${crEntry.cr} (${crEntry.xp.toLocaleString()} XP)`, bg.name],
+    propertyTags: weapon.properties.slice(0, 4),
+    stats: [
+      { label: 'AC', value: String(ac) },
+      { label: 'HP', value: String(hp) },
+      { label: 'Speed', value: species.speed.split(',')[0] },
+      { label: 'Passive Perc.', value: String(passivePerc) },
+    ],
+    abilities,
+    traitRows,
+    actionRows,
+    enemies: [
+      {
+        name: title,
+        count: 1,
+        cr: crEntry.cr,
+        xpEach: crEntry.xp,
+        ac,
+        hp,
+        role: cls.role,
+        signatureAction: actionRows[0] ? `${actionRows[0].name}: ${actionRows[0].detail}` : '',
+      },
+    ],
+    sections: [
+      { heading: 'Species Traits', items: species.traits },
+      { heading: 'Background & Voice', body: `${bg.feature} Trait: ${bg.trait} Ideal: ${bg.ideal} Flaw: ${bg.flaw}` },
+      { heading: 'Appearance & Secret', body: `${pick(APPEARANCES)}. ${pick(MANNERISMS)}. Secret: ${pick(SECRETS)}` },
+      { heading: 'Equipped Loadout', items: [`${weapon.name} (${weapon.damage} ${weapon.damageType})`, `${armor.name} (${armor.acFormula})`, `${credits.toLocaleString()} credits`] },
+    ],
+    markdown,
+  };
+}
+
+export function generatePlanet(opts: GeneratorOptions): GeneratedPayload {
+  const name = `${pick(PLANET_SYLLABLES_A)}${pick(PLANET_SYLLABLES_B)}-${randInt(2, 9)}${pick(['', '', ' Prime', ' IV', ' Station'])}`.trim();
+  const region = opts.planetRegion !== 'Any' ? opts.planetRegion : pick(GALACTIC_REGIONS);
+  const biome =
+    opts.planetBiome !== 'Any'
+      ? PLANET_BIOMES.find((b) => b.name === opts.planetBiome) ?? pick(PLANET_BIOMES)
+      : pick(PLANET_BIOMES);
+  const controllingFaction = opts.planetFaction !== 'Any' ? opts.planetFaction : pick(UNIFIED_FACTIONS);
+  const gov = pick(GOVERNMENTS);
+  const exports = pickMany(PLANET_EXPORTS, 2);
+  const complication = pick(PLANET_COMPLICATIONS);
+  const arrival = pick(PLANET_ARRIVAL_OPENERS);
+  const popSizes = ['Outpost (~1,200)', 'Frontier Town (18,000)', 'Mid-sized Colony (420,000)', 'Major Hub (12M)', 'Dense World (4.8B)'];
+  const atmoTypes = ['Type I (Breathable)', 'Type II (Mask Advised)', 'Type I (Thin / High Altitude)', 'Type III (Filter Required)'];
+  const gravityValues = ['0.85 G', '0.94 G', '1.0 G', '1.12 G', '1.25 G'];
+  const dayLen = `${randInt(16, 42)} standard hrs`;
+  const pop = pick(popSizes);
+  const atmo = pick(atmoTypes);
+  const gravity = pick(gravityValues);
+  const starportClass = pick(['Standard (Full Repair)', 'Limited (Fuel & Basic Parts)', 'Imperial Dock (Heavy Fees)', 'Landing Field Only']);
+  const dockFee = `${randInt(25, 250)} cr/day`;
+  const bribeDc = `DC ${randInt(12, 16)}`;
+
+  const subtitle = `${region} · ${biome.name} · ${controllingFaction}`;
+  const summary = `${arrival}`;
+
+  const traitRows = [
+    { label: 'Controlling Faction', value: `${controllingFaction} (${gov})` },
+    { label: 'Climate', value: biome.climate },
+    { label: 'Starport & Dock Fee', value: `${starportClass} · ${dockFee}` },
+    { label: 'Local Law / Bribe Check', value: `${bribeDc} Persuasion / Deception (customs sweep)` },
+    { label: 'Atmosphere & Population', value: `${atmo} · ${pop}` },
+  ];
+
+  const markdown = [
+    `### ${name}`,
+    `*${subtitle}*`,
+    '',
+    `> ${arrival}`,
+    '',
+    ...traitRows.map((r) => `- **${r.label}:** ${r.value}`),
+    `- **Exports:** ${exports.join(', ')}`,
+    `- **Hazard:** ${biome.hazard}`,
+    `- **Active Complication:** ${complication}`,
+  ].join('\n');
+
+  return {
+    title: name,
+    subtitle,
+    category: 'planet',
+    sourceBook: 'Wretched Hives',
+    summary,
+    meta: [atmo, starportClass, `Gravity ${gravity}`],
+    stats: [
+      { label: 'Population', value: pop.split(' ')[0] },
+      { label: 'Day Cycle', value: dayLen },
+      { label: 'Dock Fee', value: dockFee.split('/')[0] },
+      { label: 'Bribe DC', value: bribeDc },
+    ],
+    traitRows,
+    sections: [
+      { heading: 'Trade & Exports', items: exports },
+      { heading: 'Environmental Hazard', body: biome.hazard },
+      { heading: 'Active Complication', body: complication },
+      { heading: 'Dockyard Lead', body: `Contact ${pick(FIRST_NAMES)} ${pick(LAST_NAMES)} (${pick(SW5E_SPECIES).name}) at Berth ${randInt(2, 14)} for off-book fuel or parts.` },
+    ],
+    markdown,
+  };
+}
+
+export function generateLoot(opts: GeneratorOptions): GeneratedPayload {
+  const tierMult = opts.lootTier === 'tier1' ? 1 : opts.lootTier === 'tier2' ? 3 : 8;
+  const credits = randInt(120, 480) * tierMult;
+  const container = pick(LOOT_CONTAINERS);
+  const lockCheck = pick(LOOT_LOCK_CHECKS);
+  const originKey = opts.lootOrigin !== 'Any' ? opts.lootOrigin : pick(Object.keys(LOOT_ORIGINS).filter((k) => k !== 'Any'));
+  const originNote = LOOT_ORIGINS[originKey] ?? LOOT_ORIGINS.Any;
+  const consumables = pickMany(LOOT_CONSUMABLES, randInt(2, 3));
+  const relic = opts.lootIncludeRelic && (opts.lootTier !== 'tier1' || Math.random() > 0.35) ? pick(LOOT_RELICS) : null;
+
+  const allowedRarities =
+    opts.lootRarity !== 'any'
+      ? ENHANCED_RARITIES.filter((r) => r.rarity === opts.lootRarity)
+      : opts.lootTier === 'tier1'
+        ? ENHANCED_RARITIES.slice(0, 3)
+        : opts.lootTier === 'tier2'
+          ? ENHANCED_RARITIES.slice(1, 5)
+          : ENHANCED_RARITIES.slice(2);
+  const rarityRule = pick(allowedRarities);
+
+  const chosenType =
+    opts.lootCategory !== 'any'
+      ? opts.lootCategory
+      : pick(['weapon', 'armor', 'cybernetic', 'chassis'] as const);
+
+  if (chosenType === 'cybernetic') {
+    const cyb = pick(CYBERNETIC_AUGMENTATIONS);
+    const totalEst = credits + cyb.cost;
+    const markdown = [
+      `### ${cyb.name} (${originKey})`,
+      `*${cyb.rarity} ${cyb.slot} Cybernetic · Wretched Hives*`,
+      '',
+      `- **Credits:** ${credits.toLocaleString()} cr | **Implant Value:** ${cyb.cost.toLocaleString()} cr`,
+      `- **Origin:** ${originKey} — ${originNote}`,
+      `- **Container Lock:** ${lockCheck}`,
+      `- **Install Time:** ${cyb.installTime} (Biotech's Tools; max implants = CON mod, min 1)`,
+      `- **Effect:** ${cyb.effect}`,
+      `- **Consumables:** ${consumables.join('; ')}`,
+      relic ? `- **Plot Item:** ${relic}` : '',
+    ].filter(Boolean).join('\n');
+
+    return {
+      title: `${cyb.name} Cache`,
+      subtitle: `${cyb.rarity} ${cyb.slot} Cybernetic · ${originKey}`,
+      category: 'loot',
+      sourceBook: 'Wretched Hives',
+      summary: `Recovered in a ${container.toLowerCase()}. ${cyb.effect}`,
+      meta: [cyb.rarity, `${cyb.slot} slot`, `Install ${cyb.installTime}`],
+      propertyTags: ['Biotech Tools', 'CON Mod Limit', originKey],
+      stats: [
+        { label: 'Credits', value: `${credits.toLocaleString()} cr` },
+        { label: 'Implant Value', value: `${cyb.cost.toLocaleString()} cr` },
+        { label: 'Install Time', value: cyb.installTime },
+        { label: 'Total Est.', value: `${totalEst.toLocaleString()} cr` },
+      ],
+      traitRows: [
+        { label: 'Origin / Provenance', value: `${originKey} — ${originNote}` },
+        { label: 'Container Security', value: lockCheck },
+        { label: 'Implant Slot', value: cyb.slot },
+      ],
+      sections: [
+        { heading: 'Augmentation Rules', body: cyb.effect },
+        { heading: 'Consumables & Salvage', items: consumables },
+        ...(relic ? [{ heading: 'Notable Relic / Clue', body: relic }] : []),
+      ],
+      markdown,
+    };
+  }
+
+  if (chosenType === 'armor') {
+    const armor = pick(SW5E_ARMOR);
+    const material =
+      opts.lootMaterial !== 'Any'
+        ? ARMOR_MATERIALS.find((m) => m.name === opts.lootMaterial) ?? pick(ARMOR_MATERIALS)
+        : pick(ARMOR_MATERIALS);
+    const mod = pick(ENHANCED_MODS.filter((m) => m.slot === 'Armor' || m.slot === 'Universal Augment'));
+    const estValue = Math.round(armor.cost * material.costMult);
+    const propTags = [...armor.properties.filter((p) => p !== 'None'), material.property];
+
+    const markdown = [
+      `### ${material.name} ${armor.name} (${originKey})`,
+      `*${rarityRule.rarity} ${armor.category} · Wretched Hives*`,
+      '',
+      `- **AC:** ${armor.acFormula} | **Augment Slots:** ${rarityRule.augmentSlots} | **Value:** ${estValue.toLocaleString()} cr`,
+      `- **Material:** ${material.name} (${material.property}) — ${material.effect}`,
+      `- **Origin:** ${originKey} — ${originNote}`,
+      `- **Container Lock:** ${lockCheck}`,
+      `- **Installed Mod:** ${mod.name} — ${mod.effect}`,
+      `- **Credits:** ${credits.toLocaleString()} cr`,
+    ].join('\n');
+
+    return {
+      title: `${material.name} ${armor.name} Cache`,
+      subtitle: `${rarityRule.rarity} ${armor.category} · ${originKey}`,
+      category: 'loot',
+      sourceBook: 'Wretched Hives',
+      summary: `Found inside a ${container.toLowerCase()}. Features ${rarityRule.augmentSlots} augment slot${rarityRule.augmentSlots === 1 ? '' : 's'} by rarity.`,
+      meta: [rarityRule.rarity, `Level ${rarityRule.minLevel}+`, `${rarityRule.augmentSlots} augment slots`],
+      propertyTags: propTags,
+      stats: [
+        { label: 'AC', value: armor.acFormula },
+        { label: 'Augment Slots', value: String(rarityRule.augmentSlots) },
+        { label: 'Item Value', value: `${estValue.toLocaleString()} cr` },
+        { label: 'Credits', value: `${credits.toLocaleString()} cr` },
+      ],
+      traitRows: [
+        { label: 'Origin / Provenance', value: `${originKey} — ${originNote}` },
+        { label: 'Container Security', value: lockCheck },
+        { label: 'Material Effect', value: `${material.name}: ${material.effect}` },
+        { label: 'Installed Mod', value: `${mod.name} (${mod.slot}): ${mod.effect}` },
+      ],
+      sections: [
+        { heading: 'Consumables & Salvage', items: consumables },
+        { heading: 'Container', body: container },
+        ...(relic ? [{ heading: 'Notable Relic / Clue', body: relic }] : []),
+      ],
+      markdown,
+    };
+  }
+
+  const weapon = pick(SW5E_WEAPONS);
+  const matchingMods = ENHANCED_MODS.filter((m) =>
+    weapon.family.includes('Blaster')
+      ? m.slot === 'Blaster'
+      : weapon.family.includes('Lightweapon')
+        ? m.slot === 'Lightweapon'
+        : m.slot === 'Vibroweapon'
+  );
+  const mod = pick(matchingMods.length > 0 ? matchingMods : ENHANCED_MODS);
+  const isChassis = chosenType === 'chassis';
+  const modSlots = isChassis ? (rarityRule.bonusMod >= 2 ? 4 : 3) : 1;
+  const estValue = Math.round(weapon.cost * (1 + rarityRule.bonusMod * 1.4));
+  const title = isChassis ? `${rarityRule.rarity} ${weapon.name} Chassis` : `${mod.name} — ${weapon.name}`;
+
+  const markdown = [
+    `### ${title} (${originKey})`,
+    `*${rarityRule.rarity} ${weapon.family} · Wretched Hives*`,
+    '',
+    `- **Damage:** ${weapon.damage} ${weapon.damageType} | **Weight:** ${weapon.weight} | **Credits:** ${credits.toLocaleString()} cr`,
+    `- **Origin:** ${originKey} — ${originNote}`,
+    `- **Container Lock:** ${lockCheck}`,
+    `- **Properties:** ${weapon.properties.join(', ')}`,
+    `- **Modification Slots:** ${modSlots} | **Augment Slots:** ${rarityRule.augmentSlots}`,
+    `- **Installed Mod (${mod.name}):** ${mod.effect}`,
+    `- **Consumables:** ${consumables.join('; ')}`,
+    relic ? `- **Plot Item:** ${relic}` : '',
+  ].filter(Boolean).join('\n');
+
+  return {
+    title,
+    subtitle: `${rarityRule.rarity} ${weapon.family} · ${originKey}`,
+    category: 'loot',
+    sourceBook: 'Wretched Hives',
+    summary: `Inside a ${container.toLowerCase()}. Deals ${weapon.damage} ${weapon.damageType.toLowerCase()} damage with ${rarityRule.augmentSlots} augment slot${rarityRule.augmentSlots === 1 ? '' : 's'}.`,
+    meta: [rarityRule.rarity, `Level ${rarityRule.minLevel}+`, `${weapon.damageType} damage`],
+    propertyTags: weapon.properties,
+    stats: [
+      { label: 'Damage', value: `${weapon.damage} ${weapon.damageType.slice(0, 3)}` },
+      { label: 'Mod / Aug Slots', value: `${modSlots} / ${rarityRule.augmentSlots}` },
+      { label: 'Credits', value: `${credits.toLocaleString()} cr` },
+      { label: 'Est. Value', value: `${(credits + estValue).toLocaleString()} cr` },
+    ],
+    traitRows: [
+      { label: 'Origin / Provenance', value: `${originKey} — ${originNote}` },
+      { label: 'Container Security', value: lockCheck },
+      { label: 'Installed Mod', value: `${mod.name}: ${mod.effect}` },
+      { label: 'Chassis Install Time', value: rarityRule.installTime },
+    ],
+    sections: [
+      { heading: 'Consumables & Salvage', items: consumables },
+      { heading: 'Container', body: container },
+      ...(relic ? [{ heading: 'Notable Relic / Clue', body: relic }] : []),
+    ],
+    markdown,
+  };
+}
+
+// Standard 5e/SW5E XP threshold per character by level
+const XP_THRESHOLDS: Record<number, [number, number, number, number]> = {
+  1: [25, 50, 75, 100],
+  2: [50, 100, 150, 200],
+  3: [75, 150, 225, 400],
+  4: [125, 250, 375, 500],
+  5: [250, 500, 750, 1100],
+  6: [300, 600, 900, 1400],
+  7: [350, 750, 1100, 1700],
+  8: [450, 900, 1400, 2100],
+  9: [550, 1100, 1600, 2400],
+  10: [600, 1200, 1900, 2800],
+  11: [800, 1600, 2400, 3600],
+  12: [1000, 2000, 3000, 4500],
+  13: [1100, 2200, 3400, 5100],
+  14: [1250, 2500, 3800, 5700],
+  15: [1400, 2800, 4300, 6400],
+  16: [1600, 3200, 4800, 7200],
+  17: [2000, 3900, 5900, 8800],
+  18: [2100, 4200, 6300, 9500],
+  19: [2400, 4900, 7300, 10900],
+  20: [2800, 5700, 8500, 12700],
+};
+
+function encounterMultiplier(count: number): number {
+  if (count <= 1) return 1;
+  if (count === 2) return 1.5;
+  if (count <= 6) return 2;
+  if (count <= 10) return 2.5;
+  return 3;
+}
+
+export function generateEncounter(opts: GeneratorOptions): GeneratedPayload {
+  if (opts.encounterMode === 'space') {
+    const pool =
+      opts.spaceEnv !== 'Any'
+        ? SPACE_TRAVEL_EVENTS.filter((ev) => ev.environments.includes(opts.spaceEnv))
+        : SPACE_TRAVEL_EVENTS;
+    const ev = pick(pool.length > 0 ? pool : SPACE_TRAVEL_EVENTS);
+    const markdown = [
+      `### ${ev.title}`,
+      `*Space Travel Event · ${ev.tone} · Starships of the Galaxy*`,
+      '',
+      `> ${ev.readAloud}`,
+      '',
+      `- **Environments:** ${ev.environments.join(', ')}`,
+      `- **Complication:** ${ev.complication}`,
+      ...ev.checks.map((c) => `- **${c.roleOrSkill} (${c.dc}):** ${c.detail}`),
+      `- **Success:** ${ev.successOutcome}`,
+      `- **Failure:** ${ev.failureOutcome}`,
+      `- **Escalation:** ${ev.escalation}`,
+      `- **Reward / Salvage:** ${ev.reward}`,
+    ].join('\n');
+
+    return {
+      title: ev.title,
+      subtitle: `Space Travel Event · ${ev.tone} · ${ev.environments[0]}`,
+      category: 'encounter',
+      sourceBook: 'Starships of the Galaxy',
+      summary: ev.readAloud,
+      meta: ['Space & Transit', ev.tone, ...ev.environments.slice(0, 2)],
+      propertyTags: ev.checks.map((c) => `${c.roleOrSkill.split(' · ')[0]} ${c.dc}`),
+      stats: [
+        { label: 'Event Tone', value: ev.tone },
+        { label: 'Key Checks', value: String(ev.checks.length) },
+        { label: 'Primary DC', value: ev.checks[0]?.dc ?? 'DC 13' },
+        { label: 'Domain', value: 'Space' },
+      ],
+      traitRows: [
+        { label: 'Complication', value: ev.complication },
+        { label: 'Escalation Trigger', value: ev.escalation },
+        { label: 'Salvage / Reward', value: ev.reward },
+      ],
+      actionRows: ev.checks.map((c) => ({
+        name: c.roleOrSkill,
+        tag: c.dc,
+        detail: c.detail,
+      })),
+      sections: [
+        { heading: 'If Checks Succeed', body: ev.successOutcome },
+        { heading: 'If Checks Fail', body: ev.failureOutcome },
+      ],
+      markdown,
+    };
+  }
+
+  if (opts.encounterMode === 'travel') {
+    const pool = SURFACE_TRAVEL_EVENTS.filter((ev) => ev.environments.includes(opts.encounterEnv));
+    const ev = pick(pool.length > 0 ? pool : SURFACE_TRAVEL_EVENTS);
+    const markdown = [
+      `### ${ev.title}`,
+      `*Travel Event · ${ev.tone} · ${opts.encounterEnv}*`,
+      '',
+      `> ${ev.readAloud}`,
+      '',
+      `- **Complication:** ${ev.complication}`,
+      ...ev.checks.map((c) => `- **${c.roleOrSkill} (${c.dc}):** ${c.detail}`),
+      `- **Success:** ${ev.successOutcome}`,
+      `- **Failure:** ${ev.failureOutcome}`,
+      `- **Escalation:** ${ev.escalation}`,
+      `- **Reward:** ${ev.reward}`,
+    ].join('\n');
+
+    return {
+      title: ev.title,
+      subtitle: `Surface / Port Travel Event · ${ev.tone}`,
+      category: 'encounter',
+      sourceBook: 'Wretched Hives',
+      summary: ev.readAloud,
+      meta: [opts.encounterEnv, ev.tone, 'Travel Event'],
+      propertyTags: ev.checks.map((c) => `${c.roleOrSkill.split(' / ')[0]} ${c.dc}`),
+      stats: [
+        { label: 'Event Tone', value: ev.tone },
+        { label: 'Key Checks', value: String(ev.checks.length) },
+        { label: 'Primary DC', value: ev.checks[0]?.dc ?? 'DC 13' },
+        { label: 'Location', value: opts.encounterEnv },
+      ],
+      traitRows: [
+        { label: 'Complication', value: ev.complication },
+        { label: 'Escalation Trigger', value: ev.escalation },
+        { label: 'Reward / Opportunity', value: ev.reward },
+      ],
+      actionRows: ev.checks.map((c) => ({
+        name: c.roleOrSkill,
+        tag: c.dc,
+        detail: c.detail,
+      })),
+      sections: [
+        { heading: 'If Checks Succeed', body: ev.successOutcome },
+        { heading: 'If Checks Fail', body: ev.failureOutcome },
+      ],
+      markdown,
+    };
+  }
+
+  const level = Math.max(1, Math.min(20, opts.partyLevel));
+  const partySize = Math.max(1, Math.min(8, opts.partySize));
+  const diffIdx = opts.encounterDifficulty === 'easy' ? 0 : opts.encounterDifficulty === 'medium' ? 1 : opts.encounterDifficulty === 'hard' ? 2 : 3;
+  const budget = XP_THRESHOLDS[level][diffIdx] * partySize;
+
+  const envCandidates = SCUM_STAT_BLOCKS.filter((e) => e.environments.includes(opts.encounterEnv));
+  const pool = envCandidates.length >= 3 ? envCandidates : SCUM_STAT_BLOCKS;
+
+  const maxSingleXp = budget * 0.9;
+  const viable = pool.filter((e) => e.xp <= Math.max(100, maxSingleXp));
+  const leaderPool = (viable.length > 0 ? viable : [pool[0]]).sort((a, b) => b.xp - a.xp);
+
+  const squadMap = new Map<string, EncounterEnemy>();
+  const addEnemy = (tpl: typeof SCUM_STAT_BLOCKS[number], qty: number) => {
+    const existing = squadMap.get(tpl.name);
+    if (existing) {
+      existing.count += qty;
+    } else {
+      squadMap.set(tpl.name, {
+        name: tpl.name,
+        count: qty,
+        cr: tpl.cr,
+        xpEach: tpl.xp,
+        ac: tpl.ac,
+        hp: tpl.hp,
+        role: tpl.role,
+        signatureAction: tpl.actions[0] ? `${tpl.actions[0].name}: ${tpl.actions[0].detail}` : '',
+      });
+    }
+  };
+
+  const leader = pick(leaderPool.slice(0, Math.min(3, leaderPool.length)));
+  addEnemy(leader, 1);
+
+  const calcTotals = () => {
+    let raw = 0;
+    let count = 0;
+    squadMap.forEach((e) => {
+      raw += e.xpEach * e.count;
+      count += e.count;
+    });
+    return { raw, count, adjusted: Math.round(raw * encounterMultiplier(count)) };
+  };
+
+  const supportPool = viable.length > 1 ? viable : pool;
+  for (let i = 0; i < 6; i++) {
+    const totals = calcTotals();
+    if (totals.adjusted >= budget * 0.78 || totals.count >= 8) break;
+    const candidate = pick(supportPool);
+    const nextRaw = totals.raw + candidate.xp;
+    const nextAdj = nextRaw * encounterMultiplier(totals.count + 1);
+    if (nextAdj <= budget * 1.25 || totals.count < 2) {
+      addEnemy(candidate, 1);
+    }
+  }
+
+  const enemies = Array.from(squadMap.values());
+  const { raw, count, adjusted } = calcTotals();
+  const opener = pick(READ_ALOUD_OPENERS);
+  const twist = pick(TERRAIN_TWISTS);
+  const escalation = pick(ROUND_ESCALATIONS);
+  const objective = pick(ENCOUNTER_OBJECTIVES);
+  const parley = pick(PARLEY_OR_ESCAPE_OPTIONS);
+  const loot = pick(QUICK_LOOT_DROPS);
+  const diffLabel = opts.encounterDifficulty.charAt(0).toUpperCase() + opts.encounterDifficulty.slice(1);
+
+  const title = `${opts.encounterEnv} Ambush`;
+  const subtitle = `${diffLabel} Ground Encounter · ${partySize} PCs at Level ${level}`;
+  const summary = `${opener} (${count} hostiles, ${raw.toLocaleString()} raw XP / ${adjusted.toLocaleString()} adjusted vs ${budget.toLocaleString()} budget).`;
+
+  const markdown = [
+    `### ${title}`,
+    `*${subtitle} · Scum & Villainy*`,
+    '',
+    `> ${opener}`,
+    '',
+    `- **XP Budget:** ${budget.toLocaleString()} | **Raw XP:** ${raw.toLocaleString()} | **Adjusted XP:** ${adjusted.toLocaleString()}`,
+    ...enemies.map((e) => `- **${e.count}x ${e.name}** (CR ${e.cr}, AC ${e.ac}, HP ${e.hp}) — ${e.signatureAction}`),
+    `- **Terrain Twist:** ${twist}`,
+    `- **Escalation:** ${escalation}`,
+    `- **Objective:** ${objective}`,
+    `- **Parley / Escape:** ${parley}`,
+    `- **Quick Loot Drop:** ${loot}`,
+  ].join('\n');
+
+  return {
+    title,
+    subtitle,
+    category: 'encounter',
+    sourceBook: 'Scum & Villainy',
+    summary,
+    meta: [opts.encounterEnv, `${count} hostiles`, `Budget ${budget.toLocaleString()} XP`],
+    stats: [
+      { label: 'Raw XP', value: raw.toLocaleString() },
+      { label: 'Adjusted XP', value: adjusted.toLocaleString() },
+      { label: 'Target Budget', value: budget.toLocaleString() },
+      { label: 'Combatants', value: String(count) },
+    ],
+    traitRows: [
+      { label: 'Round Escalation', value: escalation },
+      { label: 'Parley / Escape', value: parley },
+      { label: 'Quick Loot Drop', value: loot },
+    ],
+    enemies,
+    sections: [
+      { heading: 'Terrain & Cover Twist', body: twist },
+      { heading: 'Alternative Objective', body: objective },
+    ],
+    markdown,
+  };
+}
+
+export function generateStarship(opts: GeneratorOptions): GeneratedPayload {
+  const candidates = opts.shipSize !== 'Any' ? SHIP_SIZE_RULES.filter((s) => s.size === opts.shipSize) : SHIP_SIZE_RULES;
+  const rule = pick(candidates.length > 0 ? candidates : SHIP_SIZE_RULES);
+  const shieldCandidates =
+    opts.shipShieldType !== 'Any' ? SHIELD_PROFILES.filter((s) => s.name === opts.shipShieldType) : SHIELD_PROFILES;
+  const shield = pick(shieldCandidates.length > 0 ? shieldCandidates : SHIELD_PROFILES);
+
+  const factionKeys = Object.keys(FACTION_SHIP_FLAVOR);
+  const chosenFaction =
+    opts.shipFaction !== 'Any' && FACTION_SHIP_FLAVOR[opts.shipFaction]
+      ? opts.shipFaction
+      : opts.shipFaction !== 'Any'
+        ? opts.shipFaction
+        : pick(factionKeys);
+  const flavor = FACTION_SHIP_FLAVOR[chosenFaction] ?? FACTION_SHIP_FLAVOR.Independent;
+
+  const name = `${pick(SHIP_PREFIXES)} ${pick(SHIP_NOUNS)}`;
+  const manufacturer = pick(flavor.manufacturers);
+  const tier = randInt(1, 3);
+  const conMod = randInt(1, 4);
+  const strMod = randInt(1, 4);
+  const diceCount = rule.baseDiceCount + (tier - 1);
+  const avgDie = rule.hullDieSides / 2 + 0.5;
+  const hullMax = Math.round(rule.hullDieSides + (diceCount - 1) * avgDie + diceCount * conMod);
+  const shieldMax = Math.round((rule.hullDieSides + (diceCount - 1) * avgDie + diceCount * strMod) * shield.capacityMult);
+  const regenAvg = Math.max(2, Math.round(avgDie * shield.regenCoeff + strMod));
+  const hyperClass = pick(['Class 1', 'Class 1.5', 'Class 2', 'Class 3 (backup Class 12)']);
+  const ac = rule.baseAc + Math.floor(tier / 2);
+
+  const weapons = pickMany(STARSHIP_WEAPONS, rule.size === 'Tiny' ? 1 : rule.size === 'Huge' ? 3 : 2);
+  const mods = pickMany(SHIP_MODIFICATIONS, Math.min(3, tier + 1));
+  const usedSlots = mods.reduce((sum, m) => sum + m.slotCost, 0);
+  const quirk = pick(SHIP_QUIRKS);
+
+  const subtitle = `${chosenFaction} · ${rule.size} ${rule.role} · ${manufacturer}`;
+  const summary = `${flavor.livery} Running ${shield.name} (${usedSlots}/${rule.modSlots} modification slots occupied).`;
+
+  const traitRows = [
+    { label: 'Faction & Crew', value: `${chosenFaction} — ${flavor.escortOrCrew}` },
+    { label: 'Docking & Transponder', value: flavor.dockingNote },
+    { label: 'Hull Dice', value: `${diceCount}d${rule.hullDieSides} + ${diceCount * conMod} (CON ${formatMod(10 + conMod * 2)})` },
+    { label: 'Shield Profile', value: `${shield.name} · ${diceCount}d${rule.hullDieSides} (Regen ~${regenAvg} SP/die)` },
+    { label: 'Modification Slots', value: `${usedSlots} used / ${rule.modSlots} total (${rule.modSlots - usedSlots} open)` },
+    { label: 'Crew, Cargo & Speed', value: `Min ${rule.minCrew} · ${rule.cargoBase} · ${rule.flyingSpeed} · ${hyperClass}` },
+  ];
+
+  const actionRows = weapons.map((w) => ({
+    name: w.name,
+    tag: w.damageType,
+    detail: `${w.damage} ${w.damageType.toLowerCase()} · Range ${w.range} · ${w.properties}`,
+  }));
+
+  const markdown = [
+    `### ${name}`,
+    `*${subtitle} · Starships of the Galaxy*`,
+    '',
+    `- **AC** ${ac} | **Hull** ${hullMax} (${diceCount}d${rule.hullDieSides}) | **Shields** ${shieldMax} (${shield.name}) | **Mod Slots** ${usedSlots}/${rule.modSlots}`,
+    ...traitRows.map((r) => `- **${r.label}:** ${r.value}`),
+    ...weapons.map((w) => `- **Weapon:** ${w.name} (${w.damage} ${w.damageType}, ${w.range})`),
+    ...mods.map((m) => `- **Mod (${m.slotCost} slots):** ${m.name} — ${m.effect}`),
+    `- **Quirk:** ${quirk}`,
+  ].join('\n');
+
+  return {
+    title: name,
+    subtitle,
+    category: 'starship',
+    sourceBook: 'Starships of the Galaxy',
+    summary,
+    meta: [chosenFaction, `${rule.size} Frame`, `Tier ${tier}`, `Hyperdrive ${hyperClass}`],
+    propertyTags: [...flavor.typicalGear, ...mods.map((m) => `${m.name} (${m.slotCost})`)],
+    stats: [
+      { label: 'AC', value: String(ac) },
+      { label: 'Hull Points', value: String(hullMax) },
+      { label: 'Shield Points', value: String(shieldMax) },
+      { label: 'Mod Slots', value: `${usedSlots}/${rule.modSlots}` },
+    ],
+    traitRows,
+    actionRows,
+    sections: [
+      { heading: 'Installed Modifications', items: mods.map((m) => `${m.name} (${m.category}, ${m.slotCost} slots): ${m.effect}`) },
+      { heading: 'Shield Regeneration Note', body: shield.notes },
+      { heading: 'Active Crew Deployments', items: SHIP_DEPLOYMENTS.map((d) => `${d.name} (${d.primarySkills}): ${d.keyAction}`) },
+      { heading: 'Mechanical Quirk', body: quirk },
+    ],
+    markdown,
+  };
+}
+
+export function generatePower(opts: GeneratorOptions): GeneratedPayload {
+  let pool = SW5E_POWERS;
+  if (opts.powerTradition !== 'any') {
+    pool = pool.filter((p) => p.tradition === opts.powerTradition);
+  }
+  if (opts.powerAlignment !== 'any' && opts.powerTradition !== 'Tech') {
+    pool = pool.filter((p) => p.alignment === opts.powerAlignment || p.tradition === 'Tech');
+  }
+  if (opts.powerLevelBand === '0') {
+    pool = pool.filter((p) => p.level === 0);
+  } else if (opts.powerLevelBand === 'low') {
+    pool = pool.filter((p) => p.level >= 1 && p.level <= 2);
+  } else if (opts.powerLevelBand === 'mid') {
+    pool = pool.filter((p) => p.level >= 3 && p.level <= 5);
+  } else if (opts.powerLevelBand === 'high') {
+    pool = pool.filter((p) => p.level >= 6);
+  }
+  if (opts.powerDamageType !== 'Any') {
+    const byDmg = pool.filter((p) => p.damageType === opts.powerDamageType);
+    if (byDmg.length > 0) pool = byDmg;
+  }
+
+  const p = pick(pool.length > 0 ? pool : SW5E_POWERS);
+  const lvlLabel = p.level === 0 ? 'At-Will' : `Level ${p.level}`;
+  const pointCost = p.level === 0 ? '0 pts' : `${p.level + 1} pts`;
+  const castLabel = p.tradition === 'Force' ? 'Force Points' : 'Tech Points';
+
+  const traitRows = [
+    { label: 'Casting Period', value: p.castingPeriod },
+    { label: 'Range / Area', value: p.range },
+    { label: 'Duration', value: `${p.duration}${p.concentration ? ' (Concentration)' : ''}` },
+    { label: 'Alignment / School', value: p.alignment },
+    ...(p.damageType ? [{ label: 'Damage Type', value: p.damageType }] : []),
+  ];
+
+  const tip =
+    p.damageType === 'Ion'
+      ? 'Priority pick against battle droids, shield generators, and powered enemy gear.'
+      : p.concentration
+        ? 'Pair with cover or high CON saves; enemy sharpshooters often focus concentrating casters.'
+        : p.level === 0
+          ? 'Reliable fallback option that preserves Force/Tech point reserves across long fights.'
+          : 'Can be upcast by spending extra Force/Tech points when scaling damage or duration.';
+
+  const markdown = [
+    `### ${p.name}`,
+    `*${lvlLabel} ${p.tradition} Power · ${p.alignment} · Player's Handbook*`,
+    '',
+    `- **${castLabel}:** ${pointCost} | **Period:** ${p.castingPeriod} | **Range:** ${p.range} | **Duration:** ${p.duration}${p.concentration ? ' (C)' : ''}`,
+    p.damageType ? `- **Damage Type:** ${p.damageType}` : '',
+    `- **Effect:** ${p.summary}`,
+    `- **Tactical Tip:** ${tip}`,
+  ].filter(Boolean).join('\n');
+
+  return {
+    title: p.name,
+    subtitle: `${lvlLabel} ${p.tradition} Power · ${p.alignment}`,
+    category: 'power',
+    sourceBook: "Player's Handbook",
+    summary: p.summary,
+    meta: [p.tradition, p.alignment, lvlLabel, p.concentration ? 'Concentration' : 'Direct/Active'],
+    propertyTags: p.damageType ? [p.damageType, p.castingPeriod] : [p.castingPeriod],
+    stats: [
+      { label: 'Level', value: lvlLabel },
+      { label: 'Point Cost', value: pointCost },
+      { label: 'Range', value: p.range.split(' (')[0] },
+      { label: 'Concentration', value: p.concentration ? 'Yes' : 'No' },
+    ],
+    traitRows,
+    sections: [
+      { heading: 'Rules Summary', body: p.summary },
+      { heading: 'Tactical Tip', body: tip },
+    ],
+    markdown,
+  };
+}
+
+export function generateDowntime(opts: GeneratorOptions): GeneratedPayload {
+  const pool =
+    opts.downtimeActivity !== 'Any'
+      ? DOWNTIME_ACTIVITIES.filter((d) => d.name === opts.downtimeActivity)
+      : DOWNTIME_ACTIVITIES;
+  const dt = pick(pool.length > 0 ? pool : DOWNTIME_ACTIVITIES);
+  const rolledOutcome = pick(dt.outcomes);
+  const complication = pick(dt.complications);
+  const hook = pick(JOB_HOOKS);
+  const clientFaction = opts.downtimeFaction !== 'Any' ? opts.downtimeFaction : pick(UNIFIED_FACTIONS);
+  const riskLabel = opts.downtimeRisk === 'low' ? 'Low Risk (Quiet Port)' : opts.downtimeRisk === 'high' ? 'High Risk (Underlevel)' : 'Standard Risk (Trade Hub)';
+  const dcMod = opts.downtimeRisk === 'low' ? -2 : opts.downtimeRisk === 'high' ? 2 : 0;
+  const payoutBonus = opts.downtimeRisk === 'low' ? '0.75× payout' : opts.downtimeRisk === 'high' ? '1.5× payout' : '1× payout';
+  const patron = `${pick(FIRST_NAMES)} ${pick(LAST_NAMES)} (${pick(SW5E_SPECIES).name}, ${clientFaction})`;
+
+  const markdown = [
+    `### ${dt.name}`,
+    `*Wretched Hives Downtime · ${riskLabel} · Client: ${patron}*`,
+    '',
+    `- **Time:** ${dt.timeRequired} | **Cost:** ${dt.creditCost} | **Check:** ${dt.primaryCheck} (DC shift ${dcMod >= 0 ? `+${dcMod}` : dcMod})`,
+    `- **Payout Scale:** ${payoutBonus}`,
+    `- **Sample Result (${rolledOutcome.dc}):** ${rolledOutcome.result}`,
+    `- **Complication:** ${complication}`,
+    `- **Optional Side Lead (${hook.title}):** ${hook.detail}`,
+  ].join('\n');
+
+  return {
+    title: `${dt.name} — Session Beat`,
+    subtitle: `${riskLabel} · Client: ${patron}`,
+    category: 'downtime',
+    sourceBook: 'Wretched Hives',
+    summary: `Requires ${dt.timeRequired} and ${dt.creditCost}. Primary check: ${dt.primaryCheck} (${payoutBonus}).`,
+    meta: [clientFaction, dt.timeRequired, riskLabel.split(' (')[0]],
+    stats: [
+      { label: 'Duration', value: dt.timeRequired.split(' (')[0] },
+      { label: 'Check', value: dt.primaryCheck.split(',')[0].split('/')[0].trim() },
+      { label: 'DC Shift', value: dcMod === 0 ? '±0' : dcMod > 0 ? `+${dcMod}` : `${dcMod}` },
+      { label: 'Reward', value: payoutBonus.split(' ')[0] },
+    ],
+    traitRows: [
+      { label: 'Client / Contact', value: patron },
+      { label: 'Complication', value: complication },
+      { label: 'Rolled Preview', value: `${rolledOutcome.dc}: ${rolledOutcome.result}` },
+    ],
+    sections: [
+      { heading: 'Full Resolution Table', table: dt.outcomes.map((o) => ({ label: o.dc, value: o.result })) },
+      { heading: 'Connected Job Hook', body: `${hook.title} — ${hook.detail}` },
+    ],
+    markdown,
+  };
+}
+
+export function generateCantina(opts: GeneratorOptions): GeneratedPayload {
+  const name = `${pick(CANTINA_PREFIXES)} ${pick(CANTINA_NOUNS)}`;
+  const faction = opts.cantinaFaction !== 'Any' ? opts.cantinaFaction : pick(UNIFIED_FACTIONS);
+  const vibeLabel = opts.cantinaVibe !== 'Any' ? opts.cantinaVibe : pick(['Spaceport Dive', 'Upper-Tier Lounge', 'Underlevel Den', 'Mining Outpost', 'Orbital Station']);
+  const vibeDetail = pick(CANTINA_VIBES);
+  const drinks = pickMany(CANTINA_DRINKS, 3);
+  const entertainment = pick(CANTINA_ENTERTAINMENT);
+  const rumors = pickMany(CANTINA_RUMORS, 2);
+  const hook = pick(JOB_HOOKS);
+  const keeper = `${pick(FIRST_NAMES)} ${pick(LAST_NAMES)} (${pick(SW5E_SPECIES).name})`;
+  const patron = `${pick(FIRST_NAMES)} ${pick(LAST_NAMES)} (${pick(SW5E_SPECIES).name}, ${faction})`;
+  const buyIn = `${pick([25, 50, 100, 250])} cr`;
+  const securityDc = `DC ${randInt(12, 15)}`;
+
+  const subtitle = `${vibeLabel} · ${faction} Presence · Run by ${keeper}`;
+  const summary = `${vibeDetail}. ${entertainment}.`;
+
+  const traitRows = [
+    { label: 'Security & House Rule', value: `Weapons checked at door (${securityDc} Sleight of Hand to sneak a hold-out)` },
+    { label: 'Notable Patron', value: `${patron} — sitting near the back booth watching the door` },
+    { label: 'Sabacc / Pazaak Buy-In', value: buyIn },
+  ];
+
+  const markdown = [
+    `### ${name}`,
+    `*${subtitle} · Wretched Hives*`,
+    '',
+    `- **Atmosphere:** ${vibeDetail}`,
+    `- **Entertainment:** ${entertainment}`,
+    ...traitRows.map((r) => `- **${r.label}:** ${r.value}`),
+    `- **House Pours:** ${drinks.join(' · ')}`,
+    `- **Job Lead (${hook.title}):** ${hook.detail}`,
+    ...rumors.map((r) => `- **Rumor:** ${r}`),
+  ].join('\n');
+
+  return {
+    title: name,
+    subtitle,
+    category: 'cantina',
+    sourceBook: 'Wretched Hives',
+    summary,
+    meta: [vibeLabel, faction, `Sabacc ${buyIn}`],
+    stats: [
+      { label: 'Cover Charge', value: `${pick([0, 5, 10, 15])} cr` },
+      { label: 'Sabacc Buy-In', value: buyIn },
+      { label: 'Smuggle DC', value: securityDc },
+      { label: 'Rumors', value: `${rumors.length} leads` },
+    ],
+    traitRows,
+    sections: [
+      { heading: 'Featured Job Hook', body: `${hook.title} — ${hook.detail}` },
+      { heading: 'House Menu', items: drinks },
+      { heading: 'Overheard Rumors', items: rumors },
+    ],
+    markdown,
+  };
+}
+
+export function generateByCategory(category: GeneratorCategory, opts: GeneratorOptions): GeneratedPayload {
+  switch (category) {
+    case 'npc':
+      return generateNpc(opts);
+    case 'planet':
+      return generatePlanet(opts);
+    case 'loot':
+      return generateLoot(opts);
+    case 'encounter':
+      return generateEncounter(opts);
+    case 'starship':
+      return generateStarship(opts);
+    case 'cantina':
+      return generateCantina(opts);
+    case 'power':
+      return generatePower(opts);
+    case 'downtime':
+      return generateDowntime(opts);
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Holocron Foundry",
+  "description": "Self-hosted Star Wars 5E (SW5E) tabletop random generator and shared campaign vault built for Docker Desktop and Tailscale.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
