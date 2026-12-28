@@ -5,6 +5,7 @@ import {
   buildSectorMap,
   SECTOR_FACTION_COLORS,
   type OrbitalBody,
+  type SectorNeighborMode,
   type SectorSystemNode,
   type SurfacePoi,
 } from '../lib/sw5e/sectorMapData';
@@ -53,17 +54,22 @@ export function SectorMapPanel({
   onDeletePin,
 }: SectorMapPanelProps) {
   const [tab, setTab] = useState<MapTab>('atlas');
+  const [neighborMode, setNeighborMode] = useState<SectorNeighborMode>('lore');
   const [showZones, setShowZones] = useState(true);
   const [showRouteLabels, setShowRouteLabels] = useState(true);
   const svgRef = useRef<SVGSVGElement | null>(null);
 
   const ctx = useMemo(() => parsePlanetContext(planet), [planet]);
-  const bundle = useMemo(() => buildSectorMap(ctx), [ctx]);
-  const planetGrid = useMemo(() => {
+  const statGrid = useMemo(() => {
     const statVal = planet.stats.find((s) => s.label === 'Sector Grid')?.value?.trim();
     if (statVal && /^[A-Z]-\d{1,2}$/i.test(statVal)) return statVal.toUpperCase();
-    return bundle.gridCoords;
-  }, [planet.stats, bundle.gridCoords]);
+    return undefined;
+  }, [planet.stats]);
+  const bundle = useMemo(
+    () => buildSectorMap({ ...ctx, gridCoords: statGrid, neighborMode }),
+    [ctx, statGrid, neighborMode]
+  );
+  const planetGrid = statGrid ?? bundle.gridCoords;
 
   const [selectedNodeId, setSelectedNodeId] = useState<string>('primary');
   const [selectedBodyId, setSelectedBodyId] = useState<string>('target');
@@ -73,7 +79,7 @@ export function SectorMapPanel({
     setSelectedNodeId('primary');
     setSelectedBodyId('target');
     setSelectedPoiId('starport');
-  }, [bundle.seed]);
+  }, [bundle.seed, bundle.neighborMode]);
 
   const selectedNode: SectorSystemNode =
     bundle.nodes.find((n) => n.id === selectedNodeId) ?? bundle.nodes[0];
@@ -646,9 +652,39 @@ export function SectorMapPanel({
 
           {/* Bottom Map Overlay Toggles + Plain Legend */}
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#1E2532] bg-[#0F131A] px-5 py-2.5 text-xs text-[#8D97A6]">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
               {tab === 'sector' && (
                 <>
+                  <div
+                    role="group"
+                    aria-label="Neighbor system source"
+                    className="flex h-7 items-center gap-0.5 rounded-md border border-[#283141] bg-[#0B0E13] p-0.5 mr-1"
+                  >
+                    {(
+                      [
+                        { id: 'lore', label: 'Lore Neighbors' },
+                        { id: 'random', label: 'Random Neighbors' },
+                      ] as const
+                    ).map((opt) => {
+                      const active = bundle.neighborMode === opt.id;
+                      const disabled = opt.id === 'lore' && !bundle.hasLoreNeighbors;
+                      return (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          disabled={disabled}
+                          onClick={() => setNeighborMode(opt.id)}
+                          className={`h-full rounded px-2 text-[11px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
+                            active
+                              ? 'bg-[#1F2735] text-[#F5F6F8]'
+                              : 'text-[#8D97A6] hover:text-[#D6DCE5]'
+                          }`}
+                        >
+                          {opt.label}
+                        </button>
+                      );
+                    })}
+                  </div>
                   <span className="inline-flex items-center gap-1.5">
                     <span className="h-0.5 w-4 bg-[#D99B38]" /> Major Lane
                   </span>
@@ -701,7 +737,13 @@ export function SectorMapPanel({
             <div className="space-y-4">
               <div>
                 <p className="text-xs font-medium text-[#D99B38]">
-                  {selectedNode.isPrimary ? 'Current System' : 'Neighboring System'}
+                  {selectedNode.isPrimary
+                    ? selectedNode.isLore
+                      ? `Current Lore World · ${selectedNode.grid ?? planetGrid}`
+                      : `Current System · ${selectedNode.grid ?? planetGrid}`
+                    : selectedNode.isLore && selectedNode.lore
+                      ? `Lore Neighbor · ${selectedNode.lore.continuity} · ${selectedNode.grid}`
+                      : 'Procedural Neighbor'}
                 </p>
                 <h4 className="mt-0.5 font-display text-xl font-semibold text-[#F5F6F8]">
                   {selectedNode.name}
@@ -743,7 +785,9 @@ export function SectorMapPanel({
               </dl>
 
               <div>
-                <div className="text-xs font-medium text-[#9AA4B2]">Navigational Note</div>
+                <div className="text-xs font-medium text-[#9AA4B2]">
+                  {selectedNode.isLore ? 'Lore Hook' : 'Navigational Note'}
+                </div>
                 <p className="mt-1 text-sm leading-relaxed text-[#C5CCD6]">{selectedNode.hook}</p>
               </div>
 
@@ -751,19 +795,36 @@ export function SectorMapPanel({
                 <button
                   type="button"
                   onClick={() =>
-                    onJumpToSystem({
-                      name: selectedNode.name,
-                      region: selectedNode.region,
-                      biome: selectedNode.biome,
-                      faction: selectedNode.faction,
-                      security: selectedNode.security,
-                      routeClass:
-                        selectedNode.routeType === 'major'
-                          ? 'Major Hyperlane'
-                          : selectedNode.routeType === 'secondary'
-                            ? 'Secondary Trade Spur'
-                            : 'Backwater Drift',
-                    })
+                    onJumpToSystem(
+                      selectedNode.lore
+                        ? {
+                            name: selectedNode.lore.name,
+                            region: selectedNode.lore.region,
+                            biome: selectedNode.lore.biome,
+                            grid: selectedNode.lore.grid,
+                            faction: selectedNode.faction,
+                            security: selectedNode.security,
+                            isLore: true,
+                            summary: selectedNode.lore.summary,
+                            hook: selectedNode.lore.hook,
+                            route: selectedNode.lore.route,
+                            eraTag: selectedNode.lore.eraTag,
+                            continuity: selectedNode.lore.continuity,
+                          }
+                        : {
+                            name: selectedNode.name,
+                            region: selectedNode.region,
+                            biome: selectedNode.biome,
+                            faction: selectedNode.faction,
+                            security: selectedNode.security,
+                            routeClass:
+                              selectedNode.routeType === 'major'
+                                ? 'Major Hyperlane'
+                                : selectedNode.routeType === 'secondary'
+                                  ? 'Secondary Trade Spur'
+                                  : 'Backwater Drift',
+                          }
+                    )
                   }
                   className="inline-flex h-9 w-full items-center justify-center gap-2 rounded-lg bg-[#D99B38] px-4 text-xs font-semibold text-[#0B0E13] transition-colors hover:bg-[#E5AD4D] cursor-pointer"
                 >

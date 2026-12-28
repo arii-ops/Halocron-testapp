@@ -74,7 +74,12 @@ import {
   PLANET_POP_TIERS,
   PLANET_SECURITY_LEVELS,
   PLANET_STARPORT_CLASSES,
+  resolveBiomePaletteKey,
 } from './sw5e/sectorMapData';
+import {
+  findLoreWorldByNameAndGrid,
+  isLoreWorldName,
+} from './sw5e/galaxyAtlasData';
 import {
   CLAN_SIGNATURES,
   MANDO_ARMOR_MODULES,
@@ -526,27 +531,69 @@ export interface PlanetJumpOverride {
   security?: string;
   routeClass?: string;
   grid?: string;
+  isLore?: boolean;
+  isCustomPin?: boolean;
+  summary?: string;
+  hook?: string;
+  route?: string;
+  eraTag?: string;
+  continuity?: string;
+}
+
+function rollUniquePlanetName(): string {
+  for (let attempt = 0; attempt < 50; attempt++) {
+    const candidate = `${pick(PLANET_SYLLABLES_A)}${pick(PLANET_SYLLABLES_B)}-${randInt(2, 9)}${pick(['', '', ' Prime', ' IV', ' Station'])}`.trim();
+    if (!isLoreWorldName(candidate)) return candidate;
+  }
+  return `${pick(PLANET_SYLLABLES_A)}${pick(PLANET_SYLLABLES_B)}-${randInt(11, 89)}`.trim();
+}
+
+function inferRouteClassFromLore(route?: string): string | undefined {
+  if (!route) return undefined;
+  const r = route.toLowerCase();
+  if (/(perlemian|corellian run|trade spine|hydian|rimma|trunk)/.test(r)) return 'Major Hyperlane';
+  if (/(drift|secret|uncharted|wild|unknown|anomaly|hidden)/.test(r)) return 'Backwater Drift';
+  return 'Secondary Trade Spur';
 }
 
 export function generatePlanet(opts: GeneratorOptions, override?: PlanetJumpOverride): GeneratedPayload {
-  const name =
-    override?.name ??
-    `${pick(PLANET_SYLLABLES_A)}${pick(PLANET_SYLLABLES_B)}-${randInt(2, 9)}${pick(['', '', ' Prime', ' IV', ' Station'])}`.trim();
+  const matchedLore = override?.name
+    ? findLoreWorldByNameAndGrid(override.name, override.grid)
+    : undefined;
+  const isLoreWorld = Boolean(override?.isLore || matchedLore);
+  const isCustomPin = Boolean(override?.isCustomPin && !isLoreWorld);
+
+  const name = override?.name ?? rollUniquePlanetName();
+
   const region =
     override?.region && override.region !== 'Any'
       ? override.region
-      : opts.planetRegion !== 'Any'
-        ? opts.planetRegion
-        : pick(GALACTIC_REGIONS);
-  const chosenBiomeName =
+      : matchedLore?.region
+        ? matchedLore.region
+        : opts.planetRegion !== 'Any'
+          ? opts.planetRegion
+          : pick(GALACTIC_REGIONS);
+
+  const requestedBiomeName =
     override?.biome && override.biome !== 'Any'
       ? override.biome
-      : opts.planetBiome !== 'Any'
-        ? opts.planetBiome
-        : undefined;
-  const biome = chosenBiomeName
-    ? PLANET_BIOMES.find((b) => b.name === chosenBiomeName) ?? pick(PLANET_BIOMES)
-    : pick(PLANET_BIOMES);
+      : matchedLore?.biome
+        ? matchedLore.biome
+        : opts.planetBiome !== 'Any'
+          ? opts.planetBiome
+          : undefined;
+
+  const exactBiomeEntry = requestedBiomeName
+    ? PLANET_BIOMES.find((b) => b.name === requestedBiomeName)
+    : undefined;
+  const biomeDisplayName = isLoreWorld || isCustomPin
+    ? requestedBiomeName ?? pick(PLANET_BIOMES).name
+    : exactBiomeEntry?.name ?? pick(PLANET_BIOMES).name;
+  const fallbackBiomeEntry =
+    exactBiomeEntry ??
+    PLANET_BIOMES.find((b) => b.name === resolveBiomePaletteKey(biomeDisplayName)) ??
+    pick(PLANET_BIOMES);
+
   const controllingFaction =
     override?.faction && override.faction !== 'Any'
       ? override.faction
@@ -563,17 +610,29 @@ export function generatePlanet(opts: GeneratorOptions, override?: PlanetJumpOver
     opts.planetStarport !== 'Any' ? opts.planetStarport : pick(PLANET_STARPORT_CLASSES);
   const pop =
     opts.planetPopulation !== 'Any' ? opts.planetPopulation : pick(PLANET_POP_TIERS);
+
+  const loreRoute = override?.route ?? matchedLore?.route;
   const routeClass =
     override?.routeClass && override.routeClass !== 'Any'
       ? override.routeClass
-      : opts.planetRoute !== 'Any'
-        ? opts.planetRoute
-        : pick(PLANET_HYPERLANE_CLASSES);
+      : inferRouteClassFromLore(loreRoute) ??
+        (opts.planetRoute !== 'Any'
+          ? opts.planetRoute
+          : pick(PLANET_HYPERLANE_CLASSES));
 
   const gov = pick(GOVERNMENTS);
   const exports = pickMany(PLANET_EXPORTS, 2);
-  const complication = pick(PLANET_COMPLICATIONS);
-  const arrival = pick(PLANET_ARRIVAL_OPENERS);
+  const loreSummary = override?.summary ?? matchedLore?.summary;
+  const loreHook = override?.hook ?? matchedLore?.hook;
+  const loreContinuity = override?.continuity ?? matchedLore?.continuity;
+  const loreEraTag = override?.eraTag ?? matchedLore?.eraTag;
+
+  const complication = isLoreWorld && loreHook ? loreHook : pick(PLANET_COMPLICATIONS);
+  const arrival =
+    (isLoreWorld || isCustomPin) && loreSummary
+      ? loreSummary
+      : pick(PLANET_ARRIVAL_OPENERS);
+
   const atmoTypes = ['Type I (Breathable)', 'Type II (Mask Advised)', 'Type I (Thin / High Altitude)', 'Type III (Filter Required)'];
   const gravityValues = ['0.85 G', '0.94 G', '1.0 G', '1.12 G', '1.25 G'];
   const dayLen = `${randInt(16, 42)} standard hrs`;
@@ -598,42 +657,69 @@ export function generatePlanet(opts: GeneratorOptions, override?: PlanetJumpOver
         : randInt(9, 12);
   const bribeDc = `DC ${bribeBase}`;
 
-  const rawSectorMeta = getSectorMetaPreview(name, region, biome.name, routeClass);
-  const sectorMeta = override?.grid
-    ? { ...rawSectorMeta, gridCoords: override.grid }
-    : rawSectorMeta;
-  const subtitle = `${region} · ${biome.name} · ${controllingFaction}`;
-  const summary = `${arrival}`;
+  const rawSectorMeta = getSectorMetaPreview(name, region, biomeDisplayName, routeClass);
+  const effectiveGrid = override?.grid ?? matchedLore?.grid ?? rawSectorMeta.gridCoords;
+  const sectorMeta = { ...rawSectorMeta, gridCoords: effectiveGrid };
+  const subtitle = `${region} · ${biomeDisplayName} · ${controllingFaction}`;
+  const summary = arrival;
+
+  const sourceBook = isLoreWorld
+    ? 'Lore World'
+    : isCustomPin
+      ? 'Campaign Pin'
+      : 'Procedural World';
 
   const traitRows = [
     { label: 'Sector & Grid', value: `${sectorMeta.sectorName} · Grid ${sectorMeta.gridCoords} (${sectorMeta.starCode} Primary)` },
-    { label: 'Hyperlane & Security', value: `${routeClass} · ${security}` },
+    ...(isLoreWorld && (loreContinuity || loreEraTag)
+      ? [{ label: 'Continuity & Era', value: [loreContinuity, loreEraTag].filter(Boolean).join(' · ') }]
+      : []),
+    ...(isLoreWorld && loreRoute
+      ? [{ label: 'Known Hyperlane', value: loreRoute }]
+      : []),
+    {
+      label: 'Hyperlane & Security',
+      value: `${routeClass} · ${security}`,
+    },
     { label: 'Controlling Faction', value: `${controllingFaction} (${gov})` },
-    { label: 'Climate', value: biome.climate },
+    { label: 'Climate', value: isLoreWorld && !exactBiomeEntry ? `${biomeDisplayName} (approx: ${fallbackBiomeEntry.climate})` : fallbackBiomeEntry.climate },
     { label: 'Starport & Dock Fee', value: `${starportClass} · ${dockFee}` },
     { label: 'Local Law / Bribe Check', value: `${bribeDc} Persuasion / Deception (customs sweep)` },
     { label: 'Atmosphere & Population', value: `${atmo} · ${pop}` },
   ];
 
+  const meta = isLoreWorld
+    ? [
+        ...(loreContinuity ? [loreContinuity] : []),
+        ...(loreEraTag ? [loreEraTag] : []),
+        sectorMeta.gridCoords,
+        routeClass,
+        security,
+        starportClass,
+        atmo,
+        `Gravity ${gravity}`,
+      ]
+    : ['Wretched Hives', sectorMeta.gridCoords, routeClass, security, starportClass, atmo, `Gravity ${gravity}`];
+
   const markdown = [
     `### ${name}`,
-    `*${subtitle}*`,
+    `*${subtitle} · ${sourceBook}*`,
     '',
     `> ${arrival}`,
     '',
     ...traitRows.map((r) => `- **${r.label}:** ${r.value}`),
     `- **Exports:** ${exports.join(', ')}`,
-    `- **Hazard:** ${biome.hazard}`,
-    `- **Active Complication:** ${complication}`,
+    `- **Hazard:** ${fallbackBiomeEntry.hazard}`,
+    `- **${isLoreWorld && loreHook ? 'Lore Hook' : 'Active Complication'}:** ${complication}`,
   ].join('\n');
 
   return {
     title: name,
     subtitle,
     category: 'planet',
-    sourceBook: 'Wretched Hives',
+    sourceBook,
     summary,
-    meta: [sectorMeta.gridCoords, routeClass, security, starportClass, atmo, `Gravity ${gravity}`],
+    meta,
     stats: [
       { label: 'Sector Grid', value: sectorMeta.gridCoords },
       { label: 'Day Cycle', value: dayLen },
@@ -643,8 +729,8 @@ export function generatePlanet(opts: GeneratorOptions, override?: PlanetJumpOver
     traitRows,
     sections: [
       { heading: 'Trade & Exports', items: exports },
-      { heading: 'Environmental Hazard', body: biome.hazard },
-      { heading: 'Active Complication', body: complication },
+      { heading: 'Environmental Hazard', body: fallbackBiomeEntry.hazard },
+      { heading: isLoreWorld && loreHook ? 'Lore Hook' : 'Active Complication', body: complication },
       { heading: 'Dockyard Lead', body: `Contact ${pick(FIRST_NAMES)} ${pick(LAST_NAMES)} (${pick(SW5E_SPECIES).name}) at Berth ${randInt(2, 14)} for off-book fuel or parts.` },
     ],
     markdown,

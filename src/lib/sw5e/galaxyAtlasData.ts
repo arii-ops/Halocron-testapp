@@ -215,3 +215,82 @@ export function getRegionForGrid(coord: string): string {
   if (distFromCore <= 7.0) return 'Mid Rim';
   return 'Outer Rim Territories';
 }
+
+/**
+ * Normalizes a planet/system name for case-insensitive duplicate and alias matching.
+ */
+export function normalizeWorldName(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/[’'`]/g, "'")
+    .replace(/[^a-z0-9\s'-]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function stripGeneratedSuffix(name: string): string {
+  return name
+    .replace(/\s+(prime|station|iv|iii|ii|v|vi|vii|viii|ix)$/i, '')
+    .replace(/-\d+$/, '')
+    .trim();
+}
+
+function buildLoreNameIndex(): Set<string> {
+  const index = new Set<string>();
+  for (const world of LORE_WORLDS) {
+    const full = normalizeWorldName(world.name);
+    if (full) index.add(full);
+    // Extract main name before parentheses and any parenthetical aliases (e.g. "Empress Teta (Koros Major)")
+    const parenMatch = world.name.match(/^(.*?)\s*\(([^)]+)\)\s*$/);
+    if (parenMatch) {
+      const main = normalizeWorldName(parenMatch[1]);
+      if (main) index.add(main);
+      for (const alias of parenMatch[2].split(/[\/,;]+/)) {
+        const cleanAlias = normalizeWorldName(alias);
+        if (cleanAlias && cleanAlias.length >= 3) {
+          index.add(cleanAlias);
+        }
+      }
+    }
+  }
+  return index;
+}
+
+const LORE_NAME_INDEX = buildLoreNameIndex();
+
+/**
+ * Returns true if the given name (or its generated base without numeric/suffix tags)
+ * matches any known Canon, Legends, or SWTOR world or alias.
+ */
+export function isLoreWorldName(name: string): boolean {
+  const full = normalizeWorldName(name);
+  if (!full) return false;
+  if (LORE_NAME_INDEX.has(full)) return true;
+  const base = normalizeWorldName(stripGeneratedSuffix(name));
+  return Boolean(base && LORE_NAME_INDEX.has(base));
+}
+
+/**
+ * Finds an indexed lore world by exact normalized name (or parenthetical primary name),
+ * preferring an entry matching the provided grid square when multiple entries share a name.
+ */
+export function findLoreWorldByNameAndGrid(name: string, grid?: string): LoreWorldEntry | undefined {
+  const target = normalizeWorldName(name);
+  if (!target) return undefined;
+  const upperGrid = grid?.trim().toUpperCase();
+  const matches = LORE_WORLDS.filter((w) => {
+    const full = normalizeWorldName(w.name);
+    if (full === target) return true;
+    const parenMatch = w.name.match(/^(.*?)\s*\(([^)]+)\)\s*$/);
+    if (!parenMatch) return false;
+    if (normalizeWorldName(parenMatch[1]) === target) return true;
+    return parenMatch[2].split(/[\/,;]+/).some((alias) => normalizeWorldName(alias) === target);
+  });
+  if (matches.length === 0) return undefined;
+  if (upperGrid) {
+    const exactGrid = matches.find((w) => w.grid.toUpperCase() === upperGrid);
+    if (exactGrid) return exactGrid;
+  }
+  return matches[0];
+}
+

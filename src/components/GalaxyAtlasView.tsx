@@ -792,9 +792,15 @@ export function GalaxyAtlasView({
                           onClick={() =>
                             onJumpToSystem({
                               name: selectedCanon.name,
-                              region: selectedCanon.region === 'Deep Core' ? 'Core Worlds' : selectedCanon.region,
+                              region: selectedCanon.region,
                               biome: selectedCanon.biome,
                               grid: selectedCanon.grid,
+                              isLore: true,
+                              summary: selectedCanon.summary,
+                              hook: selectedCanon.hook,
+                              route: selectedCanon.route,
+                              eraTag: selectedCanon.eraTag,
+                              continuity: selectedCanon.continuity,
                             })
                           }
                           className="inline-flex h-9 flex-1 items-center justify-center gap-2 rounded-lg bg-[#D99B38] px-3 text-xs font-semibold text-[#0B0E13] hover:bg-[#E5AD4D] cursor-pointer"
@@ -1121,10 +1127,12 @@ export function GalaxyAtlasView({
                               onClick={() =>
                                 onJumpToSystem({
                                   name: pin.name,
-                                  region: pin.region === 'Deep Core' ? 'Core Worlds' : pin.region,
+                                  region: pin.region,
                                   biome: pin.biome,
                                   faction: pin.faction,
                                   grid: pin.grid,
+                                  isCustomPin: true,
+                                  summary: pin.note || undefined,
                                 })
                               }
                               className="text-[11px] font-medium text-[#D99B38] hover:underline cursor-pointer"

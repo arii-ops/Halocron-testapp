@@ -1,6 +1,13 @@
 import { PLANET_BIOMES, PLANET_COMPLICATIONS, PLANET_EXPORTS, PLANET_SYLLABLES_A, PLANET_SYLLABLES_B } from '../sw5eData';
 import { UNIFIED_FACTIONS } from './playabilityData';
-import { REGION_GRID_POOLS } from './galaxyAtlasData';
+import {
+  findNearbyCanonWorlds,
+  isLoreWorldName,
+  normalizeWorldName,
+  parseGridCoord,
+  REGION_GRID_POOLS,
+  type LoreWorldEntry,
+} from './galaxyAtlasData';
 
 export const PLANET_SECURITY_LEVELS = [
   'Low (Lawless)',
@@ -122,6 +129,41 @@ export const BIOME_PALETTES: Record<string, BiomePalette> = {
   },
 };
 
+/**
+ * Maps arbitrary Canon/Legends/SWTOR biome descriptions to the closest
+ * matching built-in tactical surface & orbital palette key.
+ */
+export function resolveBiomePaletteKey(biomeName: string): string {
+  if (BIOME_PALETTES[biomeName]) return biomeName;
+  const b = biomeName.toLowerCase();
+  if (/(swamp|marsh|bog|mire|jungle|rainforest|fungal|spore|biolum|flora|mangrove|wild)/.test(b)) {
+    return 'Bioluminescent Fungal Jungle';
+  }
+  if (/(volcan|lava|magma|basalt|ash|obsidian|forge|foundry|smelt|ember|slag|crater)/.test(b)) {
+    return 'Volcanic Basalt Highlands';
+  }
+  if (/(ecumenopolis|urban|city|cities|arcolog|megacit|spire|metro|tower|skyscrap|banking|vault|corporate|slum|district|foundry)/.test(b)) {
+    return 'Ecumenopolis Sprawl';
+  }
+  if (/(ice|glacial|tundra|snow|frozen|arctic|frost|cryo|alpine|peak|glacier|cold)/.test(b)) {
+    return 'Glacial Tundra & Thermal Vents';
+  }
+  if (/(ocean|sea|water|archipelago|island|atoll|coastal|aquatic|lagoon|river|lake|storm|rain|wet|reef|bay)/.test(b)) {
+    return 'Temperate Archipelago';
+  }
+  if (/(asteroid|orbital|station|belt|debris|nebula|ring|vacuum|megastructure|drydock|relay|citadel|space|moon|dock|cantina|gas giant|cloud|cluster|void)/.test(b)) {
+    return 'Orbital Debris & Asteroid Belt';
+  }
+  if (/(forest|redwood|highland|steppe|grassland|plain|meadow|wood|pine|timber|valley|farm|agrarian|field|hill|pasture|green)/.test(b)) {
+    return 'Redwood & Highland Steppe';
+  }
+  return 'Arid Canyon & Salt Flats';
+}
+
+export function resolveBiomePalette(biomeName: string): BiomePalette {
+  return BIOME_PALETTES[resolveBiomePaletteKey(biomeName)] ?? BIOME_PALETTES['Arid Canyon & Salt Flats'];
+}
+
 const STAR_CLASSES = [
   { code: 'G2V', label: 'Yellow Main-Sequence', color: '#E8C574', temp: '5,780 K' },
   { code: 'K4V', label: 'Amber Dwarf', color: '#D98E4A', temp: '4,620 K' },
@@ -159,10 +201,14 @@ const ORBITAL_NOTES = [
 
 export type HyperlaneType = 'major' | 'secondary' | 'smuggler';
 
+export type SectorNeighborMode = 'lore' | 'random';
+
 export interface SectorSystemNode {
   id: string;
   name: string;
   isPrimary: boolean;
+  isLore?: boolean;
+  grid?: string;
   x: number;
   y: number;
   radius: number;
@@ -177,6 +223,7 @@ export interface SectorSystemNode {
   routeType: HyperlaneType;
   exports: string;
   hook: string;
+  lore?: LoreWorldEntry;
 }
 
 export interface SectorLink {
@@ -228,6 +275,8 @@ export interface SectorMapBundle {
   sectorName: string;
   gridCoords: string;
   routeClass: string;
+  neighborMode: SectorNeighborMode;
+  hasLoreNeighbors: boolean;
   starClass: (typeof STAR_CLASSES)[number];
   palette: BiomePalette;
   nodes: SectorSystemNode[];
@@ -252,6 +301,8 @@ export interface SectorMapInput {
   security?: string;
   routeClass?: string;
   starportClass?: string;
+  gridCoords?: string;
+  neighborMode?: SectorNeighborMode;
 }
 
 function hashSeed(input: string): number {
@@ -303,15 +354,25 @@ export function getSectorMetaPreview(
   return { sectorName, gridCoords, starCode };
 }
 
+function inferHyperlaneTypeFromRoute(route?: string): HyperlaneType {
+  if (!route) return 'secondary';
+  const r = route.toLowerCase();
+  if (/(perlemian|corellian run|trade spine|hydian|rimma|trunk|major)/.test(r)) return 'major';
+  if (/(drift|secret|uncharted|smuggler|wild|unknown|anomaly|hidden|spur)/.test(r)) return 'smuggler';
+  return 'secondary';
+}
+
 export function buildSectorMap(input: SectorMapInput): SectorMapBundle {
   const key = `${input.planetName}|${input.region}|${input.biomeName}|${input.faction}|${input.routeClass ?? ''}`;
   const seed = hashSeed(key);
   const rng = createRng(seed);
 
   const sectorName = `${pickSeeded(SECTOR_PREFIXES, rng)} ${pickSeeded(SECTOR_SUFFIXES, rng)}`;
-  const gridCoords = pickRegionGrid(input.region, rng);
+  const gridCoords = input.gridCoords && /^[A-Z]-\d{1,2}$/i.test(input.gridCoords)
+    ? input.gridCoords.toUpperCase()
+    : pickRegionGrid(input.region, rng);
   const starClass = pickSeeded(STAR_CLASSES, rng);
-  const palette = BIOME_PALETTES[input.biomeName] ?? BIOME_PALETTES['Arid Canyon & Salt Flats'];
+  const palette = resolveBiomePalette(input.biomeName);
   const routeClass = input.routeClass && input.routeClass !== 'Any' ? input.routeClass : 'Secondary Trade Spur';
   const security = input.security && input.security !== 'Any' ? input.security : 'Moderate (Patrolled)';
 
@@ -319,10 +380,25 @@ export function buildSectorMap(input: SectorMapInput): SectorMapBundle {
   const centerX = 420;
   const centerY = 220;
 
+  const primaryNormalized = normalizeWorldName(input.planetName);
+  const nearbyLore = findNearbyCanonWorlds(gridCoords, 16, 'all').filter(
+    (w) => normalizeWorldName(w.name) !== primaryNormalized
+  );
+  const hasLoreNeighbors = nearbyLore.length > 0;
+  const requestedMode = input.neighborMode;
+  const neighborMode: SectorNeighborMode =
+    requestedMode === 'random'
+      ? 'random'
+      : hasLoreNeighbors
+        ? 'lore'
+        : 'random';
+
   const primaryNode: SectorSystemNode = {
     id: 'primary',
     name: input.planetName,
     isPrimary: true,
+    isLore: isLoreWorldName(input.planetName),
+    grid: gridCoords,
     x: centerX,
     y: centerY,
     radius: 13,
@@ -340,93 +416,184 @@ export function buildSectorMap(input: SectorMapInput): SectorMapBundle {
   };
 
   const neighborCount = 7;
-  const usedNames = new Set<string>([input.planetName]);
   const nodes: SectorSystemNode[] = [primaryNode];
   const links: SectorLink[] = [];
-
   const baseAngles = [-145, -88, -32, 22, 74, 132, 182];
 
-  for (let i = 0; i < neighborCount; i++) {
-    let nName = `${pickSeeded(PLANET_SYLLABLES_A, rng)}${pickSeeded(PLANET_SYLLABLES_B, rng)}-${intSeeded(2, 9, rng)}`;
-    let guard = 0;
-    while (usedNames.has(nName) && guard < 10) {
-      nName = `${pickSeeded(PLANET_SYLLABLES_A, rng)}${pickSeeded(PLANET_SYLLABLES_B, rng)}-${intSeeded(2, 9, rng)}`;
-      guard++;
+  if (neighborMode === 'lore' && nearbyLore.length > 0) {
+    const selectedLore = nearbyLore.slice(0, neighborCount);
+    const primaryCoord = parseGridCoord(gridCoords);
+
+    // Build stable radial layout that echoes actual galactic grid direction
+    const positioned: { world: (typeof selectedLore)[number]; angleRad: number; distScale: number }[] =
+      selectedLore.map((world, i) => {
+        const wc = parseGridCoord(world.grid);
+        let angleDeg = baseAngles[i % baseAngles.length] + intSeeded(-10, 10, rng);
+        if (primaryCoord && wc && (wc.colIndex !== primaryCoord.colIndex || wc.row !== primaryCoord.row)) {
+          angleDeg = (Math.atan2(wc.row - primaryCoord.row, wc.colIndex - primaryCoord.colIndex) * 180) / Math.PI;
+          angleDeg += (i % 2 === 0 ? 1 : -1) * 8;
+        }
+        const distNorm = Math.min(1, world.distanceSq / 3.2);
+        const distScale = 128 + distNorm * 92 + (i % 2 === 0 ? 10 : -6);
+        return {
+          world,
+          angleRad: (angleDeg * Math.PI) / 180,
+          distScale,
+        };
+      });
+
+    for (let i = 0; i < positioned.length; i++) {
+      const { world, angleRad: rawAngle, distScale } = positioned[i];
+      let x = Math.round(Math.max(88, Math.min(752, centerX + Math.cos(rawAngle) * distScale * 1.38)));
+      let y = Math.round(Math.max(60, Math.min(378, centerY + Math.sin(rawAngle) * distScale * 0.78)));
+
+      // Light repulsion pass so nearby/same-grid lore systems remain easy to read and click
+      for (let attempt = 0; attempt < 6; attempt++) {
+        const tooClose = nodes.some((existing) => Math.hypot(existing.x - x, existing.y - y) < 88);
+        if (!tooClose) break;
+        const nudged = ((baseAngles[(i + attempt) % baseAngles.length] + attempt * 18) * Math.PI) / 180;
+        x = Math.round(Math.max(88, Math.min(752, centerX + Math.cos(nudged) * (distScale * 1.36))));
+        y = Math.round(Math.max(60, Math.min(378, centerY + Math.sin(nudged) * (distScale * 0.78))));
+      }
+
+      const routeType = inferHyperlaneTypeFromRoute(world.route);
+      const distancePc = world.distanceSq === 0 ? 0.6 : Number((world.distanceSq * 3.8).toFixed(1));
+      const hours =
+        routeType === 'major'
+          ? Math.max(2, Math.round(distancePc * 1.4))
+          : routeType === 'secondary'
+            ? Math.max(4, Math.round(distancePc * 2.2))
+            : Math.max(8, Math.round(distancePc * 3.1));
+      const travelTime = hours >= 24 ? `${Math.round(hours / 6) / 4}d` : `${hours}h`;
+      const astrogationDc =
+        routeType === 'major'
+          ? Math.min(13, 9 + Math.floor(world.distanceSq))
+          : routeType === 'secondary'
+            ? Math.min(16, 11 + Math.floor(world.distanceSq))
+            : Math.min(19, 14 + Math.floor(world.distanceSq));
+
+      const faction = rng() < 0.25 ? input.faction : pickSeeded(UNIFIED_FACTIONS, rng);
+      const nSec = pickSeeded(PLANET_SECURITY_LEVELS, rng);
+      const id = `lore-${i}`;
+
+      nodes.push({
+        id,
+        name: world.name,
+        isPrimary: false,
+        isLore: true,
+        grid: world.grid,
+        x,
+        y,
+        radius: routeType === 'major' ? 9 : routeType === 'secondary' ? 7.5 : 6.5,
+        region: world.region,
+        biome: world.biome,
+        faction,
+        security: nSec,
+        distancePc,
+        travelTime,
+        astrogationDc,
+        fuelCostCr: Math.round(distancePc * 35 + (routeType === 'smuggler' ? 90 : 20)),
+        routeType,
+        exports: pickSeeded(PLANET_EXPORTS, rng),
+        hook: world.hook,
+        lore: world,
+      });
+
+      links.push({
+        from: 'primary',
+        to: id,
+        routeType,
+        distancePc,
+        travelTime,
+        dc: astrogationDc,
+      });
     }
-    usedNames.add(nName);
+  } else {
+    const usedNames = new Set<string>([primaryNormalized]);
 
-    const angleDeg = baseAngles[i] + intSeeded(-14, 14, rng);
-    const angleRad = (angleDeg * Math.PI) / 180;
-    const distScale = i % 2 === 0 ? intSeeded(155, 220, rng) : intSeeded(125, 185, rng);
-    const rx = distScale * 1.38;
-    const ry = distScale * 0.78;
-    const x = Math.round(Math.max(82, Math.min(758, centerX + Math.cos(angleRad) * rx)));
-    const y = Math.round(Math.max(58, Math.min(380, centerY + Math.sin(angleRad) * ry)));
+    for (let i = 0; i < neighborCount; i++) {
+      let nName = `${pickSeeded(PLANET_SYLLABLES_A, rng)}${pickSeeded(PLANET_SYLLABLES_B, rng)}-${intSeeded(2, 9, rng)}`;
+      let guard = 0;
+      while ((usedNames.has(normalizeWorldName(nName)) || isLoreWorldName(nName)) && guard < 40) {
+        nName = `${pickSeeded(PLANET_SYLLABLES_A, rng)}${pickSeeded(PLANET_SYLLABLES_B, rng)}-${intSeeded(2, 9, rng)}`;
+        guard++;
+      }
+      usedNames.add(normalizeWorldName(nName));
 
-    const faction = rng() < 0.34 ? input.faction : pickSeeded(UNIFIED_FACTIONS, rng);
-    const biome = pickSeeded(PLANET_BIOMES, rng).name;
-    const nSec = pickSeeded(PLANET_SECURITY_LEVELS, rng);
-    const routeType: HyperlaneType =
-      routeClass === 'Major Hyperlane'
-        ? i < 3
-          ? 'major'
-          : i < 5
-            ? 'secondary'
-            : 'smuggler'
-        : routeClass === 'Uncharted Anomaly'
-          ? i < 2
-            ? 'secondary'
-            : 'smuggler'
-          : i < 2
+      const angleDeg = baseAngles[i] + intSeeded(-14, 14, rng);
+      const angleRad = (angleDeg * Math.PI) / 180;
+      const distScale = i % 2 === 0 ? intSeeded(155, 220, rng) : intSeeded(125, 185, rng);
+      const rx = distScale * 1.38;
+      const ry = distScale * 0.78;
+      const x = Math.round(Math.max(82, Math.min(758, centerX + Math.cos(angleRad) * rx)));
+      const y = Math.round(Math.max(58, Math.min(380, centerY + Math.sin(angleRad) * ry)));
+
+      const faction = rng() < 0.34 ? input.faction : pickSeeded(UNIFIED_FACTIONS, rng);
+      const biome = pickSeeded(PLANET_BIOMES, rng).name;
+      const nSec = pickSeeded(PLANET_SECURITY_LEVELS, rng);
+      const routeType: HyperlaneType =
+        routeClass === 'Major Hyperlane'
+          ? i < 3
             ? 'major'
             : i < 5
               ? 'secondary'
-              : 'smuggler';
+              : 'smuggler'
+          : routeClass === 'Uncharted Anomaly'
+            ? i < 2
+              ? 'secondary'
+              : 'smuggler'
+            : i < 2
+              ? 'major'
+              : i < 5
+                ? 'secondary'
+                : 'smuggler';
 
-    const distancePc = Number((2.4 + rng() * 14.5).toFixed(1));
-    const hours =
-      routeType === 'major'
-        ? intSeeded(4, 14, rng)
-        : routeType === 'secondary'
-          ? intSeeded(12, 34, rng)
-          : intSeeded(24, 62, rng);
-    const travelTime = hours >= 24 ? `${Math.round(hours / 6) / 4}d` : `${hours}h`;
-    const astrogationDc =
-      routeType === 'major'
-        ? intSeeded(9, 12, rng)
-        : routeType === 'secondary'
-          ? intSeeded(12, 15, rng)
-          : intSeeded(15, 19, rng);
+      const distancePc = Number((2.4 + rng() * 14.5).toFixed(1));
+      const hours =
+        routeType === 'major'
+          ? intSeeded(4, 14, rng)
+          : routeType === 'secondary'
+            ? intSeeded(12, 34, rng)
+            : intSeeded(24, 62, rng);
+      const travelTime = hours >= 24 ? `${Math.round(hours / 6) / 4}d` : `${hours}h`;
+      const astrogationDc =
+        routeType === 'major'
+          ? intSeeded(9, 12, rng)
+          : routeType === 'secondary'
+            ? intSeeded(12, 15, rng)
+            : intSeeded(15, 19, rng);
 
-    const id = `sys-${i}`;
-    nodes.push({
-      id,
-      name: nName,
-      isPrimary: false,
-      x,
-      y,
-      radius: routeType === 'major' ? 9 : routeType === 'secondary' ? 7.5 : 6.5,
-      region: input.region,
-      biome,
-      faction,
-      security: nSec,
-      distancePc,
-      travelTime,
-      astrogationDc,
-      fuelCostCr: Math.round(distancePc * 35 + (routeType === 'smuggler' ? 90 : 20)),
-      routeType,
-      exports: pickSeeded(PLANET_EXPORTS, rng),
-      hook: pickSeeded(NEIGHBOR_HOOKS, rng),
-    });
+      const id = `sys-${i}`;
+      nodes.push({
+        id,
+        name: nName,
+        isPrimary: false,
+        isLore: false,
+        x,
+        y,
+        radius: routeType === 'major' ? 9 : routeType === 'secondary' ? 7.5 : 6.5,
+        region: input.region,
+        biome,
+        faction,
+        security: nSec,
+        distancePc,
+        travelTime,
+        astrogationDc,
+        fuelCostCr: Math.round(distancePc * 35 + (routeType === 'smuggler' ? 90 : 20)),
+        routeType,
+        exports: pickSeeded(PLANET_EXPORTS, rng),
+        hook: pickSeeded(NEIGHBOR_HOOKS, rng),
+      });
 
-    links.push({
-      from: 'primary',
-      to: id,
-      routeType,
-      distancePc,
-      travelTime,
-      dc: astrogationDc,
-    });
+      links.push({
+        from: 'primary',
+        to: id,
+        routeType,
+        distancePc,
+        travelTime,
+        dc: astrogationDc,
+      });
+    }
   }
 
   // Add realistic ring links between neighboring systems
@@ -692,6 +859,8 @@ export function buildSectorMap(input: SectorMapInput): SectorMapBundle {
     sectorName,
     gridCoords,
     routeClass,
+    neighborMode,
+    hasLoreNeighbors,
     starClass,
     palette,
     nodes,
