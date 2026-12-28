@@ -17,9 +17,16 @@ import {
   NPC_PRESETS,
   UNIFIED_FACTIONS,
 } from '../lib/sw5e/playabilityData';
-import { formatMod, type GeneratorOptions } from '../lib/generators';
+import {
+  PLANET_HYPERLANE_CLASSES,
+  PLANET_POP_TIERS,
+  PLANET_SECURITY_LEVELS,
+  PLANET_STARPORT_CLASSES,
+} from '../lib/sw5e/sectorMapData';
+import { formatMod, type GeneratorOptions, type PlanetJumpOverride } from '../lib/generators';
 import { BannerArtwork } from './BannerArtwork';
 import { CombatTracker } from './CombatTracker';
+import { SectorMapPanel } from './SectorMapPanel';
 
 const COMBAT_TRACKER_KEY = 'holocron-foundry-combat-tracker-v1';
 
@@ -37,7 +44,7 @@ export const CATEGORY_COPY: Record<GeneratorCategory, CategoryMeta> = {
   planet: {
     heading: 'Planets & Sectors',
     description:
-      'Build frontier systems with locked regions, biomes, and controlling factions plus arrival openers and starport details.',
+      'Build worlds with region, biome, faction, security, starport, population, and hyperlane filters—plus interactive sector, orbital, and surface maps.',
   },
   loot: {
     heading: 'Loot, Gear & Cybernetics',
@@ -78,6 +85,7 @@ interface GeneratorViewProps {
   current: GeneratedPayload;
   sessionHistory: GeneratedPayload[];
   onGenerate: () => void;
+  onJumpToPlanet?: (override: PlanetJumpOverride) => void;
   onSelectHistory: (item: GeneratedPayload) => void;
   onSave: (item: GeneratedPayload) => Promise<boolean>;
   isSaving: boolean;
@@ -90,6 +98,7 @@ export function GeneratorView({
   current,
   sessionHistory,
   onGenerate,
+  onJumpToPlanet,
   onSelectHistory,
   onSave,
   isSaving,
@@ -302,6 +311,58 @@ export function GeneratorView({
                   <option value="Any">Any Faction</option>
                   {UNIFIED_FACTIONS.map((f) => (
                     <option key={f} value={f}>{f}</option>
+                  ))}
+                </select>
+              </label>
+              <label className="flex flex-col gap-1.5 text-xs text-[#9AA4B2]">
+                <span>Hyperlane Route</span>
+                <select
+                  value={options.planetRoute}
+                  onChange={(e) => update('planetRoute', e.target.value)}
+                  className="h-9 rounded-lg border border-[#283141] bg-[#131821] px-3 text-sm text-[#F1F3F5] focus:border-[#D99B38] focus:outline-none"
+                >
+                  <option value="Any">Any Route</option>
+                  {PLANET_HYPERLANE_CLASSES.map((rt) => (
+                    <option key={rt} value={rt}>{rt}</option>
+                  ))}
+                </select>
+              </label>
+              <label className="flex flex-col gap-1.5 text-xs text-[#9AA4B2]">
+                <span>Security</span>
+                <select
+                  value={options.planetSecurity}
+                  onChange={(e) => update('planetSecurity', e.target.value)}
+                  className="h-9 rounded-lg border border-[#283141] bg-[#131821] px-3 text-sm text-[#F1F3F5] focus:border-[#D99B38] focus:outline-none"
+                >
+                  <option value="Any">Any Security</option>
+                  {PLANET_SECURITY_LEVELS.map((s) => (
+                    <option key={s} value={s}>{s}</option>
+                  ))}
+                </select>
+              </label>
+              <label className="flex flex-col gap-1.5 text-xs text-[#9AA4B2]">
+                <span>Starport Class</span>
+                <select
+                  value={options.planetStarport}
+                  onChange={(e) => update('planetStarport', e.target.value)}
+                  className="h-9 rounded-lg border border-[#283141] bg-[#131821] px-3 text-sm text-[#F1F3F5] focus:border-[#D99B38] focus:outline-none"
+                >
+                  <option value="Any">Any Starport</option>
+                  {PLANET_STARPORT_CLASSES.map((sp) => (
+                    <option key={sp} value={sp}>{sp}</option>
+                  ))}
+                </select>
+              </label>
+              <label className="flex flex-col gap-1.5 text-xs text-[#9AA4B2]">
+                <span>Population</span>
+                <select
+                  value={options.planetPopulation}
+                  onChange={(e) => update('planetPopulation', e.target.value)}
+                  className="h-9 rounded-lg border border-[#283141] bg-[#131821] px-3 text-sm text-[#F1F3F5] focus:border-[#D99B38] focus:outline-none"
+                >
+                  <option value="Any">Any Size</option>
+                  {PLANET_POP_TIERS.map((p) => (
+                    <option key={p} value={p}>{p}</option>
                   ))}
                 </select>
               </label>
@@ -901,6 +962,13 @@ export function GeneratorView({
           </div>
         )}
       </article>
+
+      {category === 'planet' && (
+        <SectorMapPanel
+          planet={current}
+          onJumpToSystem={onJumpToPlanet}
+        />
+      )}
 
       {category === 'encounter' && (
         <CombatTracker

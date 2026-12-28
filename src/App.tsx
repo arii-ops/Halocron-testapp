@@ -16,7 +16,13 @@ import {
   Zap,
 } from 'lucide-react';
 import type { DiceRollRecord, GeneratedPayload, GeneratorCategory, HealthInfo, SavedEntry } from './types';
-import { DEFAULT_OPTIONS, generateByCategory, type GeneratorOptions } from './lib/generators';
+import {
+  DEFAULT_OPTIONS,
+  generateByCategory,
+  generatePlanet,
+  type GeneratorOptions,
+  type PlanetJumpOverride,
+} from './lib/generators';
 import type { ParsedRollResult } from './lib/dice';
 import { GeneratorView } from './components/GeneratorView';
 import { ReferenceView } from './components/ReferenceView';
@@ -114,6 +120,15 @@ export default function App() {
     setHistoryMap((prev) => ({
       ...prev,
       [cat]: [next, ...prev[cat]].slice(0, 8),
+    }));
+  };
+
+  const handleJumpToPlanet = (override: PlanetJumpOverride) => {
+    const next = generatePlanet(options, override);
+    setCurrentMap((prev) => ({ ...prev, planet: next }));
+    setHistoryMap((prev) => ({
+      ...prev,
+      planet: [next, ...prev.planet].slice(0, 8),
     }));
   };
 
@@ -401,6 +416,11 @@ export default function App() {
                       next.npcClass !== options.npcClass ||
                       next.npcFaction !== options.npcFaction)) ||
                   (route === 'starship' && next.shipFaction !== options.shipFaction) ||
+                  (route === 'planet' &&
+                    (next.planetBiome !== options.planetBiome ||
+                      next.planetFaction !== options.planetFaction ||
+                      next.planetRoute !== options.planetRoute ||
+                      next.planetSecurity !== options.planetSecurity)) ||
                   (route === 'loot' && next.lootCategory !== options.lootCategory) ||
                   (route === 'downtime' && next.downtimeActivity !== options.downtimeActivity);
                 setOptions(next);
@@ -416,6 +436,7 @@ export default function App() {
               current={currentMap[route]}
               sessionHistory={historyMap[route]}
               onGenerate={() => handleGenerate(route)}
+              onJumpToPlanet={handleJumpToPlanet}
               onSelectHistory={(item) => handleSelectHistory(route, item)}
               onSave={handleSaveEntry}
               isSaving={isSaving}

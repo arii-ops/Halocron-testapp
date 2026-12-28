@@ -68,6 +68,13 @@ import {
   PLANET_ARRIVAL_OPENERS,
   UNIFIED_FACTIONS,
 } from './sw5e/playabilityData';
+import {
+  getSectorMetaPreview,
+  PLANET_HYPERLANE_CLASSES,
+  PLANET_POP_TIERS,
+  PLANET_SECURITY_LEVELS,
+  PLANET_STARPORT_CLASSES,
+} from './sw5e/sectorMapData';
 import type { AbilityScores, EncounterEnemy, GeneratedPayload, GeneratorCategory } from '../types';
 
 function pick<T>(arr: readonly T[]): T {
@@ -105,6 +112,10 @@ export interface GeneratorOptions {
   planetRegion: string;
   planetBiome: string;
   planetFaction: string;
+  planetSecurity: string;
+  planetStarport: string;
+  planetPopulation: string;
+  planetRoute: string;
   // Loot
   lootCategory: 'any' | 'weapon' | 'armor' | 'cybernetic' | 'chassis';
   lootRarity: 'any' | EnhancedRarity;
@@ -147,6 +158,10 @@ export const DEFAULT_OPTIONS: GeneratorOptions = {
   planetRegion: 'Any',
   planetBiome: 'Any',
   planetFaction: 'Any',
+  planetSecurity: 'Any',
+  planetStarport: 'Any',
+  planetPopulation: 'Any',
+  planetRoute: 'Any',
   lootCategory: 'any',
   lootRarity: 'any',
   lootOrigin: 'Any',
@@ -470,33 +485,96 @@ export function generateNpc(opts: GeneratorOptions): GeneratedPayload {
   };
 }
 
-export function generatePlanet(opts: GeneratorOptions): GeneratedPayload {
-  const name = `${pick(PLANET_SYLLABLES_A)}${pick(PLANET_SYLLABLES_B)}-${randInt(2, 9)}${pick(['', '', ' Prime', ' IV', ' Station'])}`.trim();
-  const region = opts.planetRegion !== 'Any' ? opts.planetRegion : pick(GALACTIC_REGIONS);
-  const biome =
-    opts.planetBiome !== 'Any'
-      ? PLANET_BIOMES.find((b) => b.name === opts.planetBiome) ?? pick(PLANET_BIOMES)
-      : pick(PLANET_BIOMES);
-  const controllingFaction = opts.planetFaction !== 'Any' ? opts.planetFaction : pick(UNIFIED_FACTIONS);
+export interface PlanetJumpOverride {
+  name: string;
+  region?: string;
+  biome?: string;
+  faction?: string;
+  security?: string;
+  routeClass?: string;
+  grid?: string;
+}
+
+export function generatePlanet(opts: GeneratorOptions, override?: PlanetJumpOverride): GeneratedPayload {
+  const name =
+    override?.name ??
+    `${pick(PLANET_SYLLABLES_A)}${pick(PLANET_SYLLABLES_B)}-${randInt(2, 9)}${pick(['', '', ' Prime', ' IV', ' Station'])}`.trim();
+  const region =
+    override?.region && override.region !== 'Any'
+      ? override.region
+      : opts.planetRegion !== 'Any'
+        ? opts.planetRegion
+        : pick(GALACTIC_REGIONS);
+  const chosenBiomeName =
+    override?.biome && override.biome !== 'Any'
+      ? override.biome
+      : opts.planetBiome !== 'Any'
+        ? opts.planetBiome
+        : undefined;
+  const biome = chosenBiomeName
+    ? PLANET_BIOMES.find((b) => b.name === chosenBiomeName) ?? pick(PLANET_BIOMES)
+    : pick(PLANET_BIOMES);
+  const controllingFaction =
+    override?.faction && override.faction !== 'Any'
+      ? override.faction
+      : opts.planetFaction !== 'Any'
+        ? opts.planetFaction
+        : pick(UNIFIED_FACTIONS);
+  const security =
+    override?.security && override.security !== 'Any'
+      ? override.security
+      : opts.planetSecurity !== 'Any'
+        ? opts.planetSecurity
+        : pick(PLANET_SECURITY_LEVELS);
+  const starportClass =
+    opts.planetStarport !== 'Any' ? opts.planetStarport : pick(PLANET_STARPORT_CLASSES);
+  const pop =
+    opts.planetPopulation !== 'Any' ? opts.planetPopulation : pick(PLANET_POP_TIERS);
+  const routeClass =
+    override?.routeClass && override.routeClass !== 'Any'
+      ? override.routeClass
+      : opts.planetRoute !== 'Any'
+        ? opts.planetRoute
+        : pick(PLANET_HYPERLANE_CLASSES);
+
   const gov = pick(GOVERNMENTS);
   const exports = pickMany(PLANET_EXPORTS, 2);
   const complication = pick(PLANET_COMPLICATIONS);
   const arrival = pick(PLANET_ARRIVAL_OPENERS);
-  const popSizes = ['Outpost (~1,200)', 'Frontier Town (18,000)', 'Mid-sized Colony (420,000)', 'Major Hub (12M)', 'Dense World (4.8B)'];
   const atmoTypes = ['Type I (Breathable)', 'Type II (Mask Advised)', 'Type I (Thin / High Altitude)', 'Type III (Filter Required)'];
   const gravityValues = ['0.85 G', '0.94 G', '1.0 G', '1.12 G', '1.25 G'];
   const dayLen = `${randInt(16, 42)} standard hrs`;
-  const pop = pick(popSizes);
   const atmo = pick(atmoTypes);
   const gravity = pick(gravityValues);
-  const starportClass = pick(['Standard (Full Repair)', 'Limited (Fuel & Basic Parts)', 'Imperial Dock (Heavy Fees)', 'Landing Field Only']);
-  const dockFee = `${randInt(25, 250)} cr/day`;
-  const bribeDc = `DC ${randInt(12, 16)}`;
 
+  const feeBase =
+    starportClass === 'Imperial / Core Class'
+      ? randInt(160, 340)
+      : starportClass === 'Standard (Full Repair)'
+        ? randInt(75, 190)
+        : starportClass === 'Limited (Fuel & Parts)'
+          ? randInt(35, 110)
+          : randInt(0, 35);
+  const dockFee = feeBase === 0 ? 'Free (unimproved)' : `${feeBase} cr/day`;
+
+  const bribeBase =
+    security === 'High (Blockaded)'
+      ? randInt(15, 18)
+      : security === 'Moderate (Patrolled)'
+        ? randInt(12, 15)
+        : randInt(9, 12);
+  const bribeDc = `DC ${bribeBase}`;
+
+  const rawSectorMeta = getSectorMetaPreview(name, region, biome.name, routeClass);
+  const sectorMeta = override?.grid
+    ? { ...rawSectorMeta, gridCoords: override.grid }
+    : rawSectorMeta;
   const subtitle = `${region} · ${biome.name} · ${controllingFaction}`;
   const summary = `${arrival}`;
 
   const traitRows = [
+    { label: 'Sector & Grid', value: `${sectorMeta.sectorName} · Grid ${sectorMeta.gridCoords} (${sectorMeta.starCode} Primary)` },
+    { label: 'Hyperlane & Security', value: `${routeClass} · ${security}` },
     { label: 'Controlling Faction', value: `${controllingFaction} (${gov})` },
     { label: 'Climate', value: biome.climate },
     { label: 'Starport & Dock Fee', value: `${starportClass} · ${dockFee}` },
@@ -522,11 +600,11 @@ export function generatePlanet(opts: GeneratorOptions): GeneratedPayload {
     category: 'planet',
     sourceBook: 'Wretched Hives',
     summary,
-    meta: [atmo, starportClass, `Gravity ${gravity}`],
+    meta: [sectorMeta.gridCoords, routeClass, security, starportClass, atmo, `Gravity ${gravity}`],
     stats: [
-      { label: 'Population', value: pop.split(' ')[0] },
+      { label: 'Sector Grid', value: sectorMeta.gridCoords },
       { label: 'Day Cycle', value: dayLen },
-      { label: 'Dock Fee', value: dockFee.split('/')[0] },
+      { label: 'Dock Fee', value: feeBase === 0 ? '0 cr' : `${feeBase} cr` },
       { label: 'Bribe DC', value: bribeDc },
     ],
     traitRows,
