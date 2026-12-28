@@ -75,6 +75,23 @@ import {
   PLANET_SECURITY_LEVELS,
   PLANET_STARPORT_CLASSES,
 } from './sw5e/sectorMapData';
+import {
+  CLAN_SIGNATURES,
+  MANDO_ARMOR_MODULES,
+  MANDO_CLAN_NAMES,
+  MANDO_COLOR_SCHEMES,
+  MANDO_HOMEWORLDS,
+  MANDO_HOOKS,
+  MANDO_MOTTOS,
+  MANDO_POSTURES,
+  MANDO_SIGNETS,
+  MANDO_STRONGHOLDS,
+  MANDO_WEAPONS,
+  RELIC_ARTIFACTS,
+  RELIC_CONTAINERS,
+  RELIC_ORIGINS,
+  RELIC_OWNERS,
+} from './sw5e/forgeData';
 import type { AbilityScores, EncounterEnemy, GeneratedPayload, GeneratorCategory } from '../types';
 
 function pick<T>(arr: readonly T[]): T {
@@ -146,6 +163,15 @@ export interface GeneratorOptions {
   // Cantina
   cantinaVibe: string;
   cantinaFaction: string;
+  // Mandalorian Forge
+  mandoFocus: 'clan' | 'loadout' | 'squad';
+  mandoClan: string;
+  mandoPosture: string;
+  mandoHomeworld: string;
+  // Sith & Ancient Relics
+  relicAlignment: 'any' | 'Dark Side' | 'Light Side' | 'Neutral / Ancient';
+  relicType: 'any' | 'Holocron' | 'Weapon / Hilt' | 'Armor / Mask' | 'Ritual Artifact';
+  relicEra: string;
 }
 
 export const DEFAULT_OPTIONS: GeneratorOptions = {
@@ -186,6 +212,13 @@ export const DEFAULT_OPTIONS: GeneratorOptions = {
   downtimeRisk: 'mid',
   cantinaVibe: 'Any',
   cantinaFaction: 'Any',
+  mandoFocus: 'loadout',
+  mandoClan: 'Any',
+  mandoPosture: 'Any',
+  mandoHomeworld: 'Any',
+  relicAlignment: 'any',
+  relicType: 'any',
+  relicEra: 'Any',
 };
 
 const CR_TABLE: { cr: string; xp: number; hpMult: number; acBase: number; prof: number }[] = [
@@ -1318,6 +1351,234 @@ export function generateCantina(opts: GeneratorOptions): GeneratedPayload {
   };
 }
 
+export function generateMandalorian(opts: GeneratorOptions): GeneratedPayload {
+  const clan = opts.mandoClan !== 'Any' ? opts.mandoClan : pick(MANDO_CLAN_NAMES);
+  const sig = CLAN_SIGNATURES[clan];
+  const posture =
+    opts.mandoPosture !== 'Any'
+      ? MANDO_POSTURES.find((p) => p.id === opts.mandoPosture) ?? pick(MANDO_POSTURES)
+      : sig
+        ? MANDO_POSTURES.find((p) => p.id === sig.defaultPostureId) ?? pick(MANDO_POSTURES)
+        : pick(MANDO_POSTURES);
+  const isMaul = posture.id === 'shadow-collective';
+  const isDeathWatch = posture.id === 'death-watch';
+  const isOrdo = posture.id === 'clan-ordo' || clan === 'Clan Ordo';
+
+  const resolvedClan =
+    opts.mandoClan !== 'Any'
+      ? opts.mandoClan
+      : isMaul || isDeathWatch
+        ? 'Clan Vizsla'
+        : isOrdo
+          ? 'Clan Ordo'
+          : clan;
+  const resolvedSig = CLAN_SIGNATURES[resolvedClan];
+
+  const homeworld =
+    opts.mandoHomeworld !== 'Any'
+      ? opts.mandoHomeworld
+      : isMaul
+        ? 'Mandalore (O-7)'
+        : isDeathWatch
+          ? 'Concordia (O-7)'
+          : resolvedSig?.defaultHomeworld ?? pick(MANDO_HOMEWORLDS);
+
+  const signet = isMaul
+    ? 'Horned Zabrak / Vizsla Crest (Shadow Collective)'
+    : resolvedSig?.defaultSignet ?? pick(MANDO_SIGNETS);
+  const motto = isMaul
+    ? 'Strength decides the throne — the Darksaber answers only to power.'
+    : resolvedSig?.defaultMotto ?? pick(MANDO_MOTTOS);
+  const scheme = isMaul
+    ? { colors: 'Mauldalorian Crimson & Horned Obsidian', meaning: 'Shadow Collective — allegiance forged under Maul' }
+    : isDeathWatch
+      ? { colors: 'Death Watch Slate Blue & Black', meaning: 'Clan Vizsla — militant restoration of the old ways' }
+      : resolvedSig?.defaultColors ?? pick(MANDO_COLOR_SCHEMES);
+  const stronghold = isMaul
+    ? 'Shadow Collective spire command room overlooking Sundari’s glassed docks and detention vaults.'
+    : resolvedSig?.defaultStronghold ?? pick(MANDO_STRONGHOLDS);
+  const hook = isMaul
+    ? 'Supporters of Clan Vizsla and Maul’s Super Commandos clash over a hidden Darksaber-era weapons cache beneath Sundari.'
+    : resolvedSig?.defaultHook ?? pick(MANDO_HOOKS);
+
+  const primaryWeapon = isOrdo
+    ? MANDO_WEAPONS.find((w) => w.name.includes('Ordo')) ?? pick(MANDO_WEAPONS)
+    : isMaul
+      ? MANDO_WEAPONS.find((w) => w.name.includes('Darksaber')) ?? pick(MANDO_WEAPONS)
+      : pick(MANDO_WEAPONS);
+  const secondaryWeapon = pick(MANDO_WEAPONS.filter((w) => w.name !== primaryWeapon.name));
+  const modules = pickMany(MANDO_ARMOR_MODULES, opts.mandoFocus === 'squad' ? 2 : 3);
+  const warriorName = `${pick(FIRST_NAMES)} ${resolvedClan.replace('Clan ', '')}`;
+  const isSquad = opts.mandoFocus === 'squad';
+  const isClan = opts.mandoFocus === 'clan';
+
+  const title = isClan
+    ? `${resolvedClan} — ${posture.label}`
+    : isSquad
+      ? `${resolvedClan} ${isMaul ? 'Super Commando Squad' : isDeathWatch ? 'Death Watch Strike Team' : 'Fireteam'}`
+      : `${warriorName} (${resolvedClan})`;
+  const subtitle = `${posture.label} · ${homeworld} · ${scheme.colors}`;
+  const summary = isClan
+    ? `${posture.creedNote} Banner signet: ${signet.split(' (')[0]}.`
+    : isSquad
+      ? `Three-warrior ${posture.label.toLowerCase()} strike unit staging from ${homeworld}. ${posture.creedNote}`
+      : `Armored in ${scheme.colors.toLowerCase()} beskar-alloy (${scheme.meaning.toLowerCase()}). ${motto}`;
+
+  const enemies: EncounterEnemy[] = isSquad
+    ? [
+        {
+          name: `${resolvedClan} ${isMaul ? 'Super Commando Captain' : isDeathWatch ? 'Death Watch Officer' : 'Sergeant'}`,
+          count: 1,
+          cr: '4',
+          xpEach: 1100,
+          ac: 18,
+          hp: 68,
+          role: 'Team Leader / Beskar',
+          signatureAction: `${primaryWeapon.name}: ${primaryWeapon.detail.split(';')[0]}`,
+        },
+        {
+          name: `${resolvedClan} ${isMaul ? 'Super Commando' : isDeathWatch ? 'Death Watch Raider' : 'Striker'}`,
+          count: 2,
+          cr: '2',
+          xpEach: 450,
+          ac: 16,
+          hp: 42,
+          role: 'Jetpack Skirmisher',
+          signatureAction: `${modules[0].name}: ${modules[0].detail.split(';')[0]}`,
+        },
+      ]
+    : [
+        {
+          name: warriorName,
+          count: 1,
+          cr: '3',
+          xpEach: 700,
+          ac: 17,
+          hp: 58,
+          role: posture.label,
+          signatureAction: `${primaryWeapon.name}: ${primaryWeapon.detail.split(';')[0]}`,
+        },
+      ];
+
+  const traitRows = [
+    { label: 'Clan & Homeworld', value: `${resolvedClan} · ${homeworld}` },
+    { label: 'Armor Colors & Meaning', value: `${scheme.colors} — ${scheme.meaning}` },
+    { label: 'Signet', value: signet },
+    { label: 'Helmet / Creed Rule', value: posture.helmetRule },
+    { label: 'Clan Motto', value: motto },
+  ];
+
+  const actionRows = [
+    { name: primaryWeapon.name, tag: 'Primary', detail: primaryWeapon.detail },
+    { name: secondaryWeapon.name, tag: 'Backup', detail: secondaryWeapon.detail },
+    ...modules.map((m) => ({ name: m.name, tag: m.slot, detail: m.detail })),
+  ];
+
+  const markdown = [
+    `### ${title}`,
+    `*${subtitle} · Mandalorian Forge*`,
+    '',
+    ...traitRows.map((r) => `- **${r.label}:** ${r.value}`),
+    '',
+    ...actionRows.map((a) => `- **${a.name} (${a.tag}):** ${a.detail}`),
+    `- **Stronghold:** ${stronghold}`,
+    `- **Hook:** ${hook}`,
+  ].join('\n');
+
+  return {
+    title,
+    subtitle,
+    category: 'mandalorian',
+    sourceBook: 'Mandalorian Forge',
+    summary,
+    meta: [clan, posture.label, homeworld.split(' (')[0], isSquad ? '3 Warriors' : isClan ? 'Clan Profile' : 'Solo Loadout'],
+    propertyTags: ['Beskar-Weave', ...modules.map((m) => m.slot)],
+    stats: [
+      { label: 'Armor Class', value: isSquad ? '16–18' : '17' },
+      { label: 'Homeworld', value: homeworld.split(' (')[0] },
+      { label: 'Modules', value: String(modules.length) },
+      { label: 'Combatants', value: isSquad ? '3' : '1' },
+    ],
+    traitRows,
+    actionRows,
+    enemies,
+    sections: [
+      { heading: 'Covert / Stronghold', body: stronghold },
+      { heading: 'Active Clan Hook', body: hook },
+    ],
+    markdown,
+  };
+}
+
+export function generateRelic(opts: GeneratorOptions): GeneratedPayload {
+  let pool = RELIC_ARTIFACTS;
+  if (opts.relicAlignment !== 'any') {
+    pool = pool.filter((r) => r.alignment === opts.relicAlignment);
+  }
+  if (opts.relicType !== 'any') {
+    pool = pool.filter((r) => r.type === opts.relicType);
+  }
+  if (opts.relicEra !== 'Any') {
+    const q = opts.relicEra.toLowerCase();
+    const eraFiltered = pool.filter((r) => r.era.toLowerCase().includes(q));
+    if (eraFiltered.length > 0) pool = eraFiltered;
+  }
+
+  const art = pick(pool.length > 0 ? pool : RELIC_ARTIFACTS);
+  const owner = pick(RELIC_OWNERS);
+  const container = pick(RELIC_CONTAINERS);
+  const estValue = randInt(3, 18) * 500;
+  const origin = art.originWorld || pick(RELIC_ORIGINS);
+
+  const traitRows = [
+    { label: 'Era & Origin', value: `${art.era} · ${origin}` },
+    { label: 'Alignment & Type', value: `${art.alignment} · ${art.type}` },
+    { label: 'Containment / Study DC', value: art.containmentDc },
+    { label: 'Last Known Owner', value: owner },
+    { label: 'Containment Housing', value: container },
+  ];
+
+  const actionRows = [
+    { name: 'Active Mechanical Property', tag: art.type, detail: art.activeTrait },
+    { name: 'Complication / Curse', tag: 'Hazard', detail: art.complication },
+  ];
+
+  const markdown = [
+    `### ${art.name}`,
+    `*${art.alignment} ${art.type} · ${art.era} · Sith & Ancient Relics*`,
+    '',
+    `> ${art.powerSummary}`,
+    '',
+    ...traitRows.map((r) => `- **${r.label}:** ${r.value}`),
+    `- **Active Property:** ${art.activeTrait}`,
+    `- **Complication / Curse:** ${art.complication}`,
+    `- **Collector Value:** ~${estValue.toLocaleString()} cr`,
+  ].join('\n');
+
+  return {
+    title: art.name,
+    subtitle: `${art.alignment} ${art.type} · ${art.era}`,
+    category: 'relic',
+    sourceBook: 'Wretched Hives / Vault',
+    summary: art.powerSummary,
+    meta: [art.alignment, art.type, origin.split(' (')[0]],
+    propertyTags: [art.containmentDc, art.type, 'Attunement / Study'],
+    stats: [
+      { label: 'Alignment', value: art.alignment.split(' ')[0] },
+      { label: 'Form', value: art.type.split(' ')[0] },
+      { label: 'Study DC', value: art.containmentDc.split(' ')[1] ? `DC ${art.containmentDc.split(' ')[1]}` : art.containmentDc },
+      { label: 'Est. Value', value: `${estValue.toLocaleString()} cr` },
+    ],
+    traitRows,
+    actionRows,
+    sections: [
+      { heading: 'Black-Market Buyers', body: `Shadow brokers on Nar Shaddaa or Coruscant underlevels will bid ${estValue.toLocaleString()}–${Math.round(estValue * 1.4).toLocaleString()} cr—expect rivals to tail the transaction.` },
+      { heading: 'Force Resonance', body: art.alignment === 'Dark Side' ? 'Reads cold and sharp to Force-sensitives within 30 ft; triggers unease in beasts.' : art.alignment === 'Light Side' ? 'Warm quiet hum within 20 ft; steadies frantic minds during tense rests.' : 'Alien geometric cadence that faintly interferes with standard ship chronometers.' },
+    ],
+    markdown,
+  };
+}
+
 export function generateByCategory(category: GeneratorCategory, opts: GeneratorOptions): GeneratedPayload {
   switch (category) {
     case 'npc':
@@ -1336,5 +1597,9 @@ export function generateByCategory(category: GeneratorCategory, opts: GeneratorO
       return generatePower(opts);
     case 'downtime':
       return generateDowntime(opts);
+    case 'mandalorian':
+      return generateMandalorian(opts);
+    case 'relic':
+      return generateRelic(opts);
   }
 }

@@ -21,6 +21,8 @@ const FILTER_OPTIONS: { value: 'all' | GeneratorCategory; label: string }[] = [
   { value: 'power', label: 'Powers' },
   { value: 'downtime', label: 'Downtime' },
   { value: 'cantina', label: 'Cantinas' },
+  { value: 'mandalorian', label: 'Mandalorian' },
+  { value: 'relic', label: 'Relics' },
 ];
 
 export function VaultView({ entries, onUpdate, onDelete, onImport, onGoToGenerator }: VaultViewProps) {

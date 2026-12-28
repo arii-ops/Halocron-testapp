@@ -6,16 +6,28 @@ import {
   Briefcase,
   Container,
   Dices,
+  Flame,
   Globe,
   Menu,
   Package,
   Rocket,
+  ScrollText,
+  Shield,
   Swords,
   Users,
   X,
   Zap,
 } from 'lucide-react';
-import type { DiceRollRecord, GeneratedPayload, GeneratorCategory, HealthInfo, SavedEntry } from './types';
+import type {
+  DiceRollRecord,
+  FactionStanding,
+  GeneratedPayload,
+  GeneratorCategory,
+  HealthInfo,
+  MapPin,
+  SavedEntry,
+  SessionLogEntry,
+} from './types';
 import {
   DEFAULT_OPTIONS,
   generateByCategory,
@@ -28,9 +40,10 @@ import { GeneratorView } from './components/GeneratorView';
 import { ReferenceView } from './components/ReferenceView';
 import { DiceView } from './components/DiceView';
 import { VaultView } from './components/VaultView';
+import { CampaignLogView } from './components/CampaignLogView';
 import { DockerSetupView } from './components/DockerSetupView';
 
-type ActiveRoute = GeneratorCategory | 'reference' | 'dice' | 'vault' | 'docker';
+type ActiveRoute = GeneratorCategory | 'reference' | 'campaign' | 'dice' | 'vault' | 'docker';
 
 const GENERATOR_NAV: { id: GeneratorCategory; label: string; icon: typeof Users }[] = [
   { id: 'npc', label: 'NPCs & Adversaries', icon: Users },
@@ -41,6 +54,8 @@ const GENERATOR_NAV: { id: GeneratorCategory; label: string; icon: typeof Users 
   { id: 'power', label: 'Force & Tech Powers', icon: Zap },
   { id: 'downtime', label: 'Downtime & Bounties', icon: Briefcase },
   { id: 'cantina', label: 'Cantina & Hooks', icon: Beer },
+  { id: 'mandalorian', label: 'Mandalorian Forge', icon: Shield },
+  { id: 'relic', label: 'Sith & Relics', icon: Flame },
 ];
 
 const ROUTE_LABELS: Record<ActiveRoute, string> = {
@@ -52,7 +67,10 @@ const ROUTE_LABELS: Record<ActiveRoute, string> = {
   power: 'Generators / Force & Tech Powers',
   downtime: 'Generators / Downtime & Bounties',
   cantina: 'Generators / Cantina & Hooks',
+  mandalorian: 'Generators / Mandalorian Forge',
+  relic: 'Generators / Sith & Ancient Relics',
   reference: 'Reference / SW5E Compendium',
+  campaign: 'Campaign / Log & Factions',
   dice: 'Tabletop / Dice Tray',
   vault: 'Campaign / Saved Vault',
   docker: 'Self-Hosting / Docker & Tailscale',
@@ -68,6 +86,8 @@ function createInitialMap(): Record<GeneratorCategory, GeneratedPayload> {
     power: generateByCategory('power', DEFAULT_OPTIONS),
     downtime: generateByCategory('downtime', DEFAULT_OPTIONS),
     cantina: generateByCategory('cantina', DEFAULT_OPTIONS),
+    mandalorian: generateByCategory('mandalorian', DEFAULT_OPTIONS),
+    relic: generateByCategory('relic', DEFAULT_OPTIONS),
   };
 }
 
@@ -86,20 +106,42 @@ export default function App() {
     power: [initialSnapshot.power],
     downtime: [initialSnapshot.downtime],
     cantina: [initialSnapshot.cantina],
+    mandalorian: [initialSnapshot.mandalorian],
+    relic: [initialSnapshot.relic],
   }));
 
   const [vault, setVault] = useState<SavedEntry[]>([]);
   const [diceHistory, setDiceHistory] = useState<DiceRollRecord[]>([]);
+  const [mapPins, setMapPins] = useState<MapPin[]>([]);
+  const [factionReps, setFactionReps] = useState<FactionStanding[]>([]);
+  const [sessions, setSessions] = useState<SessionLogEntry[]>([]);
   const [health, setHealth] = useState<HealthInfo | null>(null);
   const [isSaving, setIsSaving] = useState(false);
 
   const loadBackendData = useCallback(async () => {
     try {
-      const [vaultRes, healthRes] = await Promise.all([fetch('/api/vault'), fetch('/api/health')]);
+      const [vaultRes, pinsRes, campaignRes, healthRes] = await Promise.all([
+        fetch('/api/vault'),
+        fetch('/api/pins'),
+        fetch('/api/campaign'),
+        fetch('/api/health'),
+      ]);
       if (vaultRes.ok) {
         const data = (await vaultRes.json()) as { entries: SavedEntry[]; diceHistory: DiceRollRecord[] };
         setVault(Array.isArray(data.entries) ? data.entries : []);
         setDiceHistory(Array.isArray(data.diceHistory) ? data.diceHistory : []);
+      }
+      if (pinsRes.ok) {
+        const pinsData = (await pinsRes.json()) as MapPin[];
+        setMapPins(Array.isArray(pinsData) ? pinsData : []);
+      }
+      if (campaignRes.ok) {
+        const campData = (await campaignRes.json()) as {
+          factions?: FactionStanding[];
+          sessions?: SessionLogEntry[];
+        };
+        setFactionReps(Array.isArray(campData.factions) ? campData.factions : []);
+        setSessions(Array.isArray(campData.sessions) ? campData.sessions : []);
       }
       if (healthRes.ok) {
         const info = (await healthRes.json()) as HealthInfo;
@@ -212,13 +254,175 @@ export default function App() {
     if (res.ok) setDiceHistory([]);
   };
 
+  const handleAddPin = async (pin: Omit<MapPin, 'id' | 'createdAt' | 'updatedAt'>): Promise<boolean> => {
+    try {
+      const res = await fetch('/api/pins', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(pin),
+      });
+      if (!res.ok) return false;
+      const saved = (await res.json()) as MapPin;
+      setMapPins((prev) => [saved, ...prev]);
+      return true;
+    } catch {
+      const now = new Date().toISOString();
+      setMapPins((prev) => [{ ...pin, id: `local-pin-${Date.now()}`, createdAt: now, updatedAt: now }, ...prev]);
+      return true;
+    }
+  };
+
+  const handleUpdatePin = async (
+    id: string,
+    patch: Partial<Omit<MapPin, 'id' | 'createdAt' | 'updatedAt'>>
+  ): Promise<boolean> => {
+    try {
+      const res = await fetch(`/api/pins/${encodeURIComponent(id)}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(patch),
+      });
+      if (!res.ok) return false;
+      const updated = (await res.json()) as MapPin;
+      setMapPins((prev) => prev.map((p) => (p.id === id ? updated : p)));
+      return true;
+    } catch {
+      const now = new Date().toISOString();
+      setMapPins((prev) => prev.map((p) => (p.id === id ? { ...p, ...patch, updatedAt: now } : p)));
+      return true;
+    }
+  };
+
+  const handleDeletePin = async (id: string): Promise<boolean> => {
+    try {
+      const res = await fetch(`/api/pins/${encodeURIComponent(id)}`, { method: 'DELETE' });
+      if (!res.ok) return false;
+      setMapPins((prev) => prev.filter((p) => p.id !== id));
+      return true;
+    } catch {
+      setMapPins((prev) => prev.filter((p) => p.id !== id));
+      return true;
+    }
+  };
+
+  const handleAddFaction = async (item: { name: string; score: number; note: string }): Promise<boolean> => {
+    try {
+      const res = await fetch('/api/campaign/factions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(item),
+      });
+      if (!res.ok) return false;
+      const saved = (await res.json()) as FactionStanding;
+      setFactionReps((prev) => [...prev, saved]);
+      return true;
+    } catch {
+      setFactionReps((prev) => [
+        ...prev,
+        { ...item, id: `local-fac-${Date.now()}`, updatedAt: new Date().toISOString() },
+      ]);
+      return true;
+    }
+  };
+
+  const handleUpdateFaction = async (
+    id: string,
+    patch: Partial<Pick<FactionStanding, 'name' | 'score' | 'note'>>
+  ): Promise<boolean> => {
+    try {
+      const res = await fetch(`/api/campaign/factions/${encodeURIComponent(id)}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(patch),
+      });
+      if (!res.ok) return false;
+      const updated = (await res.json()) as FactionStanding;
+      setFactionReps((prev) => prev.map((f) => (f.id === id ? updated : f)));
+      return true;
+    } catch {
+      setFactionReps((prev) =>
+        prev.map((f) => (f.id === id ? { ...f, ...patch, updatedAt: new Date().toISOString() } : f))
+      );
+      return true;
+    }
+  };
+
+  const handleDeleteFaction = async (id: string): Promise<boolean> => {
+    try {
+      const res = await fetch(`/api/campaign/factions/${encodeURIComponent(id)}`, { method: 'DELETE' });
+      if (!res.ok) return false;
+      setFactionReps((prev) => prev.filter((f) => f.id !== id));
+      return true;
+    } catch {
+      setFactionReps((prev) => prev.filter((f) => f.id !== id));
+      return true;
+    }
+  };
+
+  const handleAddSession = async (
+    item: Omit<SessionLogEntry, 'id' | 'createdAt' | 'updatedAt'>
+  ): Promise<boolean> => {
+    try {
+      const res = await fetch('/api/campaign/sessions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(item),
+      });
+      if (!res.ok) return false;
+      const saved = (await res.json()) as SessionLogEntry;
+      setSessions((prev) => [saved, ...prev]);
+      return true;
+    } catch {
+      const now = new Date().toISOString();
+      setSessions((prev) => [{ ...item, id: `local-ses-${Date.now()}`, createdAt: now, updatedAt: now }, ...prev]);
+      return true;
+    }
+  };
+
+  const handleUpdateSession = async (
+    id: string,
+    patch: Partial<Omit<SessionLogEntry, 'id' | 'createdAt' | 'updatedAt'>>
+  ): Promise<boolean> => {
+    try {
+      const res = await fetch(`/api/campaign/sessions/${encodeURIComponent(id)}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(patch),
+      });
+      if (!res.ok) return false;
+      const updated = (await res.json()) as SessionLogEntry;
+      setSessions((prev) => prev.map((s) => (s.id === id ? updated : s)));
+      return true;
+    } catch {
+      const now = new Date().toISOString();
+      setSessions((prev) => prev.map((s) => (s.id === id ? { ...s, ...patch, updatedAt: now } : s)));
+      return true;
+    }
+  };
+
+  const handleDeleteSession = async (id: string): Promise<boolean> => {
+    try {
+      const res = await fetch(`/api/campaign/sessions/${encodeURIComponent(id)}`, { method: 'DELETE' });
+      if (!res.ok) return false;
+      setSessions((prev) => prev.filter((s) => s.id !== id));
+      return true;
+    } catch {
+      setSessions((prev) => prev.filter((s) => s.id !== id));
+      return true;
+    }
+  };
+
   const navigate = (target: ActiveRoute) => {
     setRoute(target);
     setMobileMenuOpen(false);
   };
 
   const isGenerator =
-    route !== 'reference' && route !== 'dice' && route !== 'vault' && route !== 'docker';
+    route !== 'reference' &&
+    route !== 'campaign' &&
+    route !== 'dice' &&
+    route !== 'vault' &&
+    route !== 'docker';
 
   const sidebarContent = (
     <div className="flex h-full flex-col">
@@ -279,6 +483,24 @@ export default function App() {
         <div>
           <div className="px-3 mb-2 text-xs font-medium text-[#707A8B]">Campaign Tools</div>
           <div className="space-y-0.5">
+            <button
+              type="button"
+              onClick={() => navigate('campaign')}
+              className={`flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors whitespace-nowrap cursor-pointer ${
+                route === 'campaign'
+                  ? 'bg-[#1A2230] text-[#F5F6F8]'
+                  : 'text-[#9AA4B2] hover:bg-[#141A24] hover:text-[#E5E8EE]'
+              }`}
+            >
+              <span className="flex items-center gap-2.5">
+                <ScrollText
+                  className={`h-4 w-4 shrink-0 ${route === 'campaign' ? 'text-[#D99B38]' : 'text-[#707A8B]'}`}
+                />
+                <span>Campaign Log</span>
+              </span>
+              <span className="font-mono text-xs tabular-nums text-[#707A8B]">{sessions.length}</span>
+            </button>
+
             <button
               type="button"
               onClick={() => navigate('dice')}
@@ -422,7 +644,16 @@ export default function App() {
                       next.planetRoute !== options.planetRoute ||
                       next.planetSecurity !== options.planetSecurity)) ||
                   (route === 'loot' && next.lootCategory !== options.lootCategory) ||
-                  (route === 'downtime' && next.downtimeActivity !== options.downtimeActivity);
+                  (route === 'downtime' && next.downtimeActivity !== options.downtimeActivity) ||
+                  (route === 'mandalorian' &&
+                    (next.mandoFocus !== options.mandoFocus ||
+                      next.mandoClan !== options.mandoClan ||
+                      next.mandoPosture !== options.mandoPosture ||
+                      next.mandoHomeworld !== options.mandoHomeworld)) ||
+                  (route === 'relic' &&
+                    (next.relicAlignment !== options.relicAlignment ||
+                      next.relicType !== options.relicType ||
+                      next.relicEra !== options.relicEra));
                 setOptions(next);
                 if (shouldRoll) {
                   const rolled = generateByCategory(route, next);
@@ -440,9 +671,24 @@ export default function App() {
               onSelectHistory={(item) => handleSelectHistory(route, item)}
               onSave={handleSaveEntry}
               isSaving={isSaving}
+              mapPins={mapPins}
+              onAddPin={handleAddPin}
+              onUpdatePin={handleUpdatePin}
+              onDeletePin={handleDeletePin}
             />
           ) : route === 'reference' ? (
             <ReferenceView onSave={handleSaveEntry} isSaving={isSaving} />
+          ) : route === 'campaign' ? (
+            <CampaignLogView
+              factions={factionReps}
+              sessions={sessions}
+              onAddFaction={handleAddFaction}
+              onUpdateFaction={handleUpdateFaction}
+              onDeleteFaction={handleDeleteFaction}
+              onAddSession={handleAddSession}
+              onUpdateSession={handleUpdateSession}
+              onDeleteSession={handleDeleteSession}
+            />
           ) : route === 'dice' ? (
             <DiceView
               history={diceHistory}

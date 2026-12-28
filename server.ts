@@ -2,11 +2,22 @@ import express, { type Request, type Response } from 'express';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import type { DiceRollRecord, GeneratorCategory, SavedEntry } from './src/types.ts';
+import type {
+  DiceRollRecord,
+  FactionStanding,
+  GeneratorCategory,
+  MapPin,
+  MapPinStyle,
+  SavedEntry,
+  SessionLogEntry,
+} from './src/types.ts';
 
 interface VaultData {
   entries: SavedEntry[];
   diceHistory: DiceRollRecord[];
+  mapPins: MapPin[];
+  factionReps: FactionStanding[];
+  sessions: SessionLogEntry[];
 }
 
 const VALID_CATEGORIES = new Set<GeneratorCategory>([
@@ -18,7 +29,26 @@ const VALID_CATEGORIES = new Set<GeneratorCategory>([
   'cantina',
   'power',
   'downtime',
+  'mandalorian',
+  'relic',
 ]);
+
+const VALID_PIN_STYLES = new Set<MapPinStyle>(['base', 'stronghold', 'anomaly', 'target']);
+
+const SEED_FACTIONS: FactionStanding[] = [
+  { id: 'fac-mandalorian', name: 'Mandalorian Enclave', score: 1, note: 'Respectful contact near Mandalore and Concordia.', updatedAt: '2026-01-10T00:00:00.000Z' },
+  { id: 'fac-clan-ordo', name: 'Clan Ordo', score: 0, note: 'Traditionalists holding Ordo (O-7) and Dxun war-camps.', updatedAt: '2026-01-10T00:00:00.000Z' },
+  { id: 'fac-death-watch', name: 'Death Watch / Clan Vizsla (Maul)', score: -1, note: 'Militant splinter & Shadow Collective presence across Concordia and Sundari.', updatedAt: '2026-01-10T00:00:00.000Z' },
+  { id: 'fac-republic', name: 'Galactic Republic', score: 0, note: 'Standard neutral registry and clearance.', updatedAt: '2026-01-10T00:00:00.000Z' },
+  { id: 'fac-empire', name: 'Galactic Empire', score: -1, note: 'Routine customs inspections at patrolled docks.', updatedAt: '2026-01-10T00:00:00.000Z' },
+  { id: 'fac-sith', name: 'Sith Order / Remnant', score: -2, note: 'Wary of uninvited ships near Esstran tombs.', updatedAt: '2026-01-10T00:00:00.000Z' },
+  { id: 'fac-rebel', name: 'Rebel Alliance', score: 1, note: 'Open to off-book courier and supply jobs.', updatedAt: '2026-01-10T00:00:00.000Z' },
+  { id: 'fac-hutt', name: 'Hutt Cartel', score: 0, note: 'Credits talk loudly across Nal Hutta and Nar Shaddaa.', updatedAt: '2026-01-10T00:00:00.000Z' },
+  { id: 'fac-bhg', name: 'Bounty Hunters Guild', score: 0, note: 'Active pucks available at regional spaceports.', updatedAt: '2026-01-10T00:00:00.000Z' },
+  { id: 'fac-crimson', name: 'Crimson Dawn Syndicate', score: 0, note: 'Quiet brokers operating under shell charters.', updatedAt: '2026-01-10T00:00:00.000Z' },
+  { id: 'fac-jedi', name: 'Jedi Order / Survivor', score: 0, note: 'Discreet sympathies with hidden enclaves.', updatedAt: '2026-01-10T00:00:00.000Z' },
+  { id: 'fac-csa', name: 'Corporate Sector Authority', score: 0, note: 'Tariff compliance required in CSA space.', updatedAt: '2026-01-10T00:00:00.000Z' },
+];
 
 const PORT = Number.parseInt(process.env.PORT || '3000', 10);
 const DATA_DIR = process.env.DATA_DIR
@@ -108,11 +138,20 @@ async function ensureDataFile(): Promise<VaultData> {
     return {
       entries: Array.isArray(parsed.entries) ? parsed.entries : [],
       diceHistory: Array.isArray(parsed.diceHistory) ? parsed.diceHistory : [],
+      mapPins: Array.isArray(parsed.mapPins) ? parsed.mapPins : [],
+      factionReps:
+        Array.isArray(parsed.factionReps) && parsed.factionReps.length > 0
+          ? parsed.factionReps
+          : SEED_FACTIONS,
+      sessions: Array.isArray(parsed.sessions) ? parsed.sessions : [],
     };
   } catch {
     const initial: VaultData = {
       entries: SEED_ENTRIES,
       diceHistory: [],
+      mapPins: [],
+      factionReps: SEED_FACTIONS,
+      sessions: [],
     };
     await saveDataAtomic(initial);
     return initial;
@@ -302,6 +341,8 @@ async function startServer() {
         status: 'ok',
         entriesCount: data.entries.length,
         diceCount: data.diceHistory.length,
+        pinsCount: data.mapPins.length,
+        sessionsCount: data.sessions.length,
         uptimeSeconds: Math.floor(process.uptime()),
         storageMode: process.env.DATA_DIR ? 'Docker Volume' : 'Local JSON',
       });
@@ -471,6 +512,279 @@ async function startServer() {
       res.status(204).end();
     } catch {
       res.status(500).json({ error: 'Failed to clear dice history.' });
+    }
+  });
+
+  // --- Custom Galaxy Map Pins ---
+  app.get('/api/pins', async (_req: Request, res: Response) => {
+    try {
+      const data = await ensureDataFile();
+      res.json({ pins: data.mapPins });
+    } catch {
+      res.status(500).json({ error: 'Unable to load map pins.' });
+    }
+  });
+
+  app.post('/api/pins', async (req: Request, res: Response) => {
+    const body = (req.body ?? {}) as Record<string, unknown>;
+    const name = sanitizeString(body.name, 120);
+    const grid = sanitizeString(body.grid, 8).toUpperCase();
+    if (!name || !/^[A-Z]-\d{1,2}$/.test(grid)) {
+      res.status(400).json({ error: 'Pin name and valid grid square (e.g. O-7) are required.' });
+      return;
+    }
+    const rawStyle = sanitizeString(body.markerStyle, 24) as MapPinStyle;
+    const pin: MapPin = {
+      id: crypto.randomUUID(),
+      name,
+      grid,
+      region: sanitizeString(body.region, 80) || 'Outer Rim Territories',
+      faction: sanitizeString(body.faction, 80) || 'Independent',
+      biome: sanitizeString(body.biome, 80) || 'Frontier Outpost',
+      note: sanitizeString(body.note, 800),
+      markerStyle: VALID_PIN_STYLES.has(rawStyle) ? rawStyle : 'base',
+      createdAt: new Date().toISOString(),
+    };
+    try {
+      await enqueueWrite((current) => ({
+        ...current,
+        mapPins: [pin, ...current.mapPins].slice(0, 250),
+      }));
+      res.status(201).json(pin);
+    } catch {
+      res.status(500).json({ error: 'Failed to save map pin.' });
+    }
+  });
+
+  app.patch('/api/pins/:id', async (req: Request, res: Response) => {
+    const id = sanitizeString(req.params.id, 100);
+    const body = (req.body ?? {}) as Record<string, unknown>;
+    try {
+      let updated: MapPin | null = null;
+      await enqueueWrite((current) => {
+        const idx = current.mapPins.findIndex((p) => p.id === id);
+        if (idx === -1) return current;
+        const prev = current.mapPins[idx];
+        const rawStyle = sanitizeString(body.markerStyle, 24) as MapPinStyle;
+        const nextPin: MapPin = {
+          ...prev,
+          name: body.name !== undefined ? sanitizeString(body.name, 120) || prev.name : prev.name,
+          faction: body.faction !== undefined ? sanitizeString(body.faction, 80) || prev.faction : prev.faction,
+          biome: body.biome !== undefined ? sanitizeString(body.biome, 80) || prev.biome : prev.biome,
+          note: body.note !== undefined ? sanitizeString(body.note, 800) : prev.note,
+          markerStyle:
+            body.markerStyle !== undefined && VALID_PIN_STYLES.has(rawStyle)
+              ? rawStyle
+              : prev.markerStyle,
+        };
+        updated = nextPin;
+        const mapPins = [...current.mapPins];
+        mapPins[idx] = nextPin;
+        return { ...current, mapPins };
+      });
+      if (!updated) {
+        res.status(404).json({ error: 'Pin not found.' });
+        return;
+      }
+      res.json(updated);
+    } catch {
+      res.status(500).json({ error: 'Failed to update map pin.' });
+    }
+  });
+
+  app.delete('/api/pins/:id', async (req: Request, res: Response) => {
+    const id = sanitizeString(req.params.id, 100);
+    try {
+      let removed = false;
+      await enqueueWrite((current) => {
+        const nextPins = current.mapPins.filter((p) => p.id !== id);
+        removed = nextPins.length !== current.mapPins.length;
+        return { ...current, mapPins: nextPins };
+      });
+      if (!removed) {
+        res.status(404).json({ error: 'Pin not found.' });
+        return;
+      }
+      res.status(204).end();
+    } catch {
+      res.status(500).json({ error: 'Failed to delete map pin.' });
+    }
+  });
+
+  // --- Campaign Faction Reputation ---
+  app.get('/api/campaign', async (_req: Request, res: Response) => {
+    try {
+      const data = await ensureDataFile();
+      res.json({
+        factions: data.factionReps,
+        sessions: data.sessions,
+      });
+    } catch {
+      res.status(500).json({ error: 'Unable to load campaign log.' });
+    }
+  });
+
+  app.post('/api/campaign/factions', async (req: Request, res: Response) => {
+    const body = (req.body ?? {}) as Record<string, unknown>;
+    const name = sanitizeString(body.name, 100);
+    if (!name) {
+      res.status(400).json({ error: 'Faction name required.' });
+      return;
+    }
+    const faction: FactionStanding = {
+      id: `fac-${crypto.randomUUID().slice(0, 8)}`,
+      name,
+      score: Math.max(-5, Math.min(5, Math.round(Number(body.score) || 0))),
+      note: sanitizeString(body.note, 600),
+      updatedAt: new Date().toISOString(),
+    };
+    try {
+      await enqueueWrite((current) => ({
+        ...current,
+        factionReps: [...current.factionReps, faction].slice(0, 80),
+      }));
+      res.status(201).json(faction);
+    } catch {
+      res.status(500).json({ error: 'Failed to add faction.' });
+    }
+  });
+
+  app.patch('/api/campaign/factions/:id', async (req: Request, res: Response) => {
+    const id = sanitizeString(req.params.id, 100);
+    const body = (req.body ?? {}) as Record<string, unknown>;
+    try {
+      let updated: FactionStanding | null = null;
+      await enqueueWrite((current) => {
+        const idx = current.factionReps.findIndex((f) => f.id === id);
+        if (idx === -1) return current;
+        const prev = current.factionReps[idx];
+        const nextFac: FactionStanding = {
+          ...prev,
+          name: body.name !== undefined ? sanitizeString(body.name, 100) || prev.name : prev.name,
+          score:
+            body.score !== undefined
+              ? Math.max(-5, Math.min(5, Math.round(Number(body.score) || 0)))
+              : prev.score,
+          note: body.note !== undefined ? sanitizeString(body.note, 600) : prev.note,
+          updatedAt: new Date().toISOString(),
+        };
+        updated = nextFac;
+        const factionReps = [...current.factionReps];
+        factionReps[idx] = nextFac;
+        return { ...current, factionReps };
+      });
+      if (!updated) {
+        res.status(404).json({ error: 'Faction not found.' });
+        return;
+      }
+      res.json(updated);
+    } catch {
+      res.status(500).json({ error: 'Failed to update faction.' });
+    }
+  });
+
+  app.delete('/api/campaign/factions/:id', async (req: Request, res: Response) => {
+    const id = sanitizeString(req.params.id, 100);
+    try {
+      let removed = false;
+      await enqueueWrite((current) => {
+        const next = current.factionReps.filter((f) => f.id !== id);
+        removed = next.length !== current.factionReps.length;
+        return { ...current, factionReps: next };
+      });
+      if (!removed) {
+        res.status(404).json({ error: 'Faction not found.' });
+        return;
+      }
+      res.status(204).end();
+    } catch {
+      res.status(500).json({ error: 'Failed to remove faction.' });
+    }
+  });
+
+  // --- Campaign Session Journal ---
+  app.post('/api/campaign/sessions', async (req: Request, res: Response) => {
+    const body = (req.body ?? {}) as Record<string, unknown>;
+    const title = sanitizeString(body.title, 160);
+    if (!title) {
+      res.status(400).json({ error: 'Session title required.' });
+      return;
+    }
+    const entry: SessionLogEntry = {
+      id: crypto.randomUUID(),
+      number: Math.max(1, Math.min(9999, Math.round(Number(body.number) || 1))),
+      title,
+      dateLabel: sanitizeString(body.dateLabel, 40) || new Date().toISOString().slice(0, 10),
+      locationGrid: sanitizeString(body.locationGrid, 12).toUpperCase(),
+      locationName: sanitizeString(body.locationName, 120),
+      npcs: sanitizeString(body.npcs, 400),
+      summary: sanitizeString(body.summary, 4000),
+      createdAt: new Date().toISOString(),
+    };
+    try {
+      await enqueueWrite((current) => ({
+        ...current,
+        sessions: [entry, ...current.sessions]
+          .sort((a, b) => b.number - a.number || b.createdAt.localeCompare(a.createdAt))
+          .slice(0, 300),
+      }));
+      res.status(201).json(entry);
+    } catch {
+      res.status(500).json({ error: 'Failed to log session.' });
+    }
+  });
+
+  app.patch('/api/campaign/sessions/:id', async (req: Request, res: Response) => {
+    const id = sanitizeString(req.params.id, 100);
+    const body = (req.body ?? {}) as Record<string, unknown>;
+    try {
+      let updated: SessionLogEntry | null = null;
+      await enqueueWrite((current) => {
+        const idx = current.sessions.findIndex((s) => s.id === id);
+        if (idx === -1) return current;
+        const prev = current.sessions[idx];
+        const nextEntry: SessionLogEntry = {
+          ...prev,
+          number: body.number !== undefined ? Math.max(1, Math.min(9999, Math.round(Number(body.number) || prev.number))) : prev.number,
+          title: body.title !== undefined ? sanitizeString(body.title, 160) || prev.title : prev.title,
+          dateLabel: body.dateLabel !== undefined ? sanitizeString(body.dateLabel, 40) : prev.dateLabel,
+          locationGrid: body.locationGrid !== undefined ? sanitizeString(body.locationGrid, 12).toUpperCase() : prev.locationGrid,
+          locationName: body.locationName !== undefined ? sanitizeString(body.locationName, 120) : prev.locationName,
+          npcs: body.npcs !== undefined ? sanitizeString(body.npcs, 400) : prev.npcs,
+          summary: body.summary !== undefined ? sanitizeString(body.summary, 4000) : prev.summary,
+        };
+        updated = nextEntry;
+        const sessions = [...current.sessions];
+        sessions[idx] = nextEntry;
+        sessions.sort((a, b) => b.number - a.number || b.createdAt.localeCompare(a.createdAt));
+        return { ...current, sessions };
+      });
+      if (!updated) {
+        res.status(404).json({ error: 'Session not found.' });
+        return;
+      }
+      res.json(updated);
+    } catch {
+      res.status(500).json({ error: 'Failed to update session.' });
+    }
+  });
+
+  app.delete('/api/campaign/sessions/:id', async (req: Request, res: Response) => {
+    const id = sanitizeString(req.params.id, 100);
+    try {
+      let removed = false;
+      await enqueueWrite((current) => {
+        const next = current.sessions.filter((s) => s.id !== id);
+        removed = next.length !== current.sessions.length;
+        return { ...current, sessions: next };
+      });
+      if (!removed) {
+        res.status(404).json({ error: 'Session not found.' });
+        return;
+      }
+      res.status(204).end();
+    } catch {
+      res.status(500).json({ error: 'Failed to delete session.' });
     }
   });
 

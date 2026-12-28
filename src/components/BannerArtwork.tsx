@@ -118,6 +118,54 @@ function FallbackSvgPattern({ category }: { category: GeneratorCategory }) {
     );
   }
 
+  if (category === 'mandalorian') {
+    return (
+      <svg
+        aria-hidden="true"
+        className="absolute inset-0 h-full w-full opacity-65"
+        viewBox="0 0 1200 260"
+        preserveAspectRatio="xMidYMid slice"
+      >
+        <defs>
+          <radialGradient id="mandoGlow" cx="76%" cy="50%" r="44%">
+            <stop offset="0%" stopColor="#D99B38" stopOpacity="0.26" />
+            <stop offset="100%" stopColor="#0E1219" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        <rect width="1200" height="260" fill="#0F131A" />
+        <rect width="1200" height="260" fill="url(#mandoGlow)" />
+        <polygon points="920,42 982,78 982,158 920,218 858,158 858,78" fill="none" stroke="#69B3A2" strokeOpacity="0.28" strokeWidth="1.2" />
+        <path d="M874 106 H966 M920 106 V190" stroke="#D99B38" strokeOpacity="0.42" strokeWidth="2.5" strokeLinecap="round" />
+        <circle cx="920" cy="130" r="112" fill="none" stroke="#64748B" strokeOpacity="0.16" strokeDasharray="6 6" strokeWidth="1" />
+        <line x1="720" y1="204" x2="1120" y2="204" stroke="#262E3D" strokeOpacity="0.55" strokeWidth="1" />
+      </svg>
+    );
+  }
+
+  if (category === 'relic') {
+    return (
+      <svg
+        aria-hidden="true"
+        className="absolute inset-0 h-full w-full opacity-65"
+        viewBox="0 0 1200 260"
+        preserveAspectRatio="xMidYMid slice"
+      >
+        <defs>
+          <radialGradient id="relicGlow" cx="76%" cy="50%" r="46%">
+            <stop offset="0%" stopColor="#B84B3E" stopOpacity="0.30" />
+            <stop offset="100%" stopColor="#0E1219" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        <rect width="1200" height="260" fill="#0F1117" />
+        <rect width="1200" height="260" fill="url(#relicGlow)" />
+        <polygon points="920,38 1004,192 836,192" fill="none" stroke="#D99B38" strokeOpacity="0.34" strokeWidth="1.2" />
+        <polygon points="920,76 968,170 872,170" fill="none" stroke="#B84B3E" strokeOpacity="0.38" strokeWidth="1.1" />
+        <line x1="920" y1="38" x2="920" y2="192" stroke="#D99B38" strokeOpacity="0.22" strokeWidth="1" />
+        <circle cx="920" cy="140" r="102" fill="none" stroke="#64748B" strokeOpacity="0.16" strokeWidth="1" />
+      </svg>
+    );
+  }
+
   return (
     <svg
       aria-hidden="true"

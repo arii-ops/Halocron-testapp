@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Compass, Download, Globe, Map, Navigation, Orbit } from 'lucide-react';
-import type { GeneratedPayload } from '../types';
+import type { GeneratedPayload, MapPin } from '../types';
 import {
   buildSectorMap,
   SECTOR_FACTION_COLORS,
@@ -16,6 +16,10 @@ type MapTab = 'atlas' | 'sector' | 'orbital' | 'surface';
 interface SectorMapPanelProps {
   planet: GeneratedPayload;
   onJumpToSystem?: (override: PlanetJumpOverride) => void;
+  mapPins?: MapPin[];
+  onAddPin?: (pin: Omit<MapPin, 'id' | 'createdAt' | 'updatedAt'>) => Promise<boolean>;
+  onUpdatePin?: (id: string, patch: Partial<Omit<MapPin, 'id' | 'createdAt' | 'updatedAt'>>) => Promise<boolean>;
+  onDeletePin?: (id: string) => Promise<boolean>;
 }
 
 function parsePlanetContext(planet: GeneratedPayload) {
@@ -40,7 +44,14 @@ function parsePlanetContext(planet: GeneratedPayload) {
   };
 }
 
-export function SectorMapPanel({ planet, onJumpToSystem }: SectorMapPanelProps) {
+export function SectorMapPanel({
+  planet,
+  onJumpToSystem,
+  mapPins = [],
+  onAddPin,
+  onUpdatePin,
+  onDeletePin,
+}: SectorMapPanelProps) {
   const [tab, setTab] = useState<MapTab>('atlas');
   const [showZones, setShowZones] = useState(true);
   const [showRouteLabels, setShowRouteLabels] = useState(true);
@@ -175,6 +186,10 @@ export function SectorMapPanel({ planet, onJumpToSystem }: SectorMapPanelProps) 
           planetGrid={planetGrid}
           planetRegion={ctx.region}
           onJumpToSystem={onJumpToSystem}
+          mapPins={mapPins}
+          onAddPin={onAddPin}
+          onUpdatePin={onUpdatePin}
+          onDeletePin={onDeletePin}
         />
       ) : (
       <div className="grid grid-cols-1 lg:grid-cols-12">

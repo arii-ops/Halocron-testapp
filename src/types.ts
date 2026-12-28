@@ -6,7 +6,9 @@ export type GeneratorCategory =
   | 'starship'
   | 'cantina'
   | 'power'
-  | 'downtime';
+  | 'downtime'
+  | 'mandalorian'
+  | 'relic';
 
 export type Sw5eSourceBook =
   | "Player's Handbook"
@@ -111,6 +113,42 @@ export interface HealthInfo {
   status: string;
   entriesCount: number;
   diceCount: number;
+  pinsCount?: number;
+  sessionsCount?: number;
   uptimeSeconds: number;
   storageMode: string;
+}
+
+export type MapPinStyle = 'base' | 'stronghold' | 'anomaly' | 'target';
+
+export interface MapPin {
+  id: string;
+  name: string;
+  grid: string;
+  region: string;
+  faction: string;
+  biome: string;
+  note: string;
+  markerStyle: MapPinStyle;
+  createdAt: string;
+}
+
+export interface FactionStanding {
+  id: string;
+  name: string;
+  score: number;
+  note: string;
+  updatedAt: string;
+}
+
+export interface SessionLogEntry {
+  id: string;
+  number: number;
+  title: string;
+  dateLabel: string;
+  locationGrid: string;
+  locationName: string;
+  npcs: string;
+  summary: string;
+  createdAt: string;
 }

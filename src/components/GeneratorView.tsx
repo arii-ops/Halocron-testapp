@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Bookmark, Check, Copy, RotateCw, UserPlus } from 'lucide-react';
-import type { GeneratedPayload, GeneratorCategory } from '../types';
+import type { GeneratedPayload, GeneratorCategory, MapPin } from '../types';
 import { GALACTIC_REGIONS, PLANET_BIOMES } from '../lib/sw5eData';
 import { SW5E_CLASSES, SW5E_DAMAGE_TYPES, SW5E_SPECIES } from '../lib/sw5e/phbData';
 import { SHIELD_PROFILES } from '../lib/sw5e/starshipsData';
@@ -23,6 +23,7 @@ import {
   PLANET_SECURITY_LEVELS,
   PLANET_STARPORT_CLASSES,
 } from '../lib/sw5e/sectorMapData';
+import { MANDO_CLAN_NAMES, MANDO_HOMEWORLDS, MANDO_POSTURES } from '../lib/sw5e/forgeData';
 import { formatMod, type GeneratorOptions, type PlanetJumpOverride } from '../lib/generators';
 import { BannerArtwork } from './BannerArtwork';
 import { CombatTracker } from './CombatTracker';
@@ -76,6 +77,16 @@ export const CATEGORY_COPY: Record<GeneratorCategory, CategoryMeta> = {
     description:
       'Run Wretched Hives downtime activities with client factions, risk tiers, DC modifiers, stakes, and complications.',
   },
+  mandalorian: {
+    heading: 'Mandalorian Clans & Beskar',
+    description:
+      'Forge Mandalorian clans, solo beskar loadouts, or ready-to-run fireteams tied to Concordia, Mandalore, Kalevala, and beyond.',
+  },
+  relic: {
+    heading: 'Sith & Ancient Relics',
+    description:
+      'Generate holocrons, cursed hilts, ritual artifacts, and war-masks with SW5E mechanical effects, complications, and study DCs.',
+  },
 };
 
 interface GeneratorViewProps {
@@ -89,6 +100,10 @@ interface GeneratorViewProps {
   onSelectHistory: (item: GeneratedPayload) => void;
   onSave: (item: GeneratedPayload) => Promise<boolean>;
   isSaving: boolean;
+  mapPins?: MapPin[];
+  onAddPin?: (pin: Omit<MapPin, 'id' | 'createdAt' | 'updatedAt'>) => Promise<boolean>;
+  onUpdatePin?: (id: string, patch: Partial<Omit<MapPin, 'id' | 'createdAt' | 'updatedAt'>>) => Promise<boolean>;
+  onDeletePin?: (id: string) => Promise<boolean>;
 }
 
 export function GeneratorView({
@@ -102,6 +117,10 @@ export function GeneratorView({
   onSelectHistory,
   onSave,
   isSaving,
+  mapPins,
+  onAddPin,
+  onUpdatePin,
+  onDeletePin,
 }: GeneratorViewProps) {
   const [copied, setCopied] = useState(false);
   const [savedNotice, setSavedNotice] = useState(false);
@@ -735,6 +754,131 @@ export function GeneratorView({
               </label>
             </>
           )}
+
+          {category === 'mandalorian' && (
+            <>
+              <div className="flex flex-col gap-1.5 text-xs text-[#9AA4B2]">
+                <span>Generator Focus</span>
+                <div className="flex h-9 items-center gap-1 rounded-lg border border-[#283141] bg-[#0C0F14] p-1">
+                  {(
+                    [
+                      { id: 'loadout', label: 'Solo Loadout' },
+                      { id: 'clan', label: 'Clan Profile' },
+                      { id: 'squad', label: 'Fireteam (3)' },
+                    ] as const
+                  ).map((m) => (
+                    <button
+                      key={m.id}
+                      type="button"
+                      onClick={() => update('mandoFocus', m.id)}
+                      className={`h-full rounded-md px-2.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                        options.mandoFocus === m.id
+                          ? 'bg-[#1F2735] text-[#F5F6F8]'
+                          : 'text-[#8D97A6] hover:text-[#D6DCE5]'
+                      }`}
+                    >
+                      {m.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <label className="flex flex-col gap-1.5 text-xs text-[#9AA4B2]">
+                <span>Clan</span>
+                <select
+                  value={options.mandoClan}
+                  onChange={(e) => update('mandoClan', e.target.value)}
+                  className="h-9 rounded-lg border border-[#283141] bg-[#131821] px-3 text-sm text-[#F1F3F5] focus:border-[#D99B38] focus:outline-none"
+                >
+                  <option value="Any">Any Clan</option>
+                  {MANDO_CLAN_NAMES.map((c) => (
+                    <option key={c} value={c}>
+                      {c === 'Clan Vizsla'
+                        ? 'Clan Vizsla (Death Watch / Maul)'
+                        : c === 'Clan Ordo'
+                          ? 'Clan Ordo (War-Forged)'
+                          : c}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="flex flex-col gap-1.5 text-xs text-[#9AA4B2]">
+                <span>Creed / Posture</span>
+                <select
+                  value={options.mandoPosture}
+                  onChange={(e) => update('mandoPosture', e.target.value)}
+                  className="h-9 rounded-lg border border-[#283141] bg-[#131821] px-3 text-sm text-[#F1F3F5] focus:border-[#D99B38] focus:outline-none"
+                >
+                  <option value="Any">Any Creed</option>
+                  {MANDO_POSTURES.map((p) => (
+                    <option key={p.id} value={p.id}>{p.label}</option>
+                  ))}
+                </select>
+              </label>
+              <label className="flex flex-col gap-1.5 text-xs text-[#9AA4B2]">
+                <span>Homeworld / Sector</span>
+                <select
+                  value={options.mandoHomeworld}
+                  onChange={(e) => update('mandoHomeworld', e.target.value)}
+                  className="h-9 rounded-lg border border-[#283141] bg-[#131821] px-3 text-sm text-[#F1F3F5] focus:border-[#D99B38] focus:outline-none"
+                >
+                  <option value="Any">Any Mandalorian World</option>
+                  {MANDO_HOMEWORLDS.map((w) => (
+                    <option key={w} value={w}>{w}</option>
+                  ))}
+                </select>
+              </label>
+            </>
+          )}
+
+          {category === 'relic' && (
+            <>
+              <label className="flex flex-col gap-1.5 text-xs text-[#9AA4B2]">
+                <span>Alignment</span>
+                <select
+                  value={options.relicAlignment}
+                  onChange={(e) =>
+                    update('relicAlignment', e.target.value as GeneratorOptions['relicAlignment'])
+                  }
+                  className="h-9 rounded-lg border border-[#283141] bg-[#131821] px-3 text-sm text-[#F1F3F5] focus:border-[#D99B38] focus:outline-none"
+                >
+                  <option value="any">Any Alignment</option>
+                  <option value="Dark Side">Dark Side</option>
+                  <option value="Light Side">Light Side</option>
+                  <option value="Neutral / Ancient">Neutral / Ancient</option>
+                </select>
+              </label>
+              <label className="flex flex-col gap-1.5 text-xs text-[#9AA4B2]">
+                <span>Relic Form</span>
+                <select
+                  value={options.relicType}
+                  onChange={(e) =>
+                    update('relicType', e.target.value as GeneratorOptions['relicType'])
+                  }
+                  className="h-9 rounded-lg border border-[#283141] bg-[#131821] px-3 text-sm text-[#F1F3F5] focus:border-[#D99B38] focus:outline-none"
+                >
+                  <option value="any">Any Form</option>
+                  <option value="Holocron">Holocron</option>
+                  <option value="Weapon / Hilt">Weapon / Hilt</option>
+                  <option value="Armor / Mask">Armor / Mask</option>
+                  <option value="Ritual Artifact">Ritual Artifact</option>
+                </select>
+              </label>
+              <label className="flex flex-col gap-1.5 text-xs text-[#9AA4B2]">
+                <span>Era</span>
+                <select
+                  value={options.relicEra}
+                  onChange={(e) => update('relicEra', e.target.value)}
+                  className="h-9 rounded-lg border border-[#283141] bg-[#131821] px-3 text-sm text-[#F1F3F5] focus:border-[#D99B38] focus:outline-none"
+                >
+                  <option value="Any">Any Era</option>
+                  <option value="SWTOR">Old Republic / SWTOR</option>
+                  <option value="KOTOR">KOTOR / Infinite Empire</option>
+                  <option value="High Republic">High Republic</option>
+                  <option value="EU">Legends / EU</option>
+                </select>
+              </label>
+            </>
+          )}
         </div>
 
         <button
@@ -783,7 +927,7 @@ export function GeneratorView({
           </div>
 
           <div className="flex flex-wrap items-center gap-2 shrink-0">
-            {category === 'npc' && current.enemies && current.enemies.length > 0 && (
+            {(category === 'npc' || category === 'mandalorian') && current.enemies && current.enemies.length > 0 && (
               <button
                 type="button"
                 onClick={handleAddNpcToTracker}
@@ -864,7 +1008,11 @@ export function GeneratorView({
                 ? 'Skill Checks & DCs'
                 : category === 'starship'
                   ? 'Weapons & Hardpoints'
-                  : 'Actions & Attacks'}
+                  : category === 'mandalorian'
+                    ? 'Beskar Weapons & Armor Modules'
+                    : category === 'relic'
+                      ? 'Mechanical Effects & Complications'
+                      : 'Actions & Attacks'}
             </h3>
             <div className="divide-y divide-[#1A202B]">
               {current.actionRows.map((action) => (
@@ -967,6 +1115,10 @@ export function GeneratorView({
         <SectorMapPanel
           planet={current}
           onJumpToSystem={onJumpToPlanet}
+          mapPins={mapPins}
+          onAddPin={onAddPin}
+          onUpdatePin={onUpdatePin}
+          onDeletePin={onDeletePin}
         />
       )}
 
