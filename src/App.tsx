@@ -14,6 +14,7 @@ import {
   ScrollText,
   Shield,
   Swords,
+  Terminal,
   Users,
   X,
   Zap,
@@ -42,8 +43,9 @@ import { DiceView } from './components/DiceView';
 import { VaultView } from './components/VaultView';
 import { CampaignLogView } from './components/CampaignLogView';
 import { DockerSetupView } from './components/DockerSetupView';
+import { ApiDocsView } from './components/ApiDocsView';
 
-type ActiveRoute = GeneratorCategory | 'reference' | 'campaign' | 'dice' | 'vault' | 'docker';
+type ActiveRoute = GeneratorCategory | 'reference' | 'campaign' | 'dice' | 'vault' | 'api' | 'docker';
 
 const GENERATOR_NAV: { id: GeneratorCategory; label: string; icon: typeof Users }[] = [
   { id: 'npc', label: 'NPCs & Adversaries', icon: Users },
@@ -73,6 +75,7 @@ const ROUTE_LABELS: Record<ActiveRoute, string> = {
   campaign: 'Campaign / Log & Factions',
   dice: 'Tabletop / Dice Tray',
   vault: 'Campaign / Saved Vault',
+  api: 'Self-Hosting / API & Integrations',
   docker: 'Self-Hosting / Docker & Tailscale',
 };
 
@@ -422,6 +425,7 @@ export default function App() {
     route !== 'campaign' &&
     route !== 'dice' &&
     route !== 'vault' &&
+    route !== 'api' &&
     route !== 'docker';
 
   const sidebarContent = (
@@ -536,20 +540,36 @@ export default function App() {
 
         <div>
           <div className="px-3 mb-2 text-xs font-medium text-[#707A8B]">Self-Hosting</div>
-          <button
-            type="button"
-            onClick={() => navigate('docker')}
-            className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors whitespace-nowrap cursor-pointer ${
-              route === 'docker'
-                ? 'bg-[#1A2230] text-[#F5F6F8]'
-                : 'text-[#9AA4B2] hover:bg-[#141A24] hover:text-[#E5E8EE]'
-            }`}
-          >
-            <Container
-              className={`h-4 w-4 shrink-0 ${route === 'docker' ? 'text-[#D99B38]' : 'text-[#707A8B]'}`}
-            />
-            <span>Docker & Tailscale</span>
-          </button>
+          <div className="space-y-0.5">
+            <button
+              type="button"
+              onClick={() => navigate('api')}
+              className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors whitespace-nowrap cursor-pointer ${
+                route === 'api'
+                  ? 'bg-[#1A2230] text-[#F5F6F8]'
+                  : 'text-[#9AA4B2] hover:bg-[#141A24] hover:text-[#E5E8EE]'
+              }`}
+            >
+              <Terminal
+                className={`h-4 w-4 shrink-0 ${route === 'api' ? 'text-[#D99B38]' : 'text-[#707A8B]'}`}
+              />
+              <span>API & Integrations</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate('docker')}
+              className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors whitespace-nowrap cursor-pointer ${
+                route === 'docker'
+                  ? 'bg-[#1A2230] text-[#F5F6F8]'
+                  : 'text-[#9AA4B2] hover:bg-[#141A24] hover:text-[#E5E8EE]'
+              }`}
+            >
+              <Container
+                className={`h-4 w-4 shrink-0 ${route === 'docker' ? 'text-[#D99B38]' : 'text-[#707A8B]'}`}
+              />
+              <span>Docker & Tailscale</span>
+            </button>
+          </div>
         </div>
       </nav>
 
@@ -703,6 +723,8 @@ export default function App() {
               onImport={handleImportEntries}
               onGoToGenerator={(cat) => navigate(cat)}
             />
+          ) : route === 'api' ? (
+            <ApiDocsView />
           ) : (
             <DockerSetupView health={health} />
           )}

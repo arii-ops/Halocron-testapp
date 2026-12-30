@@ -11,6 +11,7 @@ import type {
   SavedEntry,
   SessionLogEntry,
 } from './src/types.ts';
+import { createApiV1Router } from './server/apiV1.ts';
 
 interface VaultData {
   entries: SavedEntry[];
@@ -787,6 +788,19 @@ async function startServer() {
       res.status(500).json({ error: 'Failed to delete session.' });
     }
   });
+
+  // --- External REST API (/api/v1) for Wiki.js, scripts, and companion tools ---
+  app.use(
+    '/api/v1',
+    createApiV1Router<VaultData>({
+      ensureDataFile,
+      enqueueWrite,
+      sanitizeString,
+      sanitizeEntryInput,
+      validCategories: VALID_CATEGORIES,
+      validPinStyles: VALID_PIN_STYLES,
+    })
+  );
 
   if (process.env.NODE_ENV !== 'production') {
     const { createServer: createViteServer } = await import('vite');
