@@ -948,6 +948,7 @@ export function createApiV1Router<TVault extends VaultStoreSlice>(deps: ApiV1Dep
     const hasPowerLevel = powerLevelRaw !== undefined && powerLevelRaw !== '';
     const powerLevel = hasPowerLevel ? clampInt(powerLevelRaw, 0, 0, 9) : null;
     const limit = clampInt(req.query.limit, 50, 1, 500);
+    const offset = clampInt(req.query.offset, 0, 0, 10000);
 
     const matched = REFERENCE_ENTRIES.filter((entry) => {
       if (category && category !== 'all' && entry.category !== category) return false;
@@ -960,7 +961,7 @@ export function createApiV1Router<TVault extends VaultStoreSlice>(deps: ApiV1Dep
       return true;
     });
 
-    const sliced = matched.slice(0, limit);
+    const sliced = matched.slice(offset, offset + limit);
     if (wantsMarkdown(req)) {
       sendMarkdown(res, formatReferenceListMarkdown(sliced, matched.length));
       return;
@@ -968,6 +969,7 @@ export function createApiV1Router<TVault extends VaultStoreSlice>(deps: ApiV1Dep
     res.json({
       total: matched.length,
       count: sliced.length,
+      offset,
       entries: sliced.map(({ searchText: _omit, ...rest }) => rest),
     });
   });

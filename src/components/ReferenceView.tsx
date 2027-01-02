@@ -32,6 +32,7 @@ const SOURCE_BOOKS: ('all' | Sw5eSourceBook)[] = [
   'Scum & Villainy',
   'Starships of the Galaxy',
   'Wretched Hives',
+  'Variant Rules',
 ];
 
 interface ReferenceViewProps {
@@ -47,6 +48,7 @@ export function ReferenceView({ onSave, isSaving }: ReferenceViewProps) {
   const [damageFilter, setDamageFilter] = useState<string>('all');
   const [crBand, setCrBand] = useState<string>('all');
   const [search, setSearch] = useState<string>('');
+  const [visibleCount, setVisibleCount] = useState<number>(120);
   const [selectedId, setSelectedId] = useState<string>(REFERENCE_ENTRIES[0]?.id ?? '');
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [savedId, setSavedId] = useState<string | null>(null);
@@ -65,6 +67,8 @@ export function ReferenceView({ onSave, isSaving }: ReferenceViewProps) {
     });
   }, [category, sourceFilter, rarityFilter, alignmentFilter, damageFilter, crBand, search]);
 
+  const visibleEntries = useMemo(() => filtered.slice(0, visibleCount), [filtered, visibleCount]);
+
   const selected: ReferenceEntry | null =
     filtered.find((e) => e.id === selectedId) ?? filtered[0] ?? null;
 
@@ -73,6 +77,7 @@ export function ReferenceView({ onSave, isSaving }: ReferenceViewProps) {
     setAlignmentFilter('all');
     setDamageFilter('all');
     setCrBand('all');
+    setVisibleCount(120);
   };
 
   const handleCategoryChange = (next: ReferenceCategory) => {
@@ -110,7 +115,7 @@ export function ReferenceView({ onSave, isSaving }: ReferenceViewProps) {
           SW5E Reference Compendium
         </h1>
         <p className="mt-1.5 max-w-3xl text-sm text-[#9AA4B2]">
-          Offline, searchable lookup covering {REFERENCE_ENTRIES.length} entries across the Player’s Handbook, Scum & Villainy, Starships of the Galaxy, and Wretched Hives.
+          Offline, searchable lookup covering {REFERENCE_ENTRIES.length} entries across the Player’s Handbook, Scum & Villainy, Starships of the Galaxy, Wretched Hives, and Variant Rules.
         </p>
       </div>
 
@@ -139,8 +144,11 @@ export function ReferenceView({ onSave, isSaving }: ReferenceViewProps) {
           <input
             type="text"
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search species, powers, blasters, mods, creatures, downtime..."
+            onChange={(e) => {
+              setSearch(e.target.value);
+              setVisibleCount(120);
+            }}
+            placeholder="Search species, powers, blasters, mods, creatures, feats, downtime..."
             aria-label="Search SW5E reference"
             className="h-9 w-full rounded-lg border border-[#283141] bg-[#12161E] pl-9 pr-3 text-sm text-[#F1F3F5] placeholder:text-[#6F798A] focus:border-[#D99B38] focus:outline-none"
           />
@@ -149,7 +157,10 @@ export function ReferenceView({ onSave, isSaving }: ReferenceViewProps) {
         <select
           aria-label="Filter by sourcebook"
           value={sourceFilter}
-          onChange={(e) => setSourceFilter(e.target.value as 'all' | Sw5eSourceBook)}
+          onChange={(e) => {
+            setSourceFilter(e.target.value as 'all' | Sw5eSourceBook);
+            setVisibleCount(120);
+          }}
           className="h-9 rounded-lg border border-[#283141] bg-[#131821] px-3 text-xs text-[#E5E8EE] focus:border-[#D99B38] focus:outline-none"
         >
           {SOURCE_BOOKS.map((book) => (
@@ -240,7 +251,7 @@ export function ReferenceView({ onSave, isSaving }: ReferenceViewProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Scrollable List */}
           <div className="lg:col-span-5 max-h-[68vh] overflow-y-auto divide-y divide-[#1E2532] rounded-xl border border-[#232B38] bg-[#12161E]">
-            {filtered.map((entry) => {
+            {visibleEntries.map((entry) => {
               const active = selected?.id === entry.id;
               return (
                 <button
@@ -259,6 +270,17 @@ export function ReferenceView({ onSave, isSaving }: ReferenceViewProps) {
                 </button>
               );
             })}
+            {filtered.length > visibleEntries.length && (
+              <div className="p-3 bg-[#0F131A]">
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount((prev) => prev + 160)}
+                  className="w-full h-9 rounded-lg border border-[#283141] bg-[#171C26] text-xs font-medium text-[#E5E8EE] hover:border-[#D99B38]/60 hover:text-[#F5D28E] transition-colors cursor-pointer"
+                >
+                  Show more ({filtered.length - visibleEntries.length} remaining)
+                </button>
+              </div>
+            )}
           </div>
 
           {/* Detail Inspector */}

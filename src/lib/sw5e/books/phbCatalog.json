@@ -1,0 +1,1722 @@
+{
+  "feats": [
+    {
+      "name": "Ace Pilot",
+      "kind": "Feat",
+      "prerequisite": null,
+      "summary": "You're quite experienced both on land and in the air, be it from time in a navy, as a mercenary, or perhaps even piracy. You gain the following benefits: Increase your Intelligence score by 1, to a maximum of 20. You gain proficiency in the Piloting skill. If you are already proficient in it, you instead gain expertise in it. Whenever you make an Intelligence (Investigation) or Wisdom (Perception) check related to vehicles or ships, you are considered to have expertise in the Investigation or Perception skill."
+    },
+    {
+      "name": "Acrobat",
+      "kind": "Feat",
+      "prerequisite": null,
+      "summary": "You become more nimble, gaining the following benefits: Increase your Dexterity score by 1, to a maximum of 20. You gain proficiency in the Acrobatics skill. If you are already proficient in it, you instead gain expertise in i As a bonus action, you can make a DC 15 Dexterity (Acrobatics) check. If you succeed, difficult terrain doesn't cost you extra movement until the end of the current turn."
+    },
+    {
+      "name": "Actor",
+      "kind": "Feat",
+      "prerequisite": null,
+      "summary": "Skilled at mimicry and dramatics, you gain the following benefits: Increase your Charisma score by 1, to a maximum of 20. You have advantage on Charisma (Deception) and Charisma (Performance) checks when trying to pass yourself off as a different person. You can mimic the speech of another person or the sounds made by other creatures. You must have heard the person speaking, or heard the creature make the sound, for at least 1 minute. A successful Wisdom (Insight) check contested by your Charisma (Deception) check allows a listener to determine that the effect is faked. 187 CHAPTER 6 | CUSTOMIZATION OPTIONS | FEATS"
+    },
+    {
+      "name": "Alert",
+      "kind": "Feat",
+      "prerequisite": null,
+      "summary": "Always on the lookout for danger, you gain the following benefits: You are proficient in Initiative checks.. You can't be surprised while you are conscious. Other creatures don't gain advantage on attack rolls against you as a result of being unseen by you."
+    },
+    {
+      "name": "Animal Handler",
+      "kind": "Feat",
+      "prerequisite": null,
+      "summary": "You master the techniques needed to train and handle animals. You gain the following benefits: Increase your Wisdom score by 1, to a maximum of 20. You gain proficiency in the Animal Handling skill. If you are already proficient in it, you instead gain expertise in it. You can use a bonus action on your turn to command one friendly beast within 60 feet of you that can hear you and that isn't currently following the command of someone else. You decide now what action the beast will take and where it will move during its next turn, or you issue a general command that lasts for 1 minute, such as to guard a particular area."
+    },
+    {
+      "name": "Armor Expert",
+      "kind": "Feat",
+      "prerequisite": null,
+      "summary": "You've learned how to fluidly move in armor, gaining the following benefits: Increase your Strength, Dexterity, or Constitution score by 1, to a maximum of 20. You gain proficiency with light armor. If you are already proficient with light armor, instead while you are wearing light armor, your speed increases by 5 feet. If you are already proficient in light armor when you take this feat, you also gain proficiency in medium armor. If you are already proficient with medium armor, instead while you are wearing medium armor, t. you can add 3, rather than 2, to your AC if you have a Dexterity of 16 or higher, and you ignore the bulky property of medium armor. If you are already proficient in medium armor when you take this feat, you also gain proficiency in heavy armor. If you are already proficient with heavy armor, instead while you are wearing heavy armor, critical hits made against you are treated as normal hits. You can take this feat multiple times."
+    },
+    {
+      "name": "Athlete",
+      "kind": "Feat",
+      "prerequisite": null,
+      "summary": "You have undergone extensive physical training to gain the following benefits: Increase your Strength or Dexterity score by 1, to a maximum of 20. When you are prone, standing up uses only 5 feet of your movement. Climbing doesn't cost you extra movement. You can make a running long jump or a running high jump after moving only 5 feet on foot, rather than 10 feet."
+    },
+    {
+      "name": "Battle Scarred",
+      "kind": "Feat",
+      "prerequisite": null,
+      "summary": "You've spent a lifetime fighting, with the scars to prove it. You gain the following benefits: Increase your Constitution score by 1, to a maximum of 20. When you roll a 19 or a 20 on the d20 for a death saving throw, you regain 1 hit point. When you are reduced to 0 hit points but not killed outright, you can drop to 1 hit point instead. Once you've used this ability, you must complete a long rest before you can use it again."
+    },
+    {
+      "name": "Bountiful Luck",
+      "kind": "Feat",
+      "prerequisite": "4th level, Lucky feat",
+      "summary": "Your people have extraordinary luck, which you have learned to lend to your companions when you see them falter. You're not sure how you do it; you just wish it, and it happens. Surely a sign of fortune's favor! When an ally you can see within 30 feet of you rolls a 1 on the d20 for an attack roll, an ability check, or a saving throw, you can use your reaction and expend 1 luck point to let the ally reroll the die. The ally must use the new roll. When you use this ability, you can't use luck points before the end of your next turn."
+    },
+    {
+      "name": "Brawny",
+      "kind": "Feat",
+      "prerequisite": null,
+      "summary": "You become stronger, gaining the following benefits: Increase your Strength score by 1, to a maximum of 20. You gain proficiency in the Athletics skill. If you are already proficient in it, you instead gain expertise in it. Your carrying capacity and the weight you can push, drag, or lift doubles. If it would already double, it instead triples."
+    },
+    {
+      "name": "Charmer",
+      "kind": "Feat",
+      "prerequisite": null,
+      "summary": "You've master the art of charming those around you, gaining the following benefits: Increase your Charisma score by 1, to a maximum of 20. You gain proficiency in the Persuasion skill. If you are already proficient in it, you instead gain expertise in it. If you spend 1 minute talking to someone who can understand what you say, you can make a Charisma (Persuasion) check contested by the creature's Wisdom (Insight) check. If you or your companions are fighting the creature, your check automatically fails. If your check succeeds, the target is charmed by you as long as it remains within 60 feet of you and for 1 minute thereafter."
+    },
+    {
+      "name": "Climber",
+      "kind": "Feat",
+      "prerequisite": null,
+      "summary": "You excel at scaling cliffsides, hills, trees, and general climbing. You gain the following benefits: Increase your Strength score by 1, to a maximum of 20. You gain a climbing speed equal to your movement speed. You have advantage on ability checks and saving throws to avoid falling off or down while climbing. You can spend 5 minutes instructing, pointing out handholds, and guiding other creatures before making a climb. When you do so, choose up to six friendly creatures (which can include yourself) within 30 feet of you. Each creature can add a 1d6 to any ability check or saving throw they make for that climb."
+    },
+    {
+      "name": "Competitor",
+      "kind": "Feat",
+      "prerequisite": null,
+      "summary": "You have a strong aptitude for competing. Select one gaming set. You gain the following benefits: Increase an ability score of your choice by 1, to a maximum of 20. You gain proficiency in the chosen gaming set. If you are already proficient with it, you instead gain expertise with it. As long as you spend at least 1 minute using your gaming set, you can't have disadvantage on Intelligence checks you make to use the gaming set, Charisma (Deception) checks you make to bluff with the gaming set, or Wisdom (Insight) checks you make to read an opponent with whom you are competing with the gaming set. You can take this feat multiple times. Each time you do so, you must choose a different gaming set."
+    },
+    {
+      "name": "Commando",
+      "kind": "Feat",
+      "prerequisite": null,
+      "summary": "You've practiced fighting while prone, gaining the following benefits: Increase your Dexterity score by 1, to a maximum of 20. You gain a crawling speed equal to your movement speed. While prone, you no longer have disadvantage on ranged attack rolls against targets within 30 feet due to being prone. When you attempt to hide on your turn while prone, you can opt to not move on that turn. If you avoid moving, you are considered lightly obscured. You lose this benefit if you move or stand up, either voluntarily or because of some external effect. You are still automatically detected if any effect or action causes you to no longer be hidden. If you are still hidden on your next turn, you can continue to remain motionless and gain this benefit until you are detected. CHAPTER 6 | CUSTOMIZATION OPTIONS | FEATS 188"
+    },
+    {
+      "name": "Crafter",
+      "kind": "Feat",
+      "prerequisite": null,
+      "summary": "You have a knack for crafting; you work with greater efficiency and produce goods of higher quality. Select one type of artisan's implements. You gain the following benefits: Increase an ability score of your choice by 1, to a maximum of 20. You gain proficiency with the chosen tool. If you are already proficient with it, you instead gain expertise with it. When you craft something with the chosen tool, the total market value you can craft increases 50 cr per day. If you have expertise with it, the market value instead increases by 100 cr per day. If you use the tool you've selected to practice a profession during downtime, you can support a lifestyle one higher than you would normally be able to. You can take this feat multiple times. Each time you do so, you must choose a different set of artisan's implements."
+    },
+    {
+      "name": "Dungeon Delver",
+      "kind": "Feat",
+      "prerequisite": null,
+      "summary": "Alert to the hidden traps and secret doors found in many dungeons, you gain the following benefits: Increase your Intelligence or Wisdom score by 1, to a maximum of 20. You have advantage on Wisdom (Perception) and Intelligence (Investigation) checks made to detect the presence of secret doors. You have advantage on saving throws made to avoid or resist traps. You have resistance to the damage dealt by traps. Traveling at a fast pace no longer imposes a \u22125 penalty to your passive Wisdom (Perception) score."
+    },
+    {
+      "name": "Durable",
+      "kind": "Feat",
+      "prerequisite": null,
+      "summary": "Hardy and resilient, you gain the following benefits: Increase your Constitution score by 1, to a maximum of 20. When you roll a Hit Die to regain hit points, the minimum number of hit points you can regain from the roll equals twice your Constitution modifier (minimum of 2). Your hit point maximum increases by an amount equal to twice your level when you gain this feat. Whenever you gain a level thereafter, your hit point maximum increases by an additional 2 hit points."
+    },
+    {
+      "name": "Empathic",
+      "kind": "Feat",
+      "prerequisite": null,
+      "summary": "You possess keen insight into how other people think and feel. You gain the following benefits: Increase your Wisdom score by 1, to a maximum of 20. You gain proficiency in the Insight skill. If you are already proficient in it, you instead gain expertise in You can use your action to try to get uncanny insight about one humanoid you can see within 30 feet of you. Make a Wisdom (Insight) check contested by the target's Charisma (Deception) check. On a success, you have advantage on attack rolls and ability checks against the target until the end of your next turn. 189 CHAPTER 6 | CUSTOMIZATION OPTIONS | FEATS"
+    },
+    {
+      "name": "Entertainer",
+      "kind": "Feat",
+      "prerequisite": null,
+      "summary": "You have a natural gift for performing. Select one musical instrument. You gain the following benefits: Increase an ability score of your choice by 1, to a maximum of 20. You gain proficiency in the chosen musical instrument. If you are already proficient with it, you instead gain expertise with it. While playing your chosen musical instrument, you can always readily read the emotions of those paying attention to you. During this time, and for up to one minute after completing, you have advantage on Wisdom (Insight) checks to read the emotions of those you performed for. You can take this feat multiple times. Each time you do so, you must choose a different musical instrument."
+    },
+    {
+      "name": "Fanatic",
+      "kind": "Feat",
+      "prerequisite": "4th level",
+      "summary": "Every blow that hits your enemies make you feel closer to victory, making you shake in excitement. You gain the following benefits: When you score a critical hit with an attack roll or reduce a creature to 0 hit points, you can make one weapon attack as a bonus action. Whenever a creature you can see within 30 feet is reduced to 0 hit points, you go into a fervor gaining temporary hit points equal to 1d4 + your Constitution modifier."
+    },
+    {
+      "name": "Feigned Confidence",
+      "kind": "Feat",
+      "prerequisite": null,
+      "summary": "You've spent years pretending you know what you're doing, gaining the following benefits: Increase your Charisma score by 1, to a maximum of 20. When you would make an ability check with a skill or tool that doesn't add your proficiency bonus, you can first make a DC 15 Charisma (Deception) check. On a success, you can add your proficiency bonus to the initial ability check. You can use this feature a number of times equal to your proficiency bonus. You regain all expended uses when you finish a short or long rest."
+    },
+    {
+      "name": "Fighting Master",
+      "kind": "Feat",
+      "prerequisite": "4th level",
+      "summary": "You've mastered a particular style of fighting. Choose one of the fighting mastery options, detailed later in this chapter. You can take this feat multiple times. it."
+    },
+    {
+      "name": "Fighting Stylist",
+      "kind": "Feat",
+      "prerequisite": "4th level",
+      "summary": "You adopt a particular style of fighting as your specialty, gaining the following benefits: Increase your Strength, Dexterity, or Constitution score by 1, to a maximum of 20. Choose one of the fighting style options, detailed later in this chapter. You can take this feat multiple times."
+    },
+    {
+      "name": "Force Guidance",
+      "kind": "Feat",
+      "prerequisite": "The ability to cast force powers",
+      "summary": "You've learned to utilize your gift with the Force in a specific, unique way. You gain the following benefits Increase your Wisdom or Charisma score by 1, to a maximum of 20. Choose a skill or tool in which you are proficient. When you make an ability check with the chosen skill or tool, you can add half your Wisdom or Charisma modifier (your choice, minimum of one) to the check if it doesn't already include that modifier. You can use this feature a number of times equal to your proficiency bonus. You regain all expended uses when you complete a long rest. You can take this feat multiple times. Each time you do so, you must choose a different skill or tool."
+    },
+    {
+      "name": "Force of Personality",
+      "kind": "Feat",
+      "prerequisite": null,
+      "summary": "Rooms never go unalerted to your presence, and the strength of your personality make others lose focus on their own social game. Powers and other effects infrequently override your force of will. You gain the following benefits: Increase your Charisma score by 1, to a maximum of 20. You can use your Charisma modifier instead of your Wisdom modifier when making Insight checks. When you would make a Wisdom saving throw, you can instead make a Charisma saving throw. You can use this feature a number of times equal to your proficiency bonus. You regain all expended uses of this feature when you complete a long rest."
+    },
+    {
+      "name": "Force-Sensitive",
+      "kind": "Feat",
+      "prerequisite": "Type humanoid",
+      "summary": "You know two at-will force powers. When you reach 3rd level, you learn one 1st-level force power, which you can cast once per long rest. When you reach 5th level, you learn one 2nd-level force power, which you can once per long rest. Your forcecasting ability is Wisdom or Charisma (depending on power alignment). Additionally, you lose the Force-Insensitive special trait if you have it."
+    },
+    {
+      "name": "Forceful Vigor",
+      "kind": "Feat",
+      "prerequisite": null,
+      "summary": "Your strength and virility rarely go unnoticed, often to the point of distraction. You gain the following benefits: Increase your Strength score by 1, to a maximum of 20. You can use your Strength modifier instead of your Constitution modifier when making Constitution checks. When you would make a Constitution saving throw, you can instead make a Strength saving throw. You can use this feature a number of times equal to your proficiency bonus. You regain all expended uses of this feature when you complete a long rest."
+    },
+    {
+      "name": "Formfighting Dabbler",
+      "kind": "Feat",
+      "prerequisite": "The ability to cast force powers",
+      "summary": "You've dabbled in the basics of the known forms of lightsaber combat. You gain the following benefits: Increase an ability score of your choice by 1, to a maximum of 20. You learn one lightsaber form, detailed later in this chapter. If you already know at least one lightsaber form, you instead learn three lightsaber forms. If you already know at least three lightsaber forms, you instead learn seven lightsaber forms. If you already know at least ten lightsaber forms, you instead learn the remaining forms."
+    },
+    {
+      "name": "Galvanizing Presence",
+      "kind": "Feat",
+      "prerequisite": null,
+      "summary": "Your presence on the battlefield is a source of inspiration. You gain the following benefits: Increase your Charisma score by 1, to a maximum of 20. As a bonus action, you let out a rallying war cry, ending the frightened or charmed condition on yourself and a number of allies that can hear you equal to your Charisma modifier (minimum of one). Once you've used this ability, you must complete a short or long rest before you can use it again."
+    },
+    {
+      "name": "Haggler",
+      "kind": "Feat",
+      "prerequisite": null,
+      "summary": "Your skills at bartering have granted you the following benefits: Increase your Charisma score by 1 up to a maximum of 20. You have advantage on Charisma (Persuasion) and Charisma (Deception) checks when attempting to barter or trade. You are always aware of the current monetary value for any unenhanced or common enhanced item. Whenever you identify an item, you gain a rough estimate of its current monetary value. CHAPTER 6 | CUSTOMIZATION OPTIONS | FEATS 190"
+    },
+    {
+      "name": "Healer",
+      "kind": "Feat",
+      "prerequisite": null,
+      "summary": "You are an able medic, allowing you to mend wounds quickly and get your allies back in the fight. You gain the following benefits: Increase your Intelligence or Wisdom score by 1, to a maximum of 20. When you use a traumakit to stabilize a dying creature, that creature also regains 1 hit point. As an action, you can spend one use of a traumakit to tend to a creature and restore 1d6 + 4 hit points to it, plus additional hit points equal to the creature's maximum number of Hit Dice. The creature can't regain hit points again in this way until it finishes a short or long rest."
+    },
+    {
+      "name": "Inspiring Leader",
+      "kind": "Feat",
+      "prerequisite": "Charisma 13",
+      "summary": "You can spend 10 minutes inspiring your companions, shoring up their resolve to fight. When you do so, choose up to six friendly creatures (which can include yourself) within 30 feet of you who can see or hear you and who can understand you. Each creature can gain temporary hit points equal to your level + your Charisma modifier. A creature can't gain temporary hit points from this feat again until it has finished a short or long rest."
+    },
+    {
+      "name": "Investigator",
+      "kind": "Feat",
+      "prerequisite": null,
+      "summary": "You have an eye for detail and can pick out the smallest clues. You gain the following benefits: Increase your Intelligence score by 1, to a maximum of 20. You gain proficiency in the Investigation skill. If you are already proficient in it, you instead gain expertise in it. You can take the Search action as a bonus action."
+    },
+    {
+      "name": "Keen Mind",
+      "kind": "Feat",
+      "prerequisite": null,
+      "summary": "You have a mind that can track time, direction, and detail with uncanny precision. You gain the following benefits. Increase your Intelligence score by 1, to a maximum of 20. You always know which way is north. You always know the number of hours left before the next sunrise or sunset. You can accurately recall anything you have seen or heard within the past month."
+    },
+    {
+      "name": "Linguist",
+      "kind": "Feat",
+      "prerequisite": null,
+      "summary": "You have studied languages and codes, gaining the following benefits: Increase your Intelligence score by 1, to a maximum of 20. You learn three languages of your choice. You can ably create written ciphers. Others can't decipher a code you create unless you teach them, they succeed on an Intelligence check (DC = your Intelligence score + your proficiency bonus), or they use a power to decipher it. 191 CHAPTER 6 | CUSTOMIZATION OPTIONS | FEATS"
+    },
+    {
+      "name": "Loremaster",
+      "kind": "Feat",
+      "prerequisite": null,
+      "summary": "Your study of history rewards you with the following benefits: Increase your Intelligence score by 1, to a maximum of 20. You gain proficiency in the Lore skill. If you are already proficient in it, you instead gain expertise in it. When you take the Help action to aid another creature's ability check, you can make a DC 15 Intelligence (Lore) check. On a success, that creature's check gains a bonus equal to your proficiency bonus, as you share pertinent advice and historical examples. To receive this bonus, the creature must be able to understand what you're saying."
+    },
+    {
+      "name": "Lucky",
+      "kind": "Feat",
+      "prerequisite": "4th level",
+      "summary": "You have inexplicable luck that seems to kick in at just the right moment. You have 3 luck points. Whenever you make an attack roll, an ability check, or a saving throw, you can spend one luck point to roll an additional d20. You can choose to spend one of your luck points after you roll the die, but before the outcome is determined. You choose which of the d20s is used for the attack roll, ability check, or saving throw. You can also spend one luck point when an attack roll is made against you. Roll a d20, and then choose whether the attack uses the attacker's roll or yours. If more than one creature spends a luck point to influence the outcome of a roll, the points cancel each other out; no additional dice are rolled. You regain your expended luck points when you finish a long rest."
+    },
+    {
+      "name": "Mariner",
+      "kind": "Feat",
+      "prerequisite": null,
+      "summary": "You've spent an exorbitant amount of time in water. You gain the following benefits: Increase your Constitution score by 1, to a maximum of 20. You gain a swimming speed equal to your movement speed. You have advantage on a ability checks and saving throws related to swimming. You can hold your breath for a number of minutes equal to 1 + twice your Constitution modifier."
+    },
+    {
+      "name": "Medic",
+      "kind": "Feat",
+      "prerequisite": null,
+      "summary": "You master the physician's arts, gaining the following benefits: Increase your Wisdom score by 1, to a maximum of 20. You gain proficiency in the Medicine skill. If you are already proficient in it, you instead gain expertise in it. During a short rest, you can clean and bind the wounds of up to six willing beasts and humanoids. Make a DC 15 Wisdom (Medicine) check for each creature. On a success, if a creature spends a Hit Die during this rest, that creature can forgo the roll and instead regain the maximum number of hit points the die can restore. A creature can do so only once per rest, regardless of how many Hit Dice it spends."
+    },
+    {
+      "name": "Mobile",
+      "kind": "Feat",
+      "prerequisite": "4th level",
+      "summary": "You are exceptionally speedy and agile. You gain the following benefits: Your speed increases by 10 feet. When you use the Dash action, difficult terrain doesn't cost you extra movement on that turn. When you make a melee attack against a creature, you don't provoke opportunity attacks from that creature for the rest of the turn, whether you hit or not."
+    },
+    {
+      "name": "Naturalist",
+      "kind": "Feat",
+      "prerequisite": null,
+      "summary": "Your extensive study of nature rewards you with the following benefits: Increase your Intelligence score by 1, to a maximum of 20. You gain proficiency in the Nature skill. If you are already proficient in it, you instead gain expertise in it. You learn the toxin scan tech power. You can cast it once, using supplies scavenged around you, without the use of a wristpad and without spending tech points, and you regain the ability to do so when you finish a long rest."
+    },
+    {
+      "name": "Observant",
+      "kind": "Feat",
+      "prerequisite": null,
+      "summary": "Quick to notice details of your environment, you gain the following benefits: Increase your Intelligence or Wisdom score by 1, to a maximum of 20. If you can see a creature's mouth while it is speaking a language you understand, you can interpret what it's saying by reading its lips. You are considered to have advantage when determining your passive Wisdom (Perception) and passive Intelligence (Investigation) scores."
+    },
+    {
+      "name": "Perceptive",
+      "kind": "Feat",
+      "prerequisite": null,
+      "summary": "You hone your senses until they become razor sharp. You gain the following benefits: Increase your Wisdom score by 1, to a maximum of 20. You gain proficiency in the Perception skill. If you are already proficient in it, you instead gain expertise in it. Being in a lightly obscured area doesn't impose disadvantage on your Wisdom (Perception) checks if you can both see and hear."
+    },
+    {
+      "name": "Performer",
+      "kind": "Feat",
+      "prerequisite": null,
+      "summary": "You master performance so that you can command any stage. You gain the following benefits: Increase your Charisma score by 1, to a maximum of 20. You gain proficiency in the Performance skill. If you are already proficient in it, you instead gain expertise in it. While performing, you can try to distract one humanoid you can see who can see and hear you. Make a Charisma (Performance) check contested by the humanoid's Wisdom (Insight) check. If your check succeeds, you grab the humanoid's attention enough that it makes Wisdom (Perception) and Intelligence (Investigation) checks with disadvantage until you stop performing."
+    },
+    {
+      "name": "Power Adept",
+      "kind": "Feat",
+      "prerequisite": "4th level, the ability to cast force or tech",
+      "summary": "powers When you gain this feat, choose one of the following damage types: acid, cold, fire, force, lightning, or necrotic. Powers you cast ignore resistance to damage of the chosen type. In addition, when you roll damage for a power you cast that deals damage of that type, you can treat any 1 on a damage die as a 2. You can take this feat multiple times. Each time you do so, you must choose a different damage type."
+    },
+    {
+      "name": "Power Channeling",
+      "kind": "Feat",
+      "prerequisite": "4th level, the ability to cast force or tech",
+      "summary": "powers Choose one from force- or tech-casting. You've learned to cast powers of the chosen type with greater deliberation. Choose a number of powers you know of 1st level or higher equal to half your proficiency bonus. When you cast one of the chosen powers, you can choose to spend an additional minute casting the power for each level of the power. If you do so, the cost of the power is reduced by half the number of points. Casting a power in this way requires concentration (explained in chapter 10). If your concentration is broken, the power dissipates without taking effect. Whenever you gain a level in a class with casting of the chosen type, you can replace one of the chosen powers with another power of 1st level or higher you know."
+    },
+    {
+      "name": "Practiced",
+      "kind": "Feat",
+      "prerequisite": null,
+      "summary": "You have acquired skills over your career, gaining the following benefits: Increase an ability score of your choice by 1, to a maximum of 20. You gain proficiency in any combination of two skills or tools of your choice. CHAPTER 6 | CUSTOMIZATION OPTIONS | FEATS 192"
+    },
+    {
+      "name": "Promising Commander",
+      "kind": "Feat",
+      "prerequisite": null,
+      "summary": "You've trained relentless to lead your allies on the field of battle, gaining the following benefits: Increase your Charisma score by 1, to a maximum of 20. As an action, you can gain tactical insight. For one minute, once per turn you can utter a special command or warning whenever an ally you can see within 30 feet makes an attack roll or saving throw. This creature can add a d4 to the roll provided it can hear and understand you. A creature can only benefit from one such die at a time. Once you've used this feature, you must complete a short or long rest before you can use it again."
+    },
+    {
+      "name": "Quick-Fingered",
+      "kind": "Feat",
+      "prerequisite": null,
+      "summary": "Your nimble fingers and agility let you perform sleight of hand. You gain the following benefits: Increase your Dexterity score by 1, to a maximum of 20. You gain proficiency in the Sleight of Hand skill. If you are already proficient in it, you instead gain expertise in it. As a bonus action, you can make a Dexterity (Sleight of Hand) check to plant something on someone else, conceal an object on a creature, lift a purse, or take something from a pocket."
+    },
+    {
+      "name": "Quick-Witted",
+      "kind": "Feat",
+      "prerequisite": null,
+      "summary": "Great ideas come to you naturally, often when your life depends on it. You always have a plan, or at least parts of it. You gain the following benefits: Increase your Intelligence score by 1, to a maximum of 20. You can use your Intelligence modifier instead of your Dexterity modifier when making Initiative checks. When you would make a Dexterity saving throw, you can instead make an Intelligence saving throw. You can use this feature a number of times equal to your proficiency bonus. You regain all expended uses of this feature when you complete a long rest."
+    },
+    {
+      "name": "Resilient",
+      "kind": "Feat",
+      "prerequisite": "4th level",
+      "summary": "Choose one ability score. You gain the following benefits: Increase the chosen ability score by 1, to a maximum of 20. You gain proficiency in saving throws using the chosen ability."
+    },
+    {
+      "name": "Shard Modification",
+      "kind": "Feat",
+      "prerequisite": "Type droid",
+      "summary": "You are specially modified droid used to house a shard. Shards are sentient crystals native to the planet Orax, roughly a foot in length, that communicate with each other through pulses of light. While inhabiting a specialized droid host, shards are able to overcome the droid's inability to wield the Force, granting the following benefits: 193 CHAPTER 6 | CUSTOMIZATION OPTIONS | FEATS Increase an ability score of your choice by 1, to a maximum of 20. You lose the Force-Insensitive special trait. You can cast the sense force force power once per day. Wisdom or Charisma (your choice) is your forcecasting ability for this power."
+    },
+    {
+      "name": "Silver-Tongued",
+      "kind": "Feat",
+      "prerequisite": null,
+      "summary": "You develop your conversational skill to better deceive others. You gain the following benefits: Increase your Charisma score by 1, to a maximum of 20. You gain proficiency in the Deception skill. If you are already proficient in it, you instead gain expertise in it. When you take the Attack action, you can replace one attack with an attempt to deceive one humanoid you can see within 30 feet of you that can see and hear you. Make a Charisma (Deception) check contested by the target's Wisdom (Insight) check. If your check succeeds, your movement doesn't provoke opportunity attacks from the target and your attack rolls against it have advantage; both benefits last until the end of your next turn or until you use this ability on a different target. If your check fails, the target can't be deceived by you in this way for 1 hour."
+    },
+    {
+      "name": "Snappy Interjection",
+      "kind": "Feat",
+      "prerequisite": null,
+      "summary": "You've mastered a quick tongue to aid your allies. You gain the following benefits: Increase your Charisma score by 1, to a maximum of 20. Once per short or long rest, when an ally makes an attack roll, an ability check or a saving throw, you can spend your reaction to give them advantage on the roll."
+    },
+    {
+      "name": "Specialist",
+      "kind": "Feat",
+      "prerequisite": null,
+      "summary": "You have focused training with a specific tool. Select one type of specialist's kit. You gain the following benefits: Increase an ability score of your choice by 1, to a maximum of 20. You gain proficiency with the chosen kit. If you are already proficient with it, you instead gain expertise with it. You can attempt ability checks with the chosen kit without the kit present, but you have disadvantage on the check when you do so. Whenever you make an ability check with the chosen kit and you don't have disadvantage on the check, you can treat a d20 roll of 9 or lower as a 10, as long as you spend at least 1 minute on the check. You can take this feat multiple times. Each time you do so, you must choose a different specialist's kit."
+    },
+    {
+      "name": "Stealthy",
+      "kind": "Feat",
+      "prerequisite": null,
+      "summary": "You know how best to hide, gaining the following benefits: Increase your Dexterity score by 1, to a maximum of 20. You gain proficiency in the Stealth skill. If you are already proficient in it, you instead gain expertise in it. If you are hidden, you can move up to 10 feet in the open without revealing yourself if you end the move in a position where you're not clearly visible."
+    },
+    {
+      "name": "Supreme Accuracy",
+      "kind": "Feat",
+      "prerequisite": "4th level; Dexterity, Intelligence, Wisdom,",
+      "summary": "or Charisma 13 You have uncanny aim with attacks that rely on precision. You gain the following benefits: Increase your Dexterity, Intelligence, Wisdom, or Charisma score by 1, to a maximum of 20. Whenever you have advantage on an attack roll using Dexterity, Intelligence, Wisdom, or Charisma you can reroll one of the dice once."
+    },
+    {
+      "name": "Supreme Aptitude",
+      "kind": "Feat",
+      "prerequisite": "4th level; Strength, Dexterity,",
+      "summary": "Constitution, or Intelligence 13 You have uncanny skill with a preternatural focus. You gain the following benefits: Increase your Strength, Dexterity, Constitution, or Intelligence score by 1, to a maximum of 20. Whenever you have advantage on an ability check using Strength, Dexterity, Constitution, or Intelligence you can reroll one of the dice once."
+    },
+    {
+      "name": "Supreme Durability",
+      "kind": "Feat",
+      "prerequisite": "4th level; Strength, Constitution,",
+      "summary": "Wisdom, or Charisma 13 You have uncanny resilience of both body and mind. You gain the following benefits: Increase your Strength, Constitution, Wisdom, or Charisma score by 1, to a maximum of 20. Whenever you have advantage on a saving throw using Strength, Constitution, Wisdom, or Charisma you can reroll one of the dice once."
+    },
+    {
+      "name": "Survivalist",
+      "kind": "Feat",
+      "prerequisite": null,
+      "summary": "You master wilderness lore, gaining the following benefits: Increase your Wisdom score by 1, to a maximum of 20. You gain proficiency in the Survival skill. If you are already proficient in it, you instead gain expertise in it. You learn the alarm tech power. You can cast it once, using supplies scavenged around you, without the use of a wristpad and without spending tech points, and you regain the ability to do so when you finish a long rest."
+    },
+    {
+      "name": "Tech Dabbler",
+      "kind": "Feat",
+      "prerequisite": null,
+      "summary": "You know two at-will tech powers. When you reach 3rd level, you learn and can cast one 1st-level tech power once per long rest. When you reach 5th level, you learn and can cast one 2nd-level tech power once per long rest. Your techcasting ability is Intelligence. You require use of a wristpad for these powers. Additionally, you lose the Tech-Impaired special trait if you have it."
+    },
+    {
+      "name": "Techie",
+      "kind": "Feat",
+      "prerequisite": null,
+      "summary": "You master the theory and practice of technology, gaining the following benefits: Increase your Intelligence score by 1, to a maximum of 20. You gain proficiency in the Technology skill. If you are already proficient in it, you instead gain expertise in it. You learn the repair droid tech power. You can cast it once, using supplies scavenged around you, without the use of a wristpad and without spending tech points, and you regain the ability to do so when you finish a long rest."
+    },
+    {
+      "name": "Threatening",
+      "kind": "Feat",
+      "prerequisite": null,
+      "summary": "You become fearsome to others, gaining the following benefits: Increase your Charisma score by 1, to a maximum of 20. You gain proficiency in the Intimidation skill. If you are already proficient in it, you instead gain expertise in it. When you take the Attack action, you can replace one attack with an attempt to demoralize one humanoid you can see within 30 feet of you that can see and hear you. Make a Charisma (Intimidation) check contested by the target's Wisdom (Insight) check. If your check succeeds, the target is frightened until the end of your next turn. If your check fails, the target can't be frightened by you in this way for 1 hour."
+    },
+    {
+      "name": "Tough",
+      "kind": "Feat",
+      "prerequisite": "4th level, Durable feat",
+      "summary": "You have the blood of heroes flowing through your veins. You gain the following benefits: Increase your Constitution score by 1, to a maximum of 20. Whenever you take the Dodge action in combat, you can spend one Hit Die to heal yourself. Roll the die, add your Constitution modifier, and regain a number of hit points equal to the total (minimum of one)."
+    },
+    {
+      "name": "Weapon Expert",
+      "kind": "Feat",
+      "prerequisite": null,
+      "summary": "You have practiced extensively with a variety of weapons, gaining the following benefits: Increase your Strength, Dexterity, or Constitution score by 1, to a maximum of 20. You gain proficiency with all blasters. If you are already proficient with all blasters, instead once per turn when you would roll weapon damage using a blaster, you can choose to have advantage. You gain proficiency with all lightweapons. If you are already proficient with all lightweapons, instead once per turn when you would roll weapon damage using a lightweapon, you can choose to have advantage. You gain proficiency with all vibroweapons. If you are already proficient with all vibroweapons, instead once per turn when you would roll weapon damage using a vibroweapon, you can choose to have advantage. You can take this feat twice. CHAPTER 6 | CUSTOMIZATION OPTIONS | FEATS"
+    }
+  ],
+  "fightingStyles": [
+    {
+      "name": "Area Style",
+      "kind": "Fighting Style",
+      "summary": "You are skilled with weapons that affect an area. You gain the following benefits: When a creature successfully saves against your projector canister, you can use your bonus action to force them to repeat the save. When a creature rolls a 1 on the saving throw against a projector canister you control, they treat the effect's damage as if it had rolled the maximum."
+    },
+    {
+      "name": "Assisting Style",
+      "kind": "Fighting Style",
+      "summary": "You are skilled at enabling your allies. You gain the following benefits: You can take the Help action as a bonus action. If you could already take the Help action as a bonus action, you can instead take it as a reaction on your turn. Creatures benefiting from your Help action can't have disadvantage on the affected ability check or attack roll."
+    },
+    {
+      "name": "Berserk Style",
+      "kind": "Fighting Style",
+      "summary": "You are skilled at returning pain to those who deliver it. You gain the following benefits: When you hit with a melee weapon attack using Strength, you deal additional damage equal to your Strength modifier if that creature dealt damage to you since the start of your last turn. When you choose to let an attack that would miss you hit you instead, the creature rolls the damage as normal instead of choosing the maximum. 195 CHAPTER 6 | CUSTOMIZATION OPTIONS | FIGHTING STYLES"
+    },
+    {
+      "name": "Blindfighting Style",
+      "kind": "Fighting Style",
+      "summary": "You are skilled at fighting without sight. You gain the following benefits: You gain blindsight out to 10 feet. If you already have blindsight, it instead increases by 10 feet. You can use your bonus action to double the range of your blindsight until the start of your next turn."
+    },
+    {
+      "name": "Brawler Style",
+      "kind": "Fighting Style",
+      "summary": "You are skilled at using your weight to your advantage. You gain the following benefits: You are proficient with improvised weapons. Your damage die for your unarmed strikes and natural weapons increases by one step (from 1 to d4, d4 to d6, or d6 to d8). When you take the Attack action and attempt to grapple, shove, or trip a creature, or make an attack against a creature with an unarmed strike or a weapon wielded in one hand on your turn, you can use your bonus action to make an unarmed strike, grapple, shove, or trip against the same creature."
+    },
+    {
+      "name": "Counterstrike Style",
+      "kind": "Fighting Style",
+      "summary": "You are skilled at returning attacks at those who dare strike you. You gain the following benefits: When you would provoke an opportunity attack on your turn, you can use your bonus action to force the creature to make the opportunity attack, if it can. Creatures who make opportunity attacks against you provoke opportunity attacks from you."
+    },
+    {
+      "name": "Covert Style",
+      "kind": "Fighting Style",
+      "summary": "You are skilled at fighting from unseen angles. You gain the following benefits: You can take the Hide action as a bonus action. If you could already take the Hide action as a bonus action, you can instead take it as a reaction on your turn. Creatures you've dealt damage to since the start of your last turn have disadvantage on Wisdom (Perception) checks made to find you."
+    },
+    {
+      "name": "Defense Style",
+      "kind": "Fighting Style",
+      "summary": "You are skilled at the art of defending yourself. You gain the following benefits: While you are wearing medium or heavy armor with which you are proficient, you can use your bonus action to mark a target within 30 feet that you can see until the end of your next turn. When you do so, damage dealt to you by the target is reduced by an amount equal to half your Strength or Constitution modifier (your choice, minimum of one) while marked. If this would reduce the damage to 0, the damage is instead reduced to 1. You can only have one creature marked in this way at a time. You have advantage on Strength checks and Strength saving throws to avoid being moved."
+    },
+    {
+      "name": "Disruption Style",
+      "kind": "Fighting Style",
+      "summary": "Choose one from force- or tech-casting. You are skilled at fighting and interfering with casters of the chosen type. You gain the following benefits: When you force a creature to make a Constitution saving throw to maintain concentration on your turn, and they succeed on the save, you can use your bonus action to force them to reroll the save. They must use the new roll. Once per round, when a hostile creature attempts to cast a power while within 5 feet of you, they must first make a Constitution saving throw as if to maintain concentration (DC = 10 + the power's level). On a failure, the power isn't cast and any points are wasted."
+    },
+    {
+      "name": "Dual Wield Style",
+      "kind": "Fighting Style",
+      "summary": "You are skilled at fighting with two weapons. You gain the following benefits: When you engage in Two-Weapon Fighting, you can add your ability modifier to the damage roll of your Two-Weapon Fighting attack as long as it doesn't already include that modifier. You can draw or stow two weapons when you would normally be able to draw or stow only one."
+    },
+    {
+      "name": "Duelist Style",
+      "kind": "Fighting Style",
+      "summary": "You are skilled in the art of fighting with a single weapon. You gain the following benefits: While you are wielding a weapon in one hand with which you are proficient and no other weapons, you can use your bonus action to feint. If you do so, you must make a Dexterity (Sleight of Hand) or Charisma (Deception) check (your choice) contested by the target's Wisdom (Insight) check. On a success, you have advantage on the first attack roll you make against them before the start of your next turn. While you are wielding a weapon in one hand with which you are proficient and no other weapons, when you miss with a weapon attack on your turn, you can use your bonus action to repeat the attack against the same target. Any modifications to the original attack roll, such as advantage, disadvantage, or without your proficiency bonus, also affect this attack roll. Once on each of your turns, drawing "
+    },
+    {
+      "name": "Equilibrium Style",
+      "kind": "Fighting Style",
+      "summary": "You are skilled at fighting without the confines of armor. You gain the following benefits: While you are wearing light or no armor and not wielding a shield, you can use your bonus action to mark a target within 30 feet that you can see until the end of your next turn. When you do so, you gain a bonus to AC and Dexterity saving throws against effects the target controls equal to half your Dexterity modifier (minimum of +1) while marked. You can only have one creature marked in this way at a time. You have advantage on Dexterity checks and Dexterity saving throws to avoid being moved."
+    },
+    {
+      "name": "Explosives Style",
+      "kind": "Fighting Style",
+      "summary": "You are skilled at fighting with explosives. You gain the following benefits: You can throw grenades and set mines with your bonus action, instead of your action. If you could already throw grenades and set mines as a bonus action, you can instead do so as a reaction on your turn. When a creature rolls a 1 on the saving throw against a grenade, mine, or missile you control, they treat the effect's damage as if it had rolled the maximum."
+    },
+    {
+      "name": "Formation Style",
+      "kind": "Fighting Style",
+      "summary": "You are skilled at fighting with a partner. You gain the following benefits: You can take the Guard action as a bonus action. If you could already take the Guard action as a bonus action, you can instead take it as a reaction on your turn. When you move on your turn, you can use a bonus action to allow a willing ally within 5 feet of you to move with you (no action required by the ally). The ally must end this movement within 5 feet of you, and this movement can't exceed the ally's speed. When you choose to let an attack that would hit a guarded ally hit you instead, the creature rolls the damage as normal instead of choosing the maximum."
+    },
+    {
+      "name": "Formfighting Style",
+      "kind": "Fighting Style",
+      "summary": "Prerequisite: The ability to cast force powers You are skilled at the basics of the known forms of lightsaber combat. You gain the following benefits: You learn three lightsaber forms, detailed later in this chapter. Once on each of your turns, you can draw or stow a lightweapon without using your object interaction."
+    },
+    {
+      "name": "Great Weapon Style",
+      "kind": "Fighting Style",
+      "summary": "You are skilled at putting the weight of a weapon to your advantage. You gain the following benefits: While you are wielding a two-handed light- or vibro- weapon with which you are proficient, your weapon damage rolls gain a minimum roll threshold, discussed in chapter 7. Grasping a two-handed weapon you are wielding in only one hand with your other hand no longer requires your object interaction."
+    },
+    {
+      "name": "Guerrilla Style",
+      "kind": "Fighting Style",
+      "summary": "You are skilled at maneuvering across the battlefield. You gain the following benefits: You can take the Disengage action as a bonus action. If you could already take the Disengage action as a bonus action, you can instead take it as a reaction on your turn. When you take the Disengage action, you ignore unenhanced difficult terrain, and you have advantage on the first ability check or saving throw to avoid an effect that impairs your movement speed or forces you to move before the start of your next turn. CHAPTER 6 | CUSTOMIZATION OPTIONS | FIGHTING STYLES 196"
+    },
+    {
+      "name": "Gunning Style",
+      "kind": "Fighting Style",
+      "summary": "You are skilled at using blasters in unique ways. You gain the following benefits: When a creature rolls a 1 on the saving throw against your burst or rapid property, they treat the effect's damage as if it had rolled the maximum. When you use the burst property of a weapon, you can instead spray a line 20 feet long and 5 feet wide within range with shots. When you use the rapid property of a weapon, when you roll the weapon's damage dice twice, you can double one set of the weapon's damage dice and forgo the other instead of adding them together."
+    },
+    {
+      "name": "Mounted Style",
+      "kind": "Fighting Style",
+      "summary": "You are skilled at fighting while mounted. You gain the following benefits: Mounting a vehicle or beast only uses 5 feet of your movement, provided you can reach it. You can force an attack targeted at your mount to target you instead, provided you are a valid target for that attack."
+    },
+    {
+      "name": "Onslaught Style",
+      "kind": "Fighting Style",
+      "summary": "You are skilled at using your momentum to your advantage. You gain the following benefits: You can take the Dash action as a bonus action. If you could already take the Dash action as a bonus action, you can instead take it as a reaction on your turn. When you would make an ability check to attempt to shove or trip a creature, you can make a melee weapon attack against the target's AC instead of a contested check. If you are wielding your weapon in two hands, you make this attack roll with advantage."
+    },
+    {
+      "name": "Poisoner Style",
+      "kind": "Fighting Style",
+      "summary": "You are skilled at with the subtlety of poisons. You gain the following benefits: You can apply poisons with your bonus action, instead of your action. If you could already apply poisons as a bonus action, you can instead do so as a reaction on your turn. When a creature rolls a 1 on the saving throw against a poison you control, they treat the effect's damage as if it had rolled the maximum."
+    },
+    {
+      "name": "Secured Style",
+      "kind": "Fighting Style",
+      "summary": "You are skilled at fighting with weapons in atypical places. You gain the following benefits: At the start of each of your turns while wielding a fixed weapon, you can choose to treat the weapon as a light shield until the start of your next turn. If you do so, you can't make attacks with the weapon for the duration. You can benefit from fixed weapons while the hand is full. 197 CHAPTER 6 | CUSTOMIZATION OPTIONS | FIGHTING STYLES"
+    },
+    {
+      "name": "Sentinel Style",
+      "kind": "Fighting Style",
+      "summary": "You are skilled at techniques that take advantage of every drop in any enemy's guard. You gain the following benefits: Creatures provoke an opportunity attack when they move to within your reach or move 5 feet or greater while within your reach. When you hit a creature that is no more than one size larger than you with an opportunity attack, the creature gains 4 slowed levels until the end of the current turn."
+    },
+    {
+      "name": "Sharpshooter Style",
+      "kind": "Fighting Style",
+      "summary": "You are skilled with firing at distant targets. You gain the following benefits: You can use your bonus action to mark a target greater than 30 feet from you that you can see. If you do so, and that target moves at least 5 feet before the start of your next turn, they provoke an opportunity attack from you, and you can make a ranged weapon attack with a blaster weapon for that opportunity attack. Your ranged weapon attacks reduce partial cover by one step (from three-quarters to half or half to one- quarter) against targets greater than 30 feet from you. If the target has one-quarter cover, you ignore it entirely. Grasping a two-handed weapon you are wielding in only one hand with your other hand no longer requires your object interaction."
+    },
+    {
+      "name": "Shield Style",
+      "kind": "Fighting Style",
+      "summary": "You are skilled at using your shield to defend your allies as well as yourself. You gain the following benefits: You are no longer restricted to wielding light weapons while wielding a heavy shield. You can use a bonus action to try to shove or trip a creature within 5 feet of you with your shield. When you use a shield as an improvised weapon, you are considered proficient in it, light shields are considered to have the light and fixed weapon properties, and heavy shields are considered to have the heavy weapon property."
+    },
+    {
+      "name": "Snapshot Style",
+      "kind": "Fighting Style",
+      "summary": "You are skilled at getting up close and personal. You gain the following benefits: You no longer have disadvantage on ranged weapon attacks due to being within 5 feet of a hostile creature. Your ranged weapon attacks reduce partial cover by one step (from three-quarters to half or half to one- quarter) against targets within 30 feet of you. If the target has one-quarter cover, you ignore it entirely. Your blaster weapon damage rolls against creatures within 30 feet of you gain a minimum roll threshold, discussed in chapter 7. Grasping a two-handed weapon you are wielding in only one hand with your other hand no longer requires your object interaction."
+    },
+    {
+      "name": "Spotting Style",
+      "kind": "Fighting Style",
+      "summary": "You are skilled at keeping track of your surroundings. You gain the following benefits: You can take the Search action as a bonus action. If you could already take the Search action as a bonus action, you can instead take it as a reaction on your turn. You have advantage on ability checks and saving throws to determine the nature of illusions. If you would already have advantage, you can instead reroll one of the dice once."
+    },
+    {
+      "name": "Split Style",
+      "kind": "Fighting Style",
+      "summary": "You are skilled at fighting with interlocking weapons. You gain the following benefits: When you engage in Double-Weapon Fighting, you can add your ability modifier to the attack roll of your Double-Weapon Fighting attack as long as it doesn't already include that modifier. When you engage in Two-Weapon Fighting, you can add your ability modifier to the damage roll of your Two-Weapon Fighting attack as long as it doesn't already include that modifier."
+    },
+    {
+      "name": "Superiority Style",
+      "kind": "Fighting Style",
+      "summary": "You are skilled at utilizing maneuvers to enhance your skills on the battlefield. You gain the following benefits: You learn one maneuver, detailed in Chapter 13. Your maneuver ability is Strength, Dexterity, or Constitution for physical maneuvers (your choice), Intelligence, Wisdom, or Charisma for mental maneuvers (your choice), and an ability of your choice for general maneuvers. You gain one superiority die, which is a d4. This die changes as you gain levels: to d6 at 5th level, to d8 at 9th level, to d10 at 13th level, and to d12 at 17th level. A superiority die is expended when you use it. You regain all of your expended superiority dice when you finish a short or long rest."
+    },
+    {
+      "name": "Throwing Style",
+      "kind": "Fighting Style",
+      "summary": "You are skilled with the techniques of throwing weapons. You gain the following benefits: Whenever you make a ranged attack with a thrown weapon, you can immediately draw another weapon. Whenever you make a ranged attack with a thrown weapon, you can move up to 5 feet without provoking opportunity attacks. When you miss with a ranged attack with a thrown weapon, you can use your bonus action to repeat the attack against a creature within 15 feet and behind your initial target. Any modifications to the original attack roll, such as advantage, disadvantage, or without your proficiency bonus, also affect this attack roll."
+    },
+    {
+      "name": "Twin-Blade Style",
+      "kind": "Fighting Style",
+      "summary": "You are skilled at fighting with double-bladed weapons. You gain the following benefits: When you engage in Double-Weapon Fighting, you can add your ability modifier to the attack roll of your Double-Weapon Fighting attack as long as it doesn't already include that modifier. Grasping a double weapon you are wielding in only one hand with your other hand no longer requires your object interaction."
+    },
+    {
+      "name": "Versatile Style",
+      "kind": "Fighting Style",
+      "summary": "You are skilled at using weapons in different ways. You gain the following benefits: When you miss with a melee weapon attack on your turn while wielding a versatile weapon with which you are proficient in two hands, you can use your bonus action to repeat the attack roll against the same target using one hand. Any modifications to the original attack roll, such as advantage, disadvantage, or without your proficiency bonus, also affect this attack roll. When you miss with a melee weapon attack on your turn while wielding a versatile weapon with which you are proficient in one hand, you can use your bonus action to attempt to shove or trip that creature. Any modifications to the original attack roll, such as advantage, disadvantage, or without your proficiency bonus, also affect this ability check. Grasping a versatile weapon you are wielding in only one hand with your other hand no longe"
+    }
+  ],
+  "fightingMasteries": [
+    {
+      "name": "Area Mastery",
+      "kind": "Fighting Mastery",
+      "summary": "You've mastered fighting with weapons that affect an area, easily overwhelming your foe's defenses. You gain the following benefits: When determining the save DC of a projector canister you control, you can use 8 + your proficiency bonus + your Intelligence modifier, if it would be higher than the item's DC. Your projector canisters reduce partial cover by one step (from three-quarters to half or half to one- quarter). If a creature has one-quarter cover, you ignore it entirely. When using a projector canister that requires a saving throw and deals damage, you can take a penalty to the save DC equal to your proficiency bonus. If you do so, the item's damage increases by an amount equal to your proficiency bonus."
+    },
+    {
+      "name": "Assisting Mastery",
+      "kind": "Fighting Mastery",
+      "summary": "You've mastered enabling your allies, boosting them to the dismay of your enemies. You gain the following benefits: When you take the Help action and target an ally, you can choose to forgo up to half your speed. If you do so, when that ally makes its ability check to complete the task with advantage, it can reroll one of the dice once. You can not use this feature if you have moved more than half your speed this turn. 199 CHAPTER 6 | CUSTOMIZATION OPTIONS | FIGHTING MASTERIES When you take the Help action and target an enemy, you can choose to forgo up to half your speed. If you do so, when an ally makes its attack roll against the creature with advantage, it can reroll one of the dice once. You can not use this feature if you have moved more than half your speed this turn. When you take the Help action, it has a range in feet equal to 5 x your proficiency bonus."
+    },
+    {
+      "name": "Berserk Mastery",
+      "kind": "Fighting Mastery",
+      "summary": "You've mastered returning pain to those who deliver it, becoming a scourge on the battlefield. You gain the following benefits: When a creature scores a critical hit against you, you have advantage on the first attack you make against that creature before the end of your next turn. If you would already have advantage, you can instead reroll one of the dice once. You have advantage on saving throws that would force you to act against your will, be frightened, or prevent you from attacking a creature. When a creature within 5 feet of you deals damage to you with a weapon or unarmed strike, you can use your reaction to make a melee weapon attack or unarmed strike against that creature. On a hit, you deal additional damage equal to your proficiency bonus."
+    },
+    {
+      "name": "Blindfighting Mastery",
+      "kind": "Fighting Mastery",
+      "summary": "You've mastered fighting without sight, finding a home in the darkness that your enemies fear. You gain the following benefits: Once per round, when a creature would have disadvantage on an attack roll against you due to being blinded, they must reroll one of the dice once. Once per round, when you would have advantage on an attack roll against a creature that is blinded, you can reroll one of the dice once. You gain blindsight out to a number of feet equal to 5 x your proficiency bonus. If you already have blindsight, it instead increases by a number of feet equal to 5 x your proficiency bonus."
+    },
+    {
+      "name": "Brawler Mastery",
+      "kind": "Fighting Mastery",
+      "summary": "You've mastered using your weight to your advantage, easily wrangling targets around. You gain the following benefits: Your improvised weapons use a d6 for damage and gain the versatile (2d4) property. Your damage die for your unarmed strikes and natural weapons increases by one step (from 1 to d4, d4 to d6, or d6 to d8). Your speed isn't halved by carrying a grappled creature who is the same size category as you or smaller. Once on each of your turns, when you hit a creature with an unarmed strike or a weapon wielded in one hand on your turn, you can make an additional unarmed strike against the same target without the aid of your proficiency bonus (no action required)."
+    },
+    {
+      "name": "Counterstrike Mastery",
+      "kind": "Fighting Mastery",
+      "summary": "You've mastered returning attacks at those who dare strike you, effortless turning aside their blades while striking them with your own. You gain the following benefits: Creatures have disadvantage on damage rolls from opportunity attacks they make that hit you, and you have advantage on damage roll for opportunity attacks you make that hit. When you roll a die to reduce the damage you take from a weapon, you have advantage on the die roll. Once per round, when a creature provokes an opportunity attack from you, you can choose to gain a special reaction which you can only use to make that opportunity attack. If you do so, you make the opportunity attack without the aid of your proficiency bonus. When you would be the target of a weapon attack, you can immediately use your reaction to make an opportunity attack against the target without your proficiency bonus. On a hit, the target suffer"
+    },
+    {
+      "name": "Covert Mastery",
+      "kind": "Fighting Mastery",
+      "summary": "You've mastered fighting from unseen angles, gaining an advantage over your foes. You gain the following benefits: You can try to hide when you are lightly obscured from the creature from which you are hiding. Dim light doesn't impose disadvantage on your Wisdom (Perception) checks that rely on sight. When you are hidden from a creature and miss it with an unarmed strike or weapon attack, making the attack doesn't automatically reveal your position. Once per turn, when you deal damage to a creature with an unarmed strike or weapon attack while hidden from it, you deal additional damage equal to your proficiency bonus."
+    },
+    {
+      "name": "Defense Mastery",
+      "kind": "Fighting Mastery",
+      "summary": "You've mastered the art of defending yourself, treating your armor as a second skin. You gain the following benefits: While you are wearing medium or heavy armor with which you are proficient, when a creature makes a melee attack against you while within your reach, whether the attack hits or misses, you can use your reaction to attempt to shove that creature up to 10 feet directly away from you. The time it takes for you to don and doff armor is reduced by half. While you are wearing medium or heavy armor with which you are proficient, damage that you take from weapons is reduced by an amount equal to your proficiency bonus. If this would reduce the damage to 0, the damage is instead reduced to 1."
+    },
+    {
+      "name": "Disruption Mastery",
+      "kind": "Fighting Mastery",
+      "summary": "Choose one from force- or tech-casting. You've mastered fighting and interfering with casters of the chosen type, confounding their concentration. You gain the following benefits: When a creature within 30 feet of you that you can see casts a power, they provoke an opportunity attack from you. You have advantage on saving throws against powers cast by creatures you can see if you've dealt damage to them since the start of your last turn. Whenever you force a creature to make a saving throw to maintain concentration, the DC for the saving throw increases by an amount equal to your proficiency bonus."
+    },
+    {
+      "name": "Dual Wield Mastery",
+      "kind": "Fighting Mastery",
+      "summary": "You've mastered fighting with two weapons, becoming a flurry of motion. You gain the following benefits: You can engage in Two-Weapon Fighting even when the weapons you are wielding lack the light property. You can reload two weapons when you would normally only be able to reload one, and reloading no longer requires a free hand, provided you are wielding separate weapons in each hand. Once per round, when you make an opportunity attack while wielding separate weapons in each hand, you can attack with both weapons. Make a separate attack roll with each weapon. When you use your bonus action to engage in Two- Weapon Fighting, you can choose to forgo one or more attacks. For each attack you forgo, you gain a +1 bonus to AC until the start of your next turn. When you use your bonus action to engage in Two- Weapon Fighting, you can choose to forgo your proficiency bonus. If you do so, you ca"
+    },
+    {
+      "name": "Duelist Mastery",
+      "kind": "Fighting Mastery",
+      "summary": "You've mastered the art of fighting with a single weapon, making one weapon feel like many. You gain the following benefits: You have advantage on ability checks and saving throws to avoid being disarmed. While you are wielding a weapon in one hand with which you are proficient and no other weapons, when you take the Attack action, you can choose to attack with haste at the expense of accuracy. Your weapon attack is made without the aid of your proficiency bonus, but you can use your reaction to make an additional weapon attack, also without your proficiency bonus. If you would make more than one attack when you take the Attack action, only one attack is made without your proficiency bonus. While you are wielding a weapon in one hand with which you are proficient and no other weapons, when a creature hits you with a melee attack, you can use your reaction to add your proficiency bonus to"
+    },
+    {
+      "name": "Equilibrium Mastery",
+      "kind": "Fighting Mastery",
+      "summary": "You've mastered fighting without the confines of armor, treating combat as an elegant dance. You gain the following benefits: If you are disarmed, you can use your reaction to immediately catch the weapon. While you are wearing light or no armor and not wielding a shield, when a creature misses you with a weapon attack, you can use your reaction to make an unarmed strike or weapon attack against that creature without your proficiency bonus. While you are wearing light or no armor and not wielding a shield, when a creature hits you with a weapon attack, you can use your reaction to impose a penalty to the attack roll equal to your proficiency bonus, potentially causing the attack to miss."
+    },
+    {
+      "name": "Explosives Mastery",
+      "kind": "Fighting Mastery",
+      "summary": "You've mastered fighting with explosives, causing untold destruction. You gain the following benefits: When determining the save DC of a grenade, mine, or missile you control, you can use 8 + your proficiency bonus + your Intelligence modifier, if it would be higher than the item's DC. You have advantage on saving throws against grenades, mines, and missiles you control. When using a grenade, mine, or missile that requires a saving throw and deals damage, you can take a penalty to the save DC equal to your proficiency bonus. If you do so, the item's damage increases by an amount equal to your proficiency bonus. 201 CHAPTER 6 | CUSTOMIZATION OPTIONS | FIGHTING MASTERIES"
+    },
+    {
+      "name": "Formation Mastery",
+      "kind": "Fighting Mastery",
+      "summary": "You've mastered fighting with a partner, learning to move and act as a single unit. You gain the following benefits: When you take the Guard action, the guarded ally has advantage on Dexterity saving throws that would affect only them while guarded. When a creature misses an ally within 5 feet of you with a weapon attack, you can use your reaction to make a weapon attack against that creature without your proficiency bonus. When a creature hits an ally within 5 feet of you with a weapon attack, you can use your reaction to impose a penalty to the attack roll equal to your proficiency bonus, potentially causing the attack to miss."
+    },
+    {
+      "name": "Formfighting Mastery",
+      "kind": "Fighting Mastery",
+      "summary": "Prerequisite: The ability to cast force powers You've mastered the basics of the known forms of lightsaber combat, wielding your weapon with unparalleled grace. You gain the following benefits: You learn three lightsaber forms, detailed later in this chapter. If you already know at least three lightsaber forms, you instead learn seven lightsaber forms. Once on each of your turns, before you make a melee weapon attack, you can choose to forgo your proficiency bonus. If you do so, you can engage in one of your lightsaber forms without using your bonus action. If that form lets you make an attack, that attack is also made without your proficiency bonus. Once on each of your turns, before you make a melee weapon attack, you can choose to forgo your proficiency bonus. If you do so, and the attack hits, you can choose another creature within 5 feet of it. If the original attack roll would hit "
+    },
+    {
+      "name": "Great Weapon Mastery",
+      "kind": "Fighting Mastery",
+      "summary": "You've mastered putting the weight of a weapon to your advantage, letting its momentum empower your strikes. You gain the following benefits: On your turn, when you score a critical hit or reduce a creature to 0 hit points with a melee weapon attack, you can make one melee weapon attack as a bonus action. While you are wielding a two-handed light- or vibro- weapon with which you are proficient, when you miss with a melee weapon attack, you can use your bonus action to repeat the attack against the same target. Any modifications to the original attack roll, such as advantage, disadvantage, or without your proficiency bonus, also affect this attack roll. On a hit, this attack deals kinetic damage equal to your Strength modifier. You have advantage on ability checks and saving throws to avoid being disarmed. While you are wielding a two-handed light- or vibro- weapon with which you are prof"
+    },
+    {
+      "name": "Guerrilla Mastery",
+      "kind": "Fighting Mastery",
+      "summary": "You've mastered maneuvering across the battlefield, sliding through openings that others might not see. You gain the following benefits: You can move through a hostile creature's space regardless of that creature's size. When you hit a creature with an opportunity attack, you can move up to half your speed (no action required) without provoking opportunity attacks from that creature. When a hostile creature moves to within 5 feet of you, you can use your reaction to Disengage and move up to half your speed. Once per turn, when you hit a creature with a weapon attack, another enemy of the creature is within 5 feet of it, and that enemy isn't incapacitated, you can deal additional damage equal to twice your proficiency bonus."
+    },
+    {
+      "name": "Gunning Mastery",
+      "kind": "Fighting Mastery",
+      "summary": "You've mastered using blasters in unique ways, controlling the battlefield. You gain the following benefits: When a creature succeeds on the saving throw against the burst or rapid property of your weapon, they take damage equal to the weapon's governing ability modifier. You treat the strength number of weapons as one step lower (19 to 17, 17 to 15, 15 to 13, or 13 to 11). If the strength number is 11, you ignore it entirely. When you use the burst property of a weapon, you can choose to forgo your proficiency bonus to the save DC. If you do so, each creature that fails the save takes additional damage equal to your proficiency bonus. When you use the rapid property of a weapon, you can choose to forgo your proficiency bonus to the save DC. If you do so, and the target fails the save, they take additional damage equal to twice your proficiency bonus."
+    },
+    {
+      "name": "Mounted Mastery",
+      "kind": "Fighting Mastery",
+      "summary": "You've mastered the art of fighting while mounted, moving seamlessly with your companion. You gain the following benefits: If your mount is subjected to an effect that allows it to make a Dexterity saving throw to take only half damage, you can use your reaction to have it instead take no damage if it succeeds on the saving throw, and only half damage if it fails. While mounted on a controlled beast, you can use your bonus action to have your mount make a single melee attack against a creature within its reach. If you could already use your bonus action to have your mount make an attack, you can instead do so as a reaction on your turn. While mounted on a vehicle, you can take a vehicle action with your bonus action, instead of your action. If you could already take a vehicle action as a bonus action, you can instead do so as a reaction on your turn. You can't take the same action twice "
+    },
+    {
+      "name": "Onslaught Mastery",
+      "kind": "Fighting Mastery",
+      "summary": "You've mastered using your momentum to your advantage, effectively pummeling creatures into submission and keeping them down once they fall. You gain the following benefits: When a creature falls prone within 5 feet of you, they provoke an opportunity attack from you. When you would have advantage on a melee weapon attack due to a creature being prone, you can reroll one of the dice once. When a prone creature within 5 feet of you attempts to stand, they provoke an opportunity attack from you. Once on each of your turns, if you move at least 10 feet in a straight line towards a creature immediately before hitting it with a melee weapon attack, you can deal additional damage equal to your proficiency bonus."
+    },
+    {
+      "name": "Poisoner Mastery",
+      "kind": "Fighting Mastery",
+      "summary": "You are skilled at with the subtlety of poisons, causing untold destruction. You gain the following benefits: When determining the save DC of a poison you control, you can use 8 + your proficiency bonus + your Intelligence modifier, if it would be higher than the item's DC. When you apply a poison to a weapon or ammunition, that poison can affect an additional hit or an additional piece of ammunition. Creatures suffering from the poisoned condition have disadvantage on saving throws against poisons you control. When using a poison that requires a saving throw and deals damage, you can take a penalty to the save DC equal to your proficiency bonus. If you do so, the item's damage increases by an amount equal to twice your proficiency bonus. CHAPTER 6 | CUSTOMIZATION OPTIONS | FIGHTING MASTERIES 202"
+    },
+    {
+      "name": "Secured Mastery",
+      "kind": "Fighting Mastery",
+      "summary": "You've mastered fighting with weapons in atypical places, seamlessly transitioning between your armaments. You gain the following benefits: You can wield a number of items on each forearm equal to your full Strength modifier, instead of half. You can now reload fixed weapons using your reaction or object interaction, instead of just your action or bonus action. If you could already reload the weapon using your reaction or object interaction, once on each of your turns, you can instead reload the weapon (no action required). You must have one free hand to reload. Once on each of your turns, when you miss an attack with a weapon that lacks the fixed property, you can make an additional attack against the same target with a fixed weapon without the aid of your proficiency bonus (no action required). Once on each of your turns, when you would make a weapon attack with a fixed weapon, you can"
+    },
+    {
+      "name": "Sentinel Mastery",
+      "kind": "Fighting Mastery",
+      "summary": "You've mastered techniques to take advantage of every drop in any enemy's guard; in tight spaces you are indomitable. You gain the following benefits: Creatures within your reach provoke opportunity attacks from you even if they take the Disengage action. When you take the Dodge action, once per round, you can take two reactions on the same turn, instead of only one. You can only take one reaction per trigger. You can use a bonus action to enter a defensive stance that lasts until the start of your next turn. While in your defensive stance, you have a number of special reactions equal to your proficiency bonus that you can only use to make opportunity attacks."
+    },
+    {
+      "name": "Sharpshooter Mastery",
+      "kind": "Fighting Mastery",
+      "summary": "You've mastered blaster weapons and can easily make shots that others find impossible. You gain the following benefits: Attacking at long range doesn't impose disadvantage on your ranged weapon attack rolls. Your ranged weapon attacks reduce partial cover by one step (from three-quarters to half or half to one- quarter) against targets greater than 30 feet from you. If the target has one-quarter cover, you ignore it entirely. Before you make an attack against a target greater than 30 feet from you with a blaster weapon with which you are proficient, you can choose to forgo your proficiency bonus. If the attack hits, you add twice your proficiency bonus to the attack's damage."
+    },
+    {
+      "name": "Shield Mastery",
+      "kind": "Fighting Mastery",
+      "summary": "You've mastered using a shield to defend your allies as well as yourself, strategically imposing your shield to capitalize on its protection. You gain the following benefits: 203 CHAPTER 6 | CUSTOMIZATION OPTIONS | FIGHTING MASTERIES If you aren't incapacitated, you can add your shield's AC bonus to any Dexterity saving throw you make against a power or other harmful effect. While you are wielding a shield with which you are proficient, when you are subjected to an effect that allows you to make a Dexterity saving throw to take only half damage, and you succeed on the saving throw, you can use your reaction to take no damage. When a creature you can see damages you while you are wielding a shield with which you are proficient, you can use your reaction to reduce the damage by an amount equal to your proficiency bonus."
+    },
+    {
+      "name": "Snapshot Mastery",
+      "kind": "Fighting Mastery",
+      "summary": "You've mastered getting up close and personal with blaster weapons, maintaining both rate of fire and accuracy. You gain the following benefits: Your ranged weapon attacks reduce partial cover by one step (from three-quarters to half or half to one- quarter) against targets within 30 feet of you. If the target has one-quarter cover, you ignore it entirely. Other creatures provoke an opportunity attack from you when they move to within 30 feet of you, and you can make ranged weapon attacks with blaster weapons when making opportunity attacks. When you take the Attack action targeting a creature within 30 feet while you are wielding a blaster weapon with which you are proficient, you can choose to attack rapidly at the expense of accuracy. Your ranged weapon attack is made without the aid of your proficiency bonus, but you can use your bonus action to make an additional ranged weapon attac"
+    },
+    {
+      "name": "Spotting Mastery",
+      "kind": "Fighting Mastery",
+      "summary": "You've mastered keeping track of your surroundings, noticing things in detail that others miss entirely. You gain the following benefits: You no longer have disadvantage on Wisdom (Perception) checks due to an area being lightly obscured in a 120 foot range. When a creature rolls a d20 to redirect an attack roll you make to an illusory duplicate, they have disadvantage on the roll. When you take the Search action, you give off no indication that you are devoting your attention to finding something. When you find a hidden creature using the Search action, it has disadvantage on any ability checks it makes to attempt Hide from you before the start of your next turn. When you take the Search action, you have advantage on all ability checks, attack rolls, and saving throws made as a part of that search that occur within a radius in feet equal to 5 x your proficiency bonus."
+    },
+    {
+      "name": "Split Mastery",
+      "kind": "Fighting Mastery",
+      "summary": "You've mastered fighting with interlocking weapons, seamlessly transitioning between twin blades and dual wielding. You gain the following benefits: Once on each of your turns, detaching or reattaching your interlocking weapon no longer requires your object interaction. You can engage in Double- and Two-Weapon Fighting even when the weapons you are wielding lack the light property. Before you make a melee weapon attack while you are wielding separate weapons in each hand with which you are proficient, you can choose to forgo your proficiency bonus. If the attack hits, you add your proficiency bonus to the attack's damage. When you use your bonus action to engage in Double- Weapon Fighting, you can choose to forgo your proficiency bonus. If you do so, you can make an additional attack with that weapon, also without your proficiency bonus. If you would normally make more than one attack wi"
+    },
+    {
+      "name": "Superiority Mastery",
+      "kind": "Fighting Mastery",
+      "summary": "You've mastered utilizing maneuvers to enhance your skills on the battlefield, expanded. You gain the following benefits: You learn one maneuver, detailed in Chapter 13. If you already know at least one maneuver, you instead learn three maneuvers. Your maneuver ability is Strength, Dexterity, or Constitution for physical maneuvers (your choice), your Intelligence, Wisdom, or Charisma for mental maneuvers (your choice), and an ability of your choice for general maneuvers. You gain one superiority die. If you already have at least one superiority die, you instead gain two additional superiority dice. Your superiority die is a d4 and it changes as you gain levels: to d6 at 5th level, to d8 at 9th level, to d10 at 13th level, and to d12 at 17th level. A superiority die is expended when you use it. You regain all of your expended superiority dice when you finish a short or long rest. When you"
+    },
+    {
+      "name": "Throwing Mastery",
+      "kind": "Fighting Mastery",
+      "summary": "You've mastered the techniques of throwing weapons, readily blending the weapons with your movements. You gain the following benefits: Attacking at long range doesn't impose disadvantage on your ranged weapon attack rolls with thrown weapons. When you hit a creature with a ranged attack with a thrown weapon, you have advantage on your next melee weapon attack against that creature before the end of your next turn. Once per turn, you can draw a thrown weapon without using your object interaction. Once on each of your turns, you can make a ranged weapon attack with a thrown weapon against a target within the weapon's normal range without the aid of your proficiency bonus (no action required)."
+    },
+    {
+      "name": "Twin-Blade Mastery",
+      "kind": "Fighting Mastery",
+      "summary": "You've mastered fighting with double-bladed weapons, using both ends to devastating effect. You gain the following benefits: While you are wielding a double weapon with which you are proficient, whenever you roll the maximum on a weapon damage die against a creature, you gain a +1 bonus to the next attack roll you make against that creature before the end of your next turn. You can engage in Double-Weapon Fighting even when the weapon you are wielding lacks the light property. Before you make a melee weapon attack while wielding a double weapon in two hands, you can choose to forgo your proficiency bonus. If the attack hits, you add one and a half times your proficiency bonus to the attack's damage. Before you make a melee weapon attack while wielding a double weapon in one hand, you can choose to forgo your proficiency bonus. If the attack hits, you add your proficiency bonus to the att"
+    },
+    {
+      "name": "Versatile Mastery",
+      "kind": "Fighting Mastery",
+      "summary": "You've mastered using weapons in different ways, altering your attack patterns mid-swing. You gain the following benefits: Once per turn, when you make a melee attack roll while wielding a weapon in two hands, you can attempt to follow up on the attack. If the attack hits, the creature must make a Strength saving throw (DC = 8 + , your bonus to attacks with the weapon). On a failed save, the creature is pushed back 5 feet, and you can immediately move into the space it just vacated without provoking opportunity attacks. Once per turn, when you make a melee attack roll while wielding a weapon in one hand, the target is wielding a shield, and your other hand is empty, you can use your other hand to pull down the shield (no action required). If you do so, the creature gains no benefit to armor class from its shield for that attack. Before you make a melee weapon attack while wielding a vers"
+    }
+  ],
+  "lightsaberForms": [
+    {
+      "name": "Aqinos Form",
+      "kind": "Lightsaber Form",
+      "summary": "Prerequisite: The ability to cast tech powers As a part of the bonus action to adopt this form, if y cast a tech power of 1st level or higher as your actio but no higher than half your Max Power Level, you can make one melee weapon attack."
+    },
+    {
+      "name": "Ataru Form",
+      "kind": "Lightsaber Form",
+      "summary": "As a part of the bonus action to adopt this form, you can leap up to 15 feet to an unoccupied space you can see."
+    },
+    {
+      "name": "Bakuuni Hand Form",
+      "kind": "Lightsaber Form",
+      "summary": "As a part of the bonus action to adopt this form, if y took the Attack action and would be able to use your bonus action to make an unarmed strike, you can do so as a part of this bonus action. Until the start of your next turn, when a creature enters your reach or moves while within your reach, you can use your reaction to attempt to shove the creature. On a success, you can choose shove the target an additional 5 feet."
+    },
+    {
+      "name": "Djem So Form",
+      "kind": "Lightsaber Form",
+      "summary": "Before the end of your next turn, you can add half you Wisdom or Charisma modifier (your choice, minimum of +1) to one ability check or attack roll you make us Strength."
+    },
+    {
+      "name": "Drallig Form",
+      "kind": "Lightsaber Form",
+      "summary": "Until the start of your next turn, you gain a special reaction. When a creature enters your reach or moves while within your reach, you can use this special reaction to leap to an unoccupied space you can see within 10 feet without provoking opportunity attacks from that creature. 205 CHAPTER 6 | CUSTOMIZATION OPTIONS | LIGHTSABER FORMS"
+    },
+    {
+      "name": "Ishu Form",
+      "kind": "Lightsaber Form",
+      "summary": "If there is a friendly creature within 15 feet of you, you can move up to 10 feet without provoking opportunity attacks. You must end this movement within 5 feet of the friendly creature."
+    },
+    {
+      "name": "Jar'Kai Form",
+      "kind": "Lightsaber Form",
+      "summary": "As a part of the bonus action to adopt this form, if you took the Attack action, you can engage in Double- or Two-Weapon Fighting. Each time you hit with an attack on this turn, you can move up to 5 feet without provoking opportunity attacks from the creature you hit."
+    },
+    {
+      "name": "Juyo Form",
+      "kind": "Lightsaber Form",
+      "summary": "Until the start of your next turn, your critical hit range with weapons increases by 1."
+    },
+    {
+      "name": "Makashi Form",
+      "kind": "Lightsaber Form",
+      "summary": "Until the start of your next turn, you gain a special reaction. When a creature makes a melee weapon attack against you and misses, you can use this special reaction to make an opportunity attack against that creature. ou n, ou r ing"
+    },
+    {
+      "name": "Niman Form",
+      "kind": "Lightsaber Form",
+      "summary": "As a part of the bonus action to adopt this form, if you took the Attack action, you can engage in Double- or Two-Weapon Fighting. Until the end of your next turn, you can use Wisdom or Charisma instead of Strength or Dexterity for the attack and damage rolls of your melee weapon attacks. You must use the same modifier for both rolls."
+    },
+    {
+      "name": "Soresu Form",
+      "kind": "Lightsaber Form",
+      "summary": "The first time you take kinetic, energy, or ion damage from a weapon before the end of your next turn, that damage is reduced by half."
+    },
+    {
+      "name": "Shien Form",
+      "kind": "Lightsaber Form",
+      "summary": "Before the end of your next turn, you can add half your Wisdom or Charisma modifier (your choice, minimum of +1) to your AC against one attack."
+    },
+    {
+      "name": "Shii-Cho Form",
+      "kind": "Lightsaber Form",
+      "summary": "As a part of the bonus action to adopt this form, if you took the Attack action, you can engage in Double- or Two-Weapon Fighting. Additionally, the first time you hit a Large or smaller creature within 5 feet of you with a weapon attack before the end of your next turn, you can force the target to make a Strength saving throw (DC = 8 + your bonus to attacks with the weapon). On a failed save, it is pushed back 5 feet, and you can immediately move into the space it just vacated without provoking opportunity attacks."
+    },
+    {
+      "name": "Sokan Form",
+      "kind": "Lightsaber Form",
+      "summary": "Until the start of your next turn, you ignore difficult terrain. Additionally, when a hostile creature makes a melee weapon attack against you, you can use your reaction to move to another space within 5 feet of that creature without provoking opportunity attacks, imposing disadvantage on the triggering roll."
+    },
+    {
+      "name": "Trakata Form",
+      "kind": "Lightsaber Form",
+      "summary": "As a part of the bonus action to adopt this form, you can flourish your weapon to attempt to distract an enemy you can see. Make a Dexterity (Sleight of Hand) or Charisma (Deception) check (your choice) contested by a Wisdom (Perception) check of one creature that you can see within 5 feet of you. On a success, that creature has disadvantage on the next attack roll it makes against you."
+    },
+    {
+      "name": "Trispzest Form",
+      "kind": "Lightsaber Form",
+      "summary": "Once before the start of your next turn, you have advantage on a melee weapon attack against a creature that is frightened of you."
+    },
+    {
+      "name": "Twilight Form",
+      "kind": "Lightsaber Form",
+      "summary": "As a part of the bonus action to adopt this form, you can mask yourself with the force to attempt to hide from an enemy you can see. Make a Dexterity (Stealth) check contested by a Wisdom (Perception) check of one creature that you can see within 5 feet of you. On a success, you become invisible to that creature until the start of your next turn, or until you attack, cast a power, or otherwise take a hostile action against it."
+    },
+    {
+      "name": "Vaapad Form",
+      "kind": "Lightsaber Form",
+      "summary": "Once before the start of your next turn, if you would have advantage on a melee weapon attack, you can choose to forgo the advantage. If you do so, you can make one melee weapon attack against the same target (no action required), also without advantage."
+    },
+    {
+      "name": "Vonil Form",
+      "kind": "Lightsaber Form",
+      "summary": "If you took the Attack action before adopting this form, you can direct one of your allies to strike a creature you hit with an attack. Choose a friendly creature that can see or hear you and is within 5 feet of the creature you hit with an attack. That creature can immediately use its reaction to make one weapon attack against the same creature."
+    },
+    {
+      "name": "Ysannanite Form",
+      "kind": "Lightsaber Form",
+      "summary": "As a part of the bonus action to adopt this form, if you took the Attack action, you can engage in Double- or Two-Weapon Fighting. Additionally, until the end of your next turn, when making a ranged weapon attack while you are within 5 feet of a hostile creature, you do not have disadvantage on the attack roll. CHAPTER 6 | CUSTOMIZATION OPTIONS | LIGHTSABER FORMS 206"
+    }
+  ],
+  "maneuvers": [
+    {
+      "name": "Administer Aid",
+      "kind": "Maneuver",
+      "subtype": "Mental maneuver",
+      "prerequisite": "Proficiency in Medicine",
+      "summary": "As an action, you can expend a superiority die to tend to a creature you can touch. The creature regains a number of hit points equal to the number rolled + your maneuver ability modifier."
+    },
+    {
+      "name": "Administer Aid (Greater)",
+      "kind": "Maneuver",
+      "subtype": "Mental maneuver",
+      "prerequisite": "Administer Aid (Improved) maneuver",
+      "summary": "You can use your Administer Aid maneuver as an action, bonus action, or reaction on your turn."
+    },
+    {
+      "name": "Administer Aid (Improved)",
+      "kind": "Maneuver",
+      "subtype": "Mental maneuver",
+      "prerequisite": "Administer Aid maneuver",
+      "summary": "You can use your Administer Aid maneuver as an action or bonus action."
+    },
+    {
+      "name": "Adrenaline Hit",
+      "kind": "Maneuver",
+      "subtype": "Mental maneuver",
+      "prerequisite": "Proficiency in Medicine",
+      "summary": "You can use an action and expend one superiority die to inject a creature with regenerative medication that temporarily enhances their agility. When you do so, a creature you can touch regains hit points equal to the superiority die roll. Additionally, until the start of your next turn, when that creature would take damage, the amount is reduced by an amount equal to your maneuver ability modifier."
+    },
+    {
+      "name": "Assist",
+      "kind": "Maneuver",
+      "subtype": "General maneuver",
+      "prerequisite": "Proficiency in Medicine",
+      "summary": "When you make an Medicine check, you can expend a superiority die, rolling the die and adding it to the d20 roll."
+    },
+    {
+      "name": "Automatic Startup Sequence",
+      "kind": "Maneuver",
+      "subtype": "Mental maneuver",
+      "prerequisite": "The ability to cast tech powers",
+      "summary": "When a creature makes a saving throw against a tech power you cast, you may expend a superiority die, subtracting the number rolled from their total."
+    },
+    {
+      "name": "Body Over Bother",
+      "kind": "Maneuver",
+      "subtype": "Physical maneuver",
+      "prerequisite": null,
+      "summary": "When you are forced to make an Strength, Dexterity, or Constitution saving throw, you can expend a superiority die to change the saving throw ability to your maneuver ability modifier."
+    },
+    {
+      "name": "Calling Card",
+      "kind": "Maneuver",
+      "subtype": "Physical maneuver",
+      "prerequisite": null,
+      "summary": "As a bonus action, you can expend a superiority die to throw a sonic charge at a target you can see within 30 feet. When you do so, the target and each creature of your choice within 5 feet of it must make Dexterity saving throws, taking sonic damage equal to the amount rolled on the superiority die on a failure."
+    },
+    {
+      "name": "Call the Guards",
+      "kind": "Maneuver",
+      "subtype": "Mental maneuver",
+      "prerequisite": "Proficiency in Persuasion",
+      "summary": "When a creature makes an attack roll against you, you can use your reaction and expend a superiority die and command a willing ally within 5 feet of that creature to use their reaction to intercede. The creature is then forced to make an attack on the ally instead. If the attack misses, the ally can immediately make a weapon attack against that creature as a part of that same reaction. Roll the superiority die, and add the result to the ally's attack roll."
+    },
+    {
+      "name": "Call to Arms",
+      "kind": "Maneuver",
+      "subtype": "Mental maneuver",
+      "prerequisite": "Proficiency in Persuasion",
+      "summary": "If you are surprised at the start of combat and aren't incapacitated, you can expend one superiority die to act normally."
+    },
+    {
+      "name": "Call to Arms (Improved)",
+      "kind": "Maneuver",
+      "subtype": "Mental maneuver",
+      "prerequisite": "Call to Arms (Improved)",
+      "summary": "maneuver When you use your Call to Arms maneuver, you can roll the superiority die and extend the benefits of the maneuver to a number of allies up to the result of the roll, provided those allies can see or hear you."
+    },
+    {
+      "name": "Charge",
+      "kind": "Maneuver",
+      "subtype": "Mental maneuver",
+      "prerequisite": "Proficiency in Persuasion",
+      "summary": "As a bonus action on your turn, you can expend one superiority die to spur your allies to move. Until the start of your next turn, creatures you choose within 10 feet of you who can see or hear you can move an additional distance equal to 5 times the superiority die rolled on their turn and ignore unenhanced difficult terrain."
+    },
+    {
+      "name": "Charging Attack",
+      "kind": "Maneuver",
+      "subtype": "Physical maneuver",
+      "prerequisite": null,
+      "summary": "If you move at least 10 feet towards your target before successfully hitting them with a melee attack, you may expend a superiority die, causing the target to take additional damage equal to the result, and forcing it to make a Strength saving throw. On a failed save the creature is knocked prone."
+    },
+    {
+      "name": "Charming Presence",
+      "kind": "Maneuver",
+      "subtype": "Mental maneuver",
+      "prerequisite": "Proficiency in Persuasion",
+      "summary": "As an action, you can make a Charisma (Persuasion) check and expend one superiority die to attempt to charm a humanoid creature who can see or hear you within 60 feet. Add the superiority die to the roll. The target makes a contested Wisdom (Insight) check. If your check succeeds, the target is charmed by you until the end of your next turn. CHAPTER 13 | MANEUVERS 304"
+    },
+    {
+      "name": "Commander's Strike",
+      "kind": "Maneuver",
+      "subtype": "Physical maneuver",
+      "prerequisite": null,
+      "summary": "When you take the Attack action on your turn, you can forgo one of your attacks and use a bonus action to direct one of your companions to strike. When you do so, choose a friendly creature who can see or hear you and expend one superiority die. That creature can immediately use its reaction to make one weapon attack, adding the superiority die to the attack's damage roll."
+    },
+    {
+      "name": "Commander's Strike (Greater)",
+      "kind": "Maneuver",
+      "subtype": "Physical maneuver",
+      "prerequisite": "Commander's Strike (Improved)",
+      "summary": "maneuver When you use the Commander's Strike maneuver, you can choose to forgo an attack or use your bonus action, rather than both. All the other rules of Commander's Strike still apply to you."
+    },
+    {
+      "name": "Commander's Strike (Improved)",
+      "kind": "Maneuver",
+      "subtype": "Physical maneuver",
+      "prerequisite": "Commander's Strike maneuver",
+      "summary": "When you use the Commander's Strike maneuver, you no longer have to forgo an attack as a part of that maneuver. All the other rules of Commander's Strike still apply to you."
+    },
+    {
+      "name": "Conceal",
+      "kind": "Maneuver",
+      "subtype": "General maneuver",
+      "prerequisite": "Proficiency in Stealth",
+      "summary": "When you make an Stealth check, you can expend a superiority die, rolling the die and adding it to the d20 roll."
+    },
+    {
+      "name": "Crippling Blow",
+      "kind": "Maneuver",
+      "subtype": "Physical maneuver",
+      "prerequisite": null,
+      "summary": "When you hit a creature with a weapon attack, you can expend one superiority die to cripple the creature. You add the superiority die to the attack's damage roll and the creature's gains 1 slowed level until the end of their next turn."
+    },
+    {
+      "name": "Deceive",
+      "kind": "Maneuver",
+      "subtype": "General maneuver",
+      "prerequisite": "Proficiency in Deception",
+      "summary": "When you make an Deception check, you can expend a superiority die, rolling the die and adding it to the d20 roll."
+    },
+    {
+      "name": "Disarming Blow",
+      "kind": "Maneuver",
+      "subtype": "Physical maneuver",
+      "prerequisite": null,
+      "summary": "When you hit a creature with a weapon attack, you can expend one superiority die to attempt to disarm the target, forcing it to drop one item of your choice that it's holding. You add the superiority die to the attack's damage roll, and the target must make a Strength saving throw. On a failed save, it drops the object you choose. If you have a free hand and are within 5 feet of the creature, you can catch the item. Otherwise, the object lands at the creature's feet. 305 CHAPTER 13 | MANEUVERS"
+    },
+    {
+      "name": "Distracting Blow",
+      "kind": "Maneuver",
+      "subtype": "Mental maneuver",
+      "prerequisite": null,
+      "summary": "When you hit a creature with a weapon attack, you can expend one superiority die to distract the creature, giving your allies an opening. You add the superiority die to the attack's damage roll. The next attack roll against the target by an attacker other than you has advantage if the attack is made before the start of your next turn."
+    },
+    {
+      "name": "Effective Flanking",
+      "kind": "Maneuver",
+      "subtype": "Mental maneuver",
+      "prerequisite": null,
+      "summary": "As a bonus action, you choose a target within 30 feet that you can see to make a Wisdom saving throw. On a failed save, roll a superiority die; the result is added to the first attack roll against the creature before the start of your next turn."
+    },
+    {
+      "name": "Effective Flanking (Greater)",
+      "kind": "Maneuver",
+      "subtype": "Mental maneuver",
+      "prerequisite": "Effective Flanking (Improved)",
+      "summary": "maneuver When you use the Effective Flanking maneuver, you add your maneuver ability modifier to both the attack and damage roll for the first attack against the creature before the start of your next turn."
+    },
+    {
+      "name": "Effective Flanking (Improved)",
+      "kind": "Maneuver",
+      "subtype": "Mental maneuver",
+      "prerequisite": "Effective Flanking maneuver",
+      "summary": "When you use the Effective Flanking maneuver, you add the result of the superiority die to both the attack and damage roll for the first attack against the creature before the start of your next turn."
+    },
+    {
+      "name": "Empathize",
+      "kind": "Maneuver",
+      "subtype": "General maneuver",
+      "prerequisite": "Proficiency in Insight",
+      "summary": "When you make an Insight check, you can expend a superiority die, rolling the die and adding it to the d20 roll."
+    },
+    {
+      "name": "Encouraging Pace",
+      "kind": "Maneuver",
+      "subtype": "Mental maneuver",
+      "prerequisite": null,
+      "summary": "You can use a bonus action to expend and roll a superiority die. When you do so, a number of friendly creatures equal to your maneuver ability modifier can immediately use their reaction to move a number of feet equal to 5 times the number rolled on the superiority die."
+    },
+    {
+      "name": "Encouraging Speech",
+      "kind": "Maneuver",
+      "subtype": "Mental maneuver",
+      "prerequisite": "Proficiency in Persuasion",
+      "summary": "You can expend a superiority die to give an encouraging speech, spending the next minute rallying your allies. You grant two allies temporary hit points equal to the amount rolled on the superiority die + your maneuver ability modifier. This increases to three allies at 5th level, four allies at 9th level, five allies at 13th level, and six allies at 17th level."
+    },
+    {
+      "name": "Enhancement Injection",
+      "kind": "Maneuver",
+      "subtype": "Mental maneuver",
+      "prerequisite": "Proficiency in Medicine",
+      "summary": "As an action, you can expend one superiority die to inject a creature you can touch with enhancements, granting them temporary hit points equal to the superiority die roll + your maneuver ability modifier, which last for 1 minute. Additionally, when the target makes a Strength or Constitution check or saving throw while it has these temporary hit points, it gains a bonus equal to your maneuver ability modifier."
+    },
+    {
+      "name": "Exploit Weakness",
+      "kind": "Maneuver",
+      "subtype": "Physical maneuver",
+      "prerequisite": null,
+      "summary": "When you hit a creature with a weapon attack, you can expend a superiority die and deal additional true damage equal to the number rolled."
+    },
+    {
+      "name": "Evasive Footwork",
+      "kind": "Maneuver",
+      "subtype": "General maneuver",
+      "prerequisite": null,
+      "summary": "When you move, you can expend one superiority die, rolling the die and adding the number rolled to your AC until you stop moving."
+    },
+    {
+      "name": "Fast Access Programs",
+      "kind": "Maneuver",
+      "subtype": "Mental maneuver",
+      "prerequisite": "The ability to cast tech powers",
+      "summary": "When you cast a tech power of 1st-level or higher that has a casting time of 1 action, you can expend a superiority die to change the casting time to 1 bonus action for this casting."
+    },
+    {
+      "name": "Feinting Attack",
+      "kind": "Maneuver",
+      "subtype": "General maneuver",
+      "prerequisite": null,
+      "summary": "You can expend one superiority die and use a bonus action on your turn to feint, choosing one creature within 5 feet of you as your target. You have advantage on your next attack roll against that creature this turn. If that attack hits, add the superiority die to the attack's damage roll."
+    },
+    {
+      "name": "Firewall",
+      "kind": "Maneuver",
+      "subtype": "Mental maneuver",
+      "prerequisite": "The ability to cast tech powers",
+      "summary": "When you or an ally you can see within 60 feet make a saving throw against a tech power, you can use your reaction to expend a superiority die, adding the number rolled to the result of that saving throw."
+    },
+    {
+      "name": "Flex",
+      "kind": "Maneuver",
+      "subtype": "General maneuver",
+      "prerequisite": "Proficiency in Athletics",
+      "summary": "When you make an Athletics check, you can expend a superiority die, rolling the die and adding it to the d20 roll."
+    },
+    {
+      "name": "Flourish",
+      "kind": "Maneuver",
+      "subtype": "General maneuver",
+      "prerequisite": "Proficiency in Sleight of Hand",
+      "summary": "When you make an Sleight of Hand check, you can expend a superiority die, rolling the die and adding it to the d20 roll."
+    },
+    {
+      "name": "Force Resonance",
+      "kind": "Maneuver",
+      "subtype": "Mental maneuver",
+      "prerequisite": "The ability to cast force powers",
+      "summary": "Immediately after you deal damage to a target with a force attack, you can expend a superiority die and target a second creature that you can see within 30 feet of the first creature. Roll the die, and the second creature takes force damage equal to the roll + your forcecasting modifier."
+    },
+    {
+      "name": "Fortune and Glory",
+      "kind": "Maneuver",
+      "subtype": "Mental maneuver",
+      "prerequisite": "The ability to cast force powers",
+      "summary": "When you would make a weapon attack against a target within 30 feet, you can instead manipulate the Force to expend a superiority die and make a Sleight of Hand check using your universal forcecasting ability to plant or conceal something on the target or remove something from it. Roll the superiority die, and add the result to the check."
+    },
+    {
+      "name": "Goading Attack",
+      "kind": "Maneuver",
+      "subtype": "Mental maneuver",
+      "prerequisite": null,
+      "summary": "When you hit a creature with a weapon attack, you can expend one superiority die to attempt to goad the target into attacking you. You add the superiority die to the attack's damage roll, and the target must make a Wisdom saving throw. On a failed save, the target has disadvantage on all attack rolls against targets other than you until the end of your next turn."
+    },
+    {
+      "name": "Handle Animal",
+      "kind": "Maneuver",
+      "subtype": "General maneuver",
+      "prerequisite": "Proficiency in Animal Handling",
+      "summary": "When you make an Animal Handling check, you can expend a superiority die, rolling the die and adding it to the d20 roll."
+    },
+    {
+      "name": "Heads Up",
+      "kind": "Maneuver",
+      "subtype": "Mental maneuver",
+      "prerequisite": null,
+      "summary": "When a friendly creature who can see or hear you makes a saving throw, you can use your reaction and expend a superiority die, adding the number rolled to the result of the saving throw."
+    },
+    {
+      "name": "Hacked Communications",
+      "kind": "Maneuver",
+      "subtype": "Mental maneuver",
+      "prerequisite": "Proficiency in Technology",
+      "summary": "As an action, you may expend a superiority die, and choose any number of creatures that you can see within 60 feet of you that have commlinks, headcomms, or other such communications devices. Each creature must succeed on a Constitution saving throw or take sonic damage equal to the number rolled on the dice + your maneuver ability modifier (minimum of one). Additionally, on a failed save, their communication devices are disabled until rebooted."
+    },
+    {
+      "name": "Incite",
+      "kind": "Maneuver",
+      "subtype": "Mental maneuver",
+      "prerequisite": "Proficiency in Persuasion",
+      "summary": "On your turn, you can use an action and expend one superiority die to bolster the resolve of one ally within 30 feet who can see or hear you. The ally can add your maneuver ability modifier to every damage roll they make until the start of your next turn. CHAPTER 13 | MANEUVERS 306"
+    },
+    {
+      "name": "Inner Strength",
+      "kind": "Maneuver",
+      "subtype": "General maneuver",
+      "prerequisite": null,
+      "summary": "As an action, you can expend and roll one superiority die, gaining temporary hit points equal to the result of the roll + your maneuver ability modifier."
+    },
+    {
+      "name": "Intimidating Presence",
+      "kind": "Maneuver",
+      "subtype": "Mental maneuver",
+      "prerequisite": "Proficiency in Intimidation",
+      "summary": "As an action, you can make a Charisma (Intimidation) check and expend one superiority die to attempt to frighten a humanoid creature who can see or hear you within 60 feet. Add the superiority die to the roll. The target makes a contested Wisdom (Insight) check. If your check succeeds, the target is frightened of you until the end of your next turn."
+    },
+    {
+      "name": "Investigate",
+      "kind": "Maneuver",
+      "subtype": "General maneuver",
+      "prerequisite": "Proficiency in Investigation",
+      "summary": "When you make an Investigation check, you can expend a superiority die, rolling the die and adding it to the d20 roll."
+    },
+    {
+      "name": "Lunging Attack",
+      "kind": "Maneuver",
+      "subtype": "Physical maneuver",
+      "prerequisite": null,
+      "summary": "When you make a melee weapon attack on your turn, you can expend one superiority die to increase your reach for that attack by 5 feet. If you hit, you add the superiority die to the attack's damage roll."
+    },
+    {
+      "name": "Maneuvering Attack",
+      "kind": "Maneuver",
+      "subtype": "General maneuver",
+      "prerequisite": null,
+      "summary": "When you hit a creature with a weapon attack, you can expend one superiority die to maneuver one of your comrades into a more advantageous position. You add the superiority die to the attack's damage roll, and you choose a friendly creature who can see or hear you. That creature can use its reaction to move up to half its speed without provoking opportunity attacks from the target of your attack."
+    },
+    {
+      "name": "Menacing Attack",
+      "kind": "Maneuver",
+      "subtype": "Mental maneuver",
+      "prerequisite": null,
+      "summary": "When you hit a creature with a weapon attack, you can expend one superiority die to attempt to frighten the target. You add the superiority die to the attack's damage roll, and the target must make a Wisdom saving throw. On a failed save, it is frightened of you until the end of your next turn."
+    },
+    {
+      "name": "Mind Over Matter",
+      "kind": "Maneuver",
+      "subtype": "Mental maneuver",
+      "prerequisite": null,
+      "summary": "When you are forced to make an Intelligence, Wisdom, or Charisma saving throw, you can expend a superiority die to change the saving throw ability to your maneuver ability modifier."
+    },
+    {
+      "name": "Naturalize",
+      "kind": "Maneuver",
+      "subtype": "General maneuver",
+      "prerequisite": "Proficiency in Nature",
+      "summary": "When you make an Nature check, you can expend a superiority die, rolling the die and adding it to the d20 roll. 307 CHAPTER 13 | MANEUVERS"
+    },
+    {
+      "name": "Neuroblock",
+      "kind": "Maneuver",
+      "subtype": "Mental maneuver",
+      "prerequisite": "Proficiency in Medicine",
+      "summary": "When you make an attack roll, you can expend a superiority die and add it to the attack roll. On a hit, the creature's next attack has disadvantage and it cannot regain hit points until the start of your next turn."
+    },
+    {
+      "name": "No Escape",
+      "kind": "Maneuver",
+      "subtype": "Physical maneuver",
+      "prerequisite": null,
+      "summary": "Whenever you or an ally you can see makes an opportunity attack, you can expend a superiority die. If the attack hits, roll the superiority die and add the result to the damage roll. Additionally, the affected creature gains 4 slowed levels until the start of its next turn."
+    },
+    {
+      "name": "One with the Force",
+      "kind": "Maneuver",
+      "subtype": "Mental maneuver",
+      "prerequisite": "The ability to cast force powers",
+      "summary": "Once per turn, when you make a Constitution saving throw to maintain concentration on a force power, you can expend a superiority die and add the number rolled to the saving throw."
+    },
+    {
+      "name": "One Step Ahead",
+      "kind": "Maneuver",
+      "subtype": "Physical maneuver",
+      "prerequisite": null,
+      "summary": "When you roll initiative and you are not surprised, you can expend a superiority die and add the number rolled to your Initiative check."
+    },
+    {
+      "name": "One with Shadows",
+      "kind": "Maneuver",
+      "subtype": "General maneuver",
+      "prerequisite": "Proficiency in Stealth",
+      "summary": "When you are in an area of dim light or darkness, you can use your action and expend one superiority die to become invisible until you move or take a hostile action."
+    },
+    {
+      "name": "Overcapacity Powers",
+      "kind": "Maneuver",
+      "subtype": "Mental maneuver",
+      "prerequisite": "The ability to cast tech powers",
+      "summary": "When you cast a tech power of 1st-level or higher, you may expend a superiority die to cast the power at a higher level, provided it does not exceed your Maximum Power Level. Roll the superiority die, and add it to the level at which you are casting the power. You can choose to cast it at this new power level or lower."
+    },
+    {
+      "name": "Overwhelming Wit",
+      "kind": "Maneuver",
+      "subtype": "Mental maneuver",
+      "prerequisite": "The ability to cast force powers",
+      "summary": "Once per round, when a creature succeeds on a force power you cast or your class feature that requires a Wisdom or Charisma saving throw, you can expend a superiority die to make a universal forcecasting ability check with proficiency, substituting the result of the roll for the save DC for that power."
+    },
+    {
+      "name": "Parry",
+      "kind": "Maneuver",
+      "subtype": "Physical maneuver",
+      "prerequisite": null,
+      "summary": "When another creature damages you with a melee attack, you can use your reaction and expend one superiority die to reduce the damage by the number you roll on your superiority die + your maneuver ability modifier."
+    },
+    {
+      "name": "Parry (Improved)",
+      "kind": "Maneuver",
+      "subtype": "General maneuver",
+      "prerequisite": "Parry maneuver",
+      "summary": "Parry becomes a general maneuver for you."
+    },
+    {
+      "name": "Penetrating Shot",
+      "kind": "Maneuver",
+      "subtype": "Physical maneuver",
+      "prerequisite": null,
+      "summary": "When you hit a creature with a ranged weapon attack, you can expend one superiority die to attempt to damage another creature with the same attack. Choose up to two creatures within 15 feet of and directly behind your initial target. If the original attack roll would hit the second creature(s), it takes damage equal to the number you roll on your superiority die. The damage is of the same type dealt by the original attack."
+    },
+    {
+      "name": "Perceive",
+      "kind": "Maneuver",
+      "subtype": "General maneuver",
+      "prerequisite": "Proficiency in Perception",
+      "summary": "When you make a Perception check, you can expend a superiority die, rolling the die and adding it to the d20 roll."
+    },
+    {
+      "name": "Perform",
+      "kind": "Maneuver",
+      "subtype": "General maneuver",
+      "prerequisite": "Proficiency in Performance",
+      "summary": "When you make a Performance check, you can expend a superiority die, rolling the die and adding it to the d20 roll."
+    },
+    {
+      "name": "Persuade",
+      "kind": "Maneuver",
+      "subtype": "General maneuver",
+      "prerequisite": "Proficiency in Persuasion",
+      "summary": "When you make a Persuasion check, you can expend a superiority die, rolling the die and adding it to the d20 roll."
+    },
+    {
+      "name": "Pilot",
+      "kind": "Maneuver",
+      "subtype": "General maneuver",
+      "prerequisite": "Proficiency in Piloting",
+      "summary": "When you make a Piloting check, you can expend a superiority die, rolling the die and adding it to the d20 roll."
+    },
+    {
+      "name": "Precise Movements",
+      "kind": "Maneuver",
+      "subtype": "General maneuver",
+      "prerequisite": null,
+      "summary": "When you or a friendly creature you can see that can see or hear you moves, you can expend a superiority die to give them verbal guidance and encouragement. Roll a superiority die. The creature's speed increases by 5 times the number rolled, and they can move through the space of hostile creatures as if it were difficult terrain."
+    },
+    {
+      "name": "Precision Attack",
+      "kind": "Maneuver",
+      "subtype": "General maneuver",
+      "prerequisite": null,
+      "summary": "When you make a weapon attack roll against a creature, you can expend one superiority die to add it to the roll. You can use this maneuver before or after making the attack roll, but before any effects of the attack are applied."
+    },
+    {
+      "name": "Program",
+      "kind": "Maneuver",
+      "subtype": "General maneuver",
+      "prerequisite": "Proficiency in Technology",
+      "summary": "When you make an Technology check, you can expend a superiority die, rolling the die and adding it to the d20 roll."
+    },
+    {
+      "name": "Pure Sabacc",
+      "kind": "Maneuver",
+      "subtype": "Physical maneuver",
+      "prerequisite": null,
+      "summary": "When you score a critical hit with a weapon attack, you can expend a superiority die and roll it. On a roll of 4 or higher, you deal maximum damage on the weapon's damage roll, including the superiority die. On a roll of 3 or lower, you instead deal the minimum."
+    },
+    {
+      "name": "Pushing Attack",
+      "kind": "Maneuver",
+      "subtype": "Physical maneuver",
+      "prerequisite": null,
+      "summary": "When you hit a creature with a weapon attack, you can expend one superiority die to attempt to drive the target back. You add the superiority die to the attack's damage roll, and if the target is Large or smaller, it must make a Strength saving throw. On a failed save, you push the target up to 15 feet away from you."
+    },
+    {
+      "name": "Rally",
+      "kind": "Maneuver",
+      "subtype": "Mental maneuver",
+      "prerequisite": null,
+      "summary": "On your turn, you can use a bonus action and expend one superiority die to bolster the resolve of one of your companions. When you do so, choose a friendly creature who can see or hear you. That creature gains temporary hit points equal to the superiority die roll + your maneuver ability modifier."
+    },
+    {
+      "name": "Rampage",
+      "kind": "Maneuver",
+      "subtype": "Physical maneuver",
+      "prerequisite": null,
+      "summary": "When you reduce a creature to 0 hit points, you can use your bonus action to expend a superiority die and move up to half your speed. If you end this movement within 5 feet of a creature, you can make a single melee weapon attack against that creature, adding the result of the superiority die roll to the attack roll."
+    },
+    {
+      "name": "Rattle",
+      "kind": "Maneuver",
+      "subtype": "Physical maneuver",
+      "prerequisite": "Proficiency in Intimidation",
+      "summary": "On your turn, when you hit with a weapon attack, you can use a bonus action and expend and roll one superiority die to menace your target, dealing extra psychic damage equal to the amount rolled and forcing it to succeed on a Wisdom saving throw or be frightened of you until the end of your next turn. CHAPTER 13 | MANEUVERS 308"
+    },
+    {
+      "name": "Reassure",
+      "kind": "Maneuver",
+      "subtype": "Mental maneuver",
+      "prerequisite": "Proficiency in Medicine",
+      "summary": "As an action, you can expend a superiority die and call out to a creature within 60 feet that can see or hear you that is charmed, frightened, or stunned. When you do so, that creature immediately makes another saving throw, adding the amount rolled to the save."
+    },
+    {
+      "name": "Remove Toxins",
+      "kind": "Maneuver",
+      "subtype": "Mental maneuver",
+      "prerequisite": "Proficiency in Medicine",
+      "summary": "As an action, you can expend a superiority die to purge the toxins from a creature you can touch. The target regains hit points equal to the number rolled and, if it is poisoned or diseased, you neutralize the poison or disease. If more than one poison or disease afflicts the target, you neutralize one poison or disease that you know is present, or you neutralize one at random."
+    },
+    {
+      "name": "Return Fire",
+      "kind": "Maneuver",
+      "subtype": "Physical maneuver",
+      "prerequisite": null,
+      "summary": "When a creature misses you with a ranged attack, you can use your reaction and expend one superiority die to make a ranged weapon attack against the creature. If you hit, you add the superiority die to the attack's damage roll."
+    },
+    {
+      "name": "Riposte",
+      "kind": "Maneuver",
+      "subtype": "Physical maneuver",
+      "prerequisite": null,
+      "summary": "When a creature misses you with a melee attack, you can use your reaction and expend one superiority die to make a melee weapon attack against the creature. If the attack hits, you add the superiority die to the attack's damage roll."
+    },
+    {
+      "name": "Riposte (Improved)",
+      "kind": "Maneuver",
+      "subtype": "Physical maneuver",
+      "prerequisite": "Riposte maneuver",
+      "summary": "When a creature misses an ally within 30 feet you can see with a melee attack, and that ally can see or hear you, you can expend one superiority die (no action required), and the chosen ally use their reaction to make a melee weapon attack against the creature. If the attack hits, the ally adds the superiority die to the attack's damage roll."
+    },
+    {
+      "name": "Runtime Extension",
+      "kind": "Maneuver",
+      "subtype": "Mental maneuver",
+      "prerequisite": "The ability to cast tech powers",
+      "summary": "When a tech power you cast with a duration of 1 minute or longer reaches the end of its duration, you may expend a superiority die to extend the duration of the power by a number of rounds equal to the number rolled on your superiority die."
+    },
+    {
+      "name": "Self-Preservation",
+      "kind": "Maneuver",
+      "subtype": "General maneuver",
+      "prerequisite": null,
+      "summary": "As a reaction when you make a saving throw against an effect you can see, you can expend a superiority die and add it to the result. You can use this maneuver before or after making the saving throw, but before any effects of the saving throw are determined. 309 CHAPTER 13 | MANEUVERS"
+    },
+    {
+      "name": "Short Round",
+      "kind": "Maneuver",
+      "subtype": "Mental maneuver",
+      "prerequisite": "The ability to cast force powers",
+      "summary": "When you cast a force power of 1st-level or higher that has a casting time of 1 action, you can expend a superiority die to change the casting time to 1 bonus action for this casting."
+    },
+    {
+      "name": "Steady the Nerves",
+      "kind": "Maneuver",
+      "subtype": "General maneuver",
+      "prerequisite": "Proficiency in Persuasion",
+      "summary": "As an action, you can expend one superiority die to strengthen your allies' defenses. Roll a superiority die. Until the end of your next turn, you and all allies within 5 feet of you when you use this action has a bonus to any saving throws they make equal to the amount rolled."
+    },
+    {
+      "name": "Strikeforce",
+      "kind": "Maneuver",
+      "subtype": "Physical maneuver",
+      "prerequisite": "The ability to cast force powers",
+      "summary": "When you make a melee weapon attack against a creature, you can expend one superiority die and add the number rolled to the attack roll. On a hit, the target takes additional force damage equal to the number rolled."
+    },
+    {
+      "name": "Study",
+      "kind": "Maneuver",
+      "subtype": "General maneuver",
+      "prerequisite": "Proficiency in Lore",
+      "summary": "When you make an Lore check, you can expend a superiority die, rolling the die and adding it to the d20 roll."
+    },
+    {
+      "name": "Subtle Execution",
+      "kind": "Maneuver",
+      "subtype": "Mental maneuver",
+      "prerequisite": "The ability to cast tech powers",
+      "summary": "When you cast a tech power, you may expend a superiority die to cast the power without any visual or auditory cues. Creatures have disadvantage on any Intelligence (Investigation) or Wisdom (Perception) checks made to determine if you were the caster."
+    },
+    {
+      "name": "Survive",
+      "kind": "Maneuver",
+      "subtype": "General maneuver",
+      "prerequisite": "Proficiency in Survival",
+      "summary": "When you make an Survival check, you can expend a superiority die, rolling the die and adding it to the d20 roll."
+    },
+    {
+      "name": "Sweeping Attack",
+      "kind": "Maneuver",
+      "subtype": "Physical maneuver",
+      "prerequisite": null,
+      "summary": "When you hit a creature with a melee weapon attack, you can expend one superiority die to attempt to damage another creature with the same attack. Choose another creature within 5 feet of the original target and within your reach. If the original attack roll would hit the second creature, it takes damage equal to the number you roll on your superiority die. The damage is of the same type dealt by the original attack."
+    },
+    {
+      "name": "Sweeping Attack (Improved)",
+      "kind": "Maneuver",
+      "subtype": "Physical maneuver",
+      "prerequisite": "Sweeping Attack maneuver",
+      "summary": "When you use the Sweeping Attack maneuver, you add your maneuver ability modifier to the damage roll of the second creature."
+    },
+    {
+      "name": "Targeted Strike",
+      "kind": "Maneuver",
+      "subtype": "Mental maneuver",
+      "prerequisite": null,
+      "summary": "When an ally who can see or hear you makes an attack against a creature, you can use your reaction to expend a superiority die. You add the superiority die to the attack roll, and the damage roll if it hits. You can use this maneuver before or after the attack roll, but before the GM determines whether or not the attack hits."
+    },
+    {
+      "name": "Tenacity",
+      "kind": "Maneuver",
+      "subtype": "Physical maneuver",
+      "prerequisite": "Proficiency in Stealth",
+      "summary": "As a bonus action, you can expend and roll a superiority die and move to an unoccupied space you can see up to a distance equal to 5 x the result of the roll. If you begin this movement hidden from a creature, and you end this movement in a space that could be hidden from the creature, this movement does not reveal your presence to that creature."
+    },
+    {
+      "name": "Threaten",
+      "kind": "Maneuver",
+      "subtype": "General maneuver",
+      "prerequisite": "Proficiency in Intimidation",
+      "summary": "When you make an Intimidation check, you can expend a superiority die, rolling the die and adding it to the d20 roll."
+    },
+    {
+      "name": "Trip Attack",
+      "kind": "Maneuver",
+      "subtype": "Physical maneuver",
+      "prerequisite": null,
+      "summary": "When you hit a creature with a weapon attack, you can expend one superiority die to attempt to knock the target down. You add the superiority die to the attack's damage roll, and if the target is Large or smaller, it must make a Strength saving throw. On a failed save, you knock the target prone."
+    },
+    {
+      "name": "Tumble",
+      "kind": "Maneuver",
+      "subtype": "General maneuver",
+      "prerequisite": "Proficiency in Acrobatics",
+      "summary": "When you make an Acrobatics check, you can expend a superiority die, rolling the die and adding it to the d20 roll."
+    },
+    {
+      "name": "Tyrannical Strike",
+      "kind": "Maneuver",
+      "subtype": "Mental maneuver",
+      "prerequisite": "Proficiency with Intimidation",
+      "summary": "When you hit a creature with a weapon attack, you can expend one superiority die and use your reaction to issue a one-word command to a creature who can see or hear you. You add the superiority die to the attack's damage roll, and the target must succeed on a Wisdom saving throw. On a failed save, the target must follow the command on its next turn. The target automatically succeeds if it is immune to charm, it doesn't understand your language, or if your command is directly harmful to it."
+    },
+    {
+      "name": "Unrelenting Grasp",
+      "kind": "Maneuver",
+      "subtype": "Physical maneuver",
+      "prerequisite": "Proficiency in Athletics",
+      "summary": "When you hit a creature within 5 feet of you with an opportunity attack, you may expend a superiority die. The creature takes additional damage equal to your superiority die, and you may attempt to grapple the target as part of the same reaction."
+    },
+    {
+      "name": "Vanity",
+      "kind": "Maneuver",
+      "subtype": "General maneuver",
+      "prerequisite": null,
+      "summary": "When you reduce a hostile creature to 0 hit points, you can expend and roll a superiority die (no action required), regaining a number of hit points equal to the result of the roll + your maneuver ability modifier."
+    },
+    {
+      "name": "Weak Point Strike",
+      "kind": "Maneuver",
+      "subtype": "Physical maneuver",
+      "prerequisite": "Proficiency in Medicine",
+      "summary": "When you hit a creature with a weapon attack, you can expend a superiority die to temporarily daze the creature. Add the number rolled to the damage of the weapon attack and the creature must succeed on a Constitution saving throw or be stunned until the end of its next turn."
+    },
+    {
+      "name": "World on Fire",
+      "kind": "Maneuver",
+      "subtype": "Physical maneuver",
+      "prerequisite": null,
+      "summary": "On your turn, when you hit with a weapon attack, you can use a bonus action to expend and roll one superiority die to ignite phosphorescent powder on your target, dealing extra fire damage equal to the result of the roll. Additionally, the target sheds dim light in a 5-foot radius and can't become invisible until the end of your next turn, and becomes visible if it was already invisible."
+    },
+    {
+      "name": "Wrestle and Drag",
+      "kind": "Maneuver",
+      "subtype": "Physical maneuver",
+      "prerequisite": "Proficiency in Athletics",
+      "summary": "When you make a Strength (Athletics) check to grapple or shove a creature, you can expend a superiority die. Until the end of your turn, you can drag the grappled creature with you without your speed being halved. Additionally, if the creature is moved at least 5 feet, you can roll the superiority die, dealing kinetic damage to the creature equal to the result of the roll. YOU CALL THIS ARCHAEOLOGY? Mental maneuver Prerequisite: The ability to cast force powers When you or a friendly creature that you can see reduces a hostile creature to 0 hit points, you can use your reaction and expend a superiority die to give yourself or that friendly creature temporary hit points equal to the number rolled + your universal forcecasting modifier. CHAPTER 13 | MANEUVERS 310"
+    }
+  ],
+  "conditions": [
+    {
+      "name": "Blinded",
+      "kind": "Condition",
+      "summary": "A blinded creature can't see and automatically fails any ability check that requires sight. Unless a creature benefits from powers or a special sense, attack rolls against the creature have advantage, and the creature's attack rolls have disadvantage."
+    },
+    {
+      "name": "Charmed",
+      "kind": "Condition",
+      "summary": "A charmed creature can't attack the charmer or target the charmer with harmful abilities or enhanced effects. The charmer has advantage on any ability check to interact socially with the creature."
+    },
+    {
+      "name": "Corroded",
+      "kind": "Condition",
+      "summary": "Some abilities, effects, and hazards can lead to a special condition called corroded. Corroded is measured in three levels. An effect can give a creature one or more corroded levels, as specified in the effect's description. For each corroded level a creature has, it takes 1 additional damage from weapons."
+    },
+    {
+      "name": "Deafened",
+      "kind": "Condition",
+      "summary": "A deafened creature can't hear and automatically fails any ability check that requires hearing. DISEASED A diseased creature suffers effects that vary based on the disease."
+    },
+    {
+      "name": "Exhaustion",
+      "kind": "Condition",
+      "summary": "Some special abilities and environmental hazards, and the long-term effects of freezing or scorching temperatures, can lead to a special condition called exhaustion. Exhaustion is measured in six levels. An effect can give a creature one or more levels of exhaustion, as specified in the effect's description. Exhaustion Level Level Effect 1 Disadvantage on ability checks 2 1 slowed level 3 Disadvantage on attack rolls and saving throws 4 Hit point maximum halved 5 4 slowed levels 6 Death 311 APPENDIX A | CONDITIONS If an already exhausted creature suffers another effect that causes exhaustion, its current exhaustion level increases by the amount specified in the effect's description. A creature suffers the effect of its current exhaustion level as well as all lower levels. For example, a creature suffering level 2 exhaustion has 1 slowed level and has disadvantage on ability checks. An ef"
+    },
+    {
+      "name": "Frightened",
+      "kind": "Condition",
+      "summary": "A frightened creature has disadvantage on ability checks and attack rolls while the source of its fear is within line of sight. The creature can't willingly move closer to the source of its fear."
+    },
+    {
+      "name": "Grappled",
+      "kind": "Condition",
+      "summary": "A grappled creature has its speed reduced to 0. The condition ends if the grappler is incapacitated (see the condition). The condition also ends if an effect removes the grappled creature from the reach of the grappler or grappling effect."
+    },
+    {
+      "name": "Ignited",
+      "kind": "Condition",
+      "summary": "A creature that is ignited suffers fire damage at the end of each of its turns. A damage value in parentheses appears with this condition\u2014the fire damage the creature takes at the end of its turn. If the target or a creature within 5 feet of it uses an action to put out the flames, or if some other effect douses the flames, the creature is no longer ignited."
+    },
+    {
+      "name": "Incapacitated",
+      "kind": "Condition",
+      "summary": "An incapacitated creature can't take actions or reactions. An incapacitated creature automatically fails Strength, Dexterity, and Constitution checks."
+    },
+    {
+      "name": "Invisible",
+      "kind": "Condition",
+      "summary": "An invisible creature is considered unseen to other creatures, without the aid of powers or a special sense that allow it to detect the creature, as described in \"Unseen Attackers and Targets\" in Chapter 9. For the purpose of hiding, the creature is heavily obscured. The creature's location can be detected by any noise it makes or any tracks it leaves. Unless a creature benefits from powers or a special sense that allow it to detect the creature, attack rolls against the creature have disadvantage, and the creature's attack rolls have advantage."
+    },
+    {
+      "name": "Paralyzed",
+      "kind": "Condition",
+      "summary": "A paralyzed creature is incapacitated (see the condition) and can't move or speak. The creature automatically fails Strength and Dexterity saving throws, as if it had rolled a 1 on the save. Attack rolls against the creature have advantage. Any attack that hits the creature is a critical hit if the attacker is within 5 feet of the creature."
+    },
+    {
+      "name": "Petrified",
+      "kind": "Condition",
+      "summary": "A petrified creature is transformed, along with any object it is wearing or carrying, into a solid inanimate substance (usually stone). Its weight increases by a factor of ten, and it ceases aging. The creature is incapacitated (see the condition), can't move or speak, and is unaware of its surroundings. Attack rolls against the creature have advantage. The creature automatically fails Strength and Dexterity saving throws, as if it had rolled a 1 on the save. The creature has resistance to all damage. The creature is immune to poison and disease, although a poison or disease already in its system is suspended, not neutralized."
+    },
+    {
+      "name": "Poisoned",
+      "kind": "Condition",
+      "summary": "A poisoned creature has disadvantage on attack rolls and ability checks."
+    },
+    {
+      "name": "Prone",
+      "kind": "Condition",
+      "summary": "A prone creature's only movement option is to crawl, unless it stands up and thereby ends the condition. The creature has disadvantage on melee attack rolls. The creature has disadvantage on ranged attack rolls against targets within 30 feet. An attack roll against the creature has advantage if the attacker is within 5 feet of the creature. Otherwise, the attack roll has disadvantage."
+    },
+    {
+      "name": "Restrained",
+      "kind": "Condition",
+      "summary": "A restrained creature has 4 slowed levels. Attack rolls against the creature have advantage, and the creature's attack rolls have disadvantage. The creature has disadvantage on Dexterity saving throws."
+    },
+    {
+      "name": "Shocked",
+      "kind": "Condition",
+      "summary": "A shocked creature can't take reactions. On its turn, a shocked creature can take either an action or a bonus action, but not both."
+    },
+    {
+      "name": "Slowed",
+      "kind": "Condition",
+      "summary": "Some abilities, effects, and hazards can lead to a special condition called slowed. Slowed is measured in four levels. An effect can give a creature one or more levels of slowed, as specified in the effect's description. Slowed Level Level Effect 1 Speed reduced by 15 feet 2 Speed reduced by 25 feet 3 Speed reduced by 30 feet Speed reduced to 0, and 4 can't benefit from any bonus to speed If an already slowed creature suffers another effect that causes it to be slowed, its current slowed level increases by the amount specified in the effect's description. An effect that removes slowed reduces its level as specified in the effect's description, with all slowed effects ending if a creature's slowed level is reduced below 1."
+    },
+    {
+      "name": "Stunned",
+      "kind": "Condition",
+      "summary": "A stunned creature is incapacitated (see the condition), can't move, and can speak only falteringly. The creature automatically fails Strength and Dexterity saving throws, as if it had rolled a 1 on the save. Attack rolls against the creature have advantage."
+    },
+    {
+      "name": "Unconscious",
+      "kind": "Condition",
+      "summary": "An unconscious creature is incapacitated (see the condition), can't move or speak, and is unaware of its surroundings The creature drops whatever it's holding and falls prone. The creature automatically fails Strength and Dexterity saving throws, as if it had rolled a 1 on the save. Attack rolls against the creature have advantage. Any attack that hits the creature is a critical hit if the attacker is within 5 feet of the creature."
+    },
+    {
+      "name": "Weakened",
+      "kind": "Condition",
+      "summary": "A creature suffering from the weakened condition heals at a slower rate. When an effect restores hit points to the creature, the amount of hit points restored is halved. Creatures suffering from this condition can only add half their ability modifier to ability checks, attack rolls, and saving throws, unless that modifier would be negative. APPENDIX A | CONDITIONS 312"
+    }
+  ],
+  "variants": [
+    {
+      "name": "Defense Rolls",
+      "section": "PHB Appendix B",
+      "summary": "One of the first variant rules I added to my games was the Defense Rolls, published in the Unearthed Arcana: Variant Rules.",
+      "mechanics": [
+        "Essentially, instead of the GM making attack rolls against the players' static AC, the players make defense rolls against the GM's static attack save DC.",
+        "Implementing this is easy.",
+        "CALCULATING DEFENSE BONUS (DB) Armor class is replaced with Defense Bonus.",
+        "This bonus is calculated simply by players taking their AC and subtracting 10.",
+        "If a player had an AC of 16, they would have a DB of +6."
+      ]
+    },
+    {
+      "name": "Saving Throw Checks",
+      "section": "PHB Appendix B",
+      "summary": "Also published in the Unearthed Arcana: Variant Rules was a rule for your players to roll when they use powers or abilities that call for a save DC.",
+      "mechanics": [
+        "Instead of the GM making saving throws against the players' static save DCs, the players roll a saving throw check against the GM's defense save DC.",
+        "CALCULATING SAVING THROW CHECK If players have their save throw DCs calculated, simply subtract 8 from that value.",
+        "If your consular's force save DC is 15, your saving throw check modifier is +7.",
+        "CALCULATING DEFENSE SAVE DC Monster cards also include potential saving throws, which can easily be converted to a defense save DC.",
+        "Take the appropriate ability score modifier and add 14 to it."
+      ]
+    },
+    {
+      "name": "Force and Tech Prowess",
+      "section": "PHB Appendix B",
+      "summary": "When you fail an ability check, if you added your proficiency bonus to the check and you did not have advantage or disadvantage, you can spend 1 force or tech point to reroll the die.",
+      "mechanics": [
+        "You can only use this feature once per ability check, and you must use the new roll.",
+        "WHY I RECOMMEND THIS RULE This is actually a holdover from before casting ability modifier was added to force and tech points."
+      ]
+    },
+    {
+      "name": "Simplified Forcecasting",
+      "section": "PHB Appendix B",
+      "summary": "The current version of the SW5e PHB has the player using different ability scores depending on the alignment of the powers they are trying to cast: Wisdom for light side, Charisma for dark side, player's choice for universal.",
+      "mechanics": [
+        "For new players, this might be too complicated.",
+        "Consider letting them instead choose between using Wisdom and Charisma as their forcecasting ability.",
+        "WHY I RECOMMEND THIS RULE This is a wonderful simplification for new players.",
+        "I, personally, love the alignment determining the forcecasting ability, and I have relatively experienced players, so I haven't felt a need to use this."
+      ]
+    },
+    {
+      "name": "ASI and a Feat",
+      "section": "PHB Appendix B",
+      "summary": "At level 4, 8, 12, 16, and 19, when a player gets the opportunity to choose between adding 2 to their ability scores or a feat, I'm letting them add 1 to an ability score and choose a feat.",
+      "mechanics": [
+        "Now, this is going to create more powerful players, which means you need to pit them against more powerful monsters.",
+        "I, personally, love this rule because I know it helps experienced players realize the exact character they want and helps to differentiate different characters of the same class.",
+        "Then again, I'm a huge proponent of feats in general.",
+        "WHY I RECOMMEND THIS RULE I love feats and I love powerful player characters, so as a GM this rule works well for me.",
+        "It's not for everyone."
+      ]
+    },
+    {
+      "name": "Crueler Criticals",
+      "section": "PHB Appendix B",
+      "summary": "Normally, when you score a critical hit, you roll the damage dice twice and add your modifier once.",
+      "mechanics": [
+        "For instance, if you are wielding a weapon that deals 1d8 kinetic damage and is governed by Strength, on a critical hit you deal 2d8 + your Strength modifier kinetic damage.",
+        "Sometimes, poor rolls lead to you doing less damage on a critical hit than a normal hit.",
+        "For instance, you might roll two 1's on your 2d8, which with your +3 Strength modifier is only 5 damage.",
+        "This feels lackluster.",
+        "With this rule, instead of rolling the damage dice twice, you instead maximize the damage once and then roll the second die."
+      ]
+    },
+    {
+      "name": "Milestone Leveling",
+      "section": "PHB Appendix B",
+      "summary": "I won't delve too far into this.",
+      "mechanics": [
+        "The simplified version is that instead of receiving experience for every encounter and leveling up at odd times, the GM chooses when they level up.",
+        "Additionally, there never has the potential to be an experience, and consequently level, disparity between players.",
+        "WHY I RECOMMEND THIS RULE Milestone leveling eliminates unnecessary record- keeping, helps maintain narrative significance to leveling up, and streamlines the GM controlling the game.",
+        "Additionally, if you utilize the Space Combat optional rule set, I urge you to use this.",
+        "The nature of space combat is that there is no ship leveling up."
+      ]
+    },
+    {
+      "name": "Bonus Action Consumables",
+      "section": "PHB Appendix B",
+      "summary": "Most consumables require an action to use, which makes sense when applying them to others.",
+      "mechanics": [
+        "However, a common adjustment in 5e (which is even more logical in SW5e), is to allow administering such consumables to yourself as a bonus action, instead.",
+        "This only applies to consumables that confer a positive benefit, such as a repair kit or medpac.",
+        "WHY I RECOMMEND THIS RULE This is a pretty common house rule at most tables, I believe.",
+        "I've always used it since I discovered it years ago."
+      ]
+    },
+    {
+      "name": "Hunted",
+      "section": "PHB Appendix B",
+      "summary": "In some eras of Star Wars history, forcecasters are a rarity, and are hunted across the galaxy by the likes of Inquisitors, or if they're unlucky, a Dark Lord of the Sith, in an attempt to crush any foreseen threats to their rule.",
+      "mechanics": [
+        "Should you want your forcecasting players to experience this additional level of drama and suspense, here is an alternate rule to implement: Whenever a player casts a force power, others in the Galaxy may detect their presence through ripples in the Force.",
+        "Each player has a pool of Disturbance Points.",
+        "This pool of Disturbance Points increases every time a force power is cast by a number of points equal to the level of the force power used (at-will powers are treated as Level 0).",
+        "After each combat, roll a percentile dice for each player that used a force power.",
+        "If you roll a number equal to or lower than the players Disturbance Pool, they are detected by Jedi Hunters of your determination, who begin to hunt the player they detected."
+      ]
+    }
+  ]
+}

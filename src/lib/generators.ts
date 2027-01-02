@@ -25,33 +25,30 @@ import {
   SECRETS,
   TERRAIN_TWISTS,
 } from './sw5eData';
+import { SW5E_CLASSES } from './sw5e/phbData';
 import {
-  SW5E_ARMOR,
-  SW5E_BACKGROUNDS,
-  SW5E_CLASSES,
-  SW5E_POWERS,
-  SW5E_SPECIES,
-  SW5E_WEAPONS,
-} from './sw5e/phbData';
-import { SCUM_STAT_BLOCKS } from './sw5e/scumData';
-import {
-  SHIELD_PROFILES,
-  SHIP_DEPLOYMENTS,
-  SHIP_NOUNS,
-  SHIP_PREFIXES,
-  SHIP_QUIRKS,
-  SHIP_SIZE_RULES,
-  STARSHIP_WEAPONS,
-  SHIP_MODIFICATIONS,
-} from './sw5e/starshipsData';
-import {
-  ARMOR_MATERIALS,
-  CYBERNETIC_AUGMENTATIONS,
-  DOWNTIME_ACTIVITIES,
-  ENHANCED_MODS,
-  ENHANCED_RARITIES,
-  type EnhancedRarity,
-} from './sw5e/wretchedData';
+  ALL_ARMOR,
+  ALL_BACKGROUNDS,
+  ALL_CREATURES,
+  ALL_CYBERNETICS,
+  ALL_DOWNTIME_ACTIVITIES,
+  ALL_ENHANCED_MODS,
+  ALL_HYPERDRIVES,
+  ALL_ORDNANCE_AMMO,
+  ALL_POWERS,
+  ALL_REACTORS_COUPLINGS,
+  ALL_SHIP_MODS,
+  ALL_SHIP_SIZES,
+  ALL_SHIP_WEAPONS,
+  ALL_SPECIES,
+  ALL_WEAPONS,
+  ALL_WH_CONSUMABLES,
+  ALL_WH_ENHANCED_GEAR,
+  ALL_WH_SUBSTANCES,
+  creatureMatchesEnv,
+} from './sw5e/fullPools';
+import { SHIELD_PROFILES, SHIP_DEPLOYMENTS, SHIP_NOUNS, SHIP_PREFIXES, SHIP_QUIRKS } from './sw5e/starshipsData';
+import { ARMOR_MATERIALS, ENHANCED_RARITIES, type EnhancedRarity } from './sw5e/wretchedData';
 import {
   PARLEY_OR_ESCAPE_OPTIONS,
   QUICK_LOOT_DROPS,
@@ -316,13 +313,13 @@ export function generateNpc(opts: GeneratorOptions): GeneratedPayload {
 
   // Scum & Villainy Stat Block
   if (opts.npcStyle === 'scum') {
-    const pool = SCUM_STAT_BLOCKS.filter((m) => {
+    const pool = ALL_CREATURES.filter((m) => {
       if (opts.npcTier === 'low') return m.crNum <= 1;
       if (opts.npcTier === 'mid') return m.crNum >= 2 && m.crNum <= 3;
       if (opts.npcTier === 'high') return m.crNum >= 5;
       return true;
     });
-    const m = pick(pool.length > 0 ? pool : SCUM_STAT_BLOCKS);
+    const m = pick(pool.length > 0 ? pool : ALL_CREATURES);
     const alias = `${pick(FIRST_NAMES)} ${pick(LAST_NAMES)}`;
     const faction = opts.npcFaction !== 'Any' ? opts.npcFaction : pick(UNIFIED_FACTIONS);
     const chosenSpecies = opts.npcSpecies !== 'Any' ? opts.npcSpecies : m.creatureType;
@@ -389,17 +386,17 @@ export function generateNpc(opts: GeneratorOptions): GeneratedPayload {
   const name = `${pick(FIRST_NAMES)} ${pick(LAST_NAMES)}`;
   const species =
     opts.npcSpecies !== 'Any'
-      ? SW5E_SPECIES.find((s) => s.name === opts.npcSpecies) ?? pick(SW5E_SPECIES)
-      : pick(SW5E_SPECIES);
+      ? ALL_SPECIES.find((s) => s.name === opts.npcSpecies) ?? pick(ALL_SPECIES)
+      : pick(ALL_SPECIES);
   const cls =
     opts.npcClass !== 'Any'
       ? SW5E_CLASSES.find((c) => c.name === opts.npcClass) ?? pick(SW5E_CLASSES)
       : pick(SW5E_CLASSES);
   const archetype = pick(cls.archetypes);
-  const bg = pick(SW5E_BACKGROUNDS);
+  const bg = pick(ALL_BACKGROUNDS);
   const faction = opts.npcFaction !== 'Any' ? opts.npcFaction : pick(UNIFIED_FACTIONS);
-  const weapon = pick(SW5E_WEAPONS);
-  const armor = pick(SW5E_ARMOR.filter((a) => a.category !== 'Shield'));
+  const weapon = pick(ALL_WEAPONS);
+  const armor = pick(ALL_ARMOR.filter((a) => !a.category.includes('Shield')));
 
   const crPool =
     opts.npcTier === 'low'
@@ -440,9 +437,9 @@ export function generateNpc(opts: GeneratorOptions): GeneratedPayload {
   const credits = randInt(40, 220) * Math.max(1, Math.round(crEntry.xp / 250));
 
   const powersPool = cls.casting.startsWith('Force')
-    ? pickMany(SW5E_POWERS.filter((p) => p.tradition === 'Force' && p.level <= 3), 3)
+    ? pickMany(ALL_POWERS.filter((p) => p.tradition === 'Force' && p.level <= 3), 3)
     : cls.casting.startsWith('Tech')
-      ? pickMany(SW5E_POWERS.filter((p) => p.tradition === 'Tech' && p.level <= 3), 3)
+      ? pickMany(ALL_POWERS.filter((p) => p.tradition === 'Tech' && p.level <= 3), 3)
       : [];
 
   const traitRows = [
@@ -731,7 +728,7 @@ export function generatePlanet(opts: GeneratorOptions, override?: PlanetJumpOver
       { heading: 'Trade & Exports', items: exports },
       { heading: 'Environmental Hazard', body: fallbackBiomeEntry.hazard },
       { heading: isLoreWorld && loreHook ? 'Lore Hook' : 'Active Complication', body: complication },
-      { heading: 'Dockyard Lead', body: `Contact ${pick(FIRST_NAMES)} ${pick(LAST_NAMES)} (${pick(SW5E_SPECIES).name}) at Berth ${randInt(2, 14)} for off-book fuel or parts.` },
+      { heading: 'Dockyard Lead', body: `Contact ${pick(FIRST_NAMES)} ${pick(LAST_NAMES)} (${pick(ALL_SPECIES).name}) at Berth ${randInt(2, 14)} for off-book fuel or parts.` },
     ],
     markdown,
   };
@@ -744,8 +741,6 @@ export function generateLoot(opts: GeneratorOptions): GeneratedPayload {
   const lockCheck = pick(LOOT_LOCK_CHECKS);
   const originKey = opts.lootOrigin !== 'Any' ? opts.lootOrigin : pick(Object.keys(LOOT_ORIGINS).filter((k) => k !== 'Any'));
   const originNote = LOOT_ORIGINS[originKey] ?? LOOT_ORIGINS.Any;
-  const consumables = pickMany(LOOT_CONSUMABLES, randInt(2, 3));
-  const relic = opts.lootIncludeRelic && (opts.lootTier !== 'tier1' || Math.random() > 0.35) ? pick(LOOT_RELICS) : null;
 
   const allowedRarities =
     opts.lootRarity !== 'any'
@@ -762,8 +757,24 @@ export function generateLoot(opts: GeneratorOptions): GeneratedPayload {
       ? opts.lootCategory
       : pick(['weapon', 'armor', 'cybernetic', 'chassis'] as const);
 
+  const whConsumablePool = pickMany(ALL_WH_CONSUMABLES, 1).map((c) => `${c.name} (${c.rarity})`);
+  const consumables = [...pickMany(LOOT_CONSUMABLES, randInt(1, 2)), ...whConsumablePool];
+  const bonusEnhancedGear = ALL_WH_ENHANCED_GEAR.filter((g) => g.rarity === rarityRule.rarity);
+  const relic =
+    opts.lootIncludeRelic && (opts.lootTier !== 'tier1' || Math.random() > 0.35)
+      ? Math.random() > 0.5 && bonusEnhancedGear.length > 0
+        ? (() => {
+            const g = pick(bonusEnhancedGear);
+            return `${g.name} (${g.rarity} ${g.slot}) — ${g.effect}`;
+          })()
+        : pick(LOOT_RELICS)
+      : null;
+
   if (chosenType === 'cybernetic') {
-    const cyb = pick(CYBERNETIC_AUGMENTATIONS);
+    const cybByRarity = ALL_CYBERNETICS.filter((c) =>
+      opts.lootRarity !== 'any' ? c.rarity === opts.lootRarity : allowedRarities.some((r) => r.rarity === c.rarity)
+    );
+    const cyb = pick(cybByRarity.length > 0 ? cybByRarity : ALL_CYBERNETICS);
     const totalEst = credits + cyb.cost;
     const markdown = [
       `### ${cyb.name} (${originKey})`,
@@ -807,12 +818,14 @@ export function generateLoot(opts: GeneratorOptions): GeneratedPayload {
   }
 
   if (chosenType === 'armor') {
-    const armor = pick(SW5E_ARMOR);
+    const armor = pick(ALL_ARMOR);
     const material =
       opts.lootMaterial !== 'Any'
         ? ARMOR_MATERIALS.find((m) => m.name === opts.lootMaterial) ?? pick(ARMOR_MATERIALS)
         : pick(ARMOR_MATERIALS);
-    const mod = pick(ENHANCED_MODS.filter((m) => m.slot === 'Armor' || m.slot === 'Universal Augment'));
+    const armorMods = ALL_ENHANCED_MODS.filter((m) => m.slot === 'Armor' || m.slot === 'Universal Augment');
+    const armorModsByRarity = armorMods.filter((m) => m.rarity === rarityRule.rarity);
+    const mod = pick(armorModsByRarity.length > 0 ? armorModsByRarity : armorMods);
     const estValue = Math.round(armor.cost * material.costMult);
     const propTags = [...armor.properties.filter((p) => p !== 'None'), material.property];
 
@@ -857,15 +870,18 @@ export function generateLoot(opts: GeneratorOptions): GeneratedPayload {
     };
   }
 
-  const weapon = pick(SW5E_WEAPONS);
-  const matchingMods = ENHANCED_MODS.filter((m) =>
+  const weapon = pick(ALL_WEAPONS);
+  const matchingMods = ALL_ENHANCED_MODS.filter((m) =>
     weapon.family.includes('Blaster')
       ? m.slot === 'Blaster'
       : weapon.family.includes('Lightweapon')
         ? m.slot === 'Lightweapon'
         : m.slot === 'Vibroweapon'
   );
-  const mod = pick(matchingMods.length > 0 ? matchingMods : ENHANCED_MODS);
+  const matchingByRarity = matchingMods.filter((m) => m.rarity === rarityRule.rarity);
+  const mod = pick(
+    matchingByRarity.length > 0 ? matchingByRarity : matchingMods.length > 0 ? matchingMods : ALL_ENHANCED_MODS
+  );
   const isChassis = chosenType === 'chassis';
   const modSlots = isChassis ? (rarityRule.bonusMod >= 2 ? 4 : 3) : 1;
   const estValue = Math.round(weapon.cost * (1 + rarityRule.bonusMod * 1.4));
@@ -1054,15 +1070,15 @@ export function generateEncounter(opts: GeneratorOptions): GeneratedPayload {
   const diffIdx = opts.encounterDifficulty === 'easy' ? 0 : opts.encounterDifficulty === 'medium' ? 1 : opts.encounterDifficulty === 'hard' ? 2 : 3;
   const budget = XP_THRESHOLDS[level][diffIdx] * partySize;
 
-  const envCandidates = SCUM_STAT_BLOCKS.filter((e) => e.environments.includes(opts.encounterEnv));
-  const pool = envCandidates.length >= 3 ? envCandidates : SCUM_STAT_BLOCKS;
+  const envCandidates = ALL_CREATURES.filter((e) => creatureMatchesEnv(e, opts.encounterEnv));
+  const pool = envCandidates.length >= 3 ? envCandidates : ALL_CREATURES;
 
   const maxSingleXp = budget * 0.9;
   const viable = pool.filter((e) => e.xp <= Math.max(100, maxSingleXp));
   const leaderPool = (viable.length > 0 ? viable : [pool[0]]).sort((a, b) => b.xp - a.xp);
 
   const squadMap = new Map<string, EncounterEnemy>();
-  const addEnemy = (tpl: typeof SCUM_STAT_BLOCKS[number], qty: number) => {
+  const addEnemy = (tpl: typeof ALL_CREATURES[number], qty: number) => {
     const existing = squadMap.get(tpl.name);
     if (existing) {
       existing.count += qty;
@@ -1162,8 +1178,8 @@ export function generateEncounter(opts: GeneratorOptions): GeneratedPayload {
 }
 
 export function generateStarship(opts: GeneratorOptions): GeneratedPayload {
-  const candidates = opts.shipSize !== 'Any' ? SHIP_SIZE_RULES.filter((s) => s.size === opts.shipSize) : SHIP_SIZE_RULES;
-  const rule = pick(candidates.length > 0 ? candidates : SHIP_SIZE_RULES);
+  const candidates = opts.shipSize !== 'Any' ? ALL_SHIP_SIZES.filter((s) => s.size === opts.shipSize) : ALL_SHIP_SIZES;
+  const rule = pick(candidates.length > 0 ? candidates : ALL_SHIP_SIZES);
   const shieldCandidates =
     opts.shipShieldType !== 'Any' ? SHIELD_PROFILES.filter((s) => s.name === opts.shipShieldType) : SHIELD_PROFILES;
   const shield = pick(shieldCandidates.length > 0 ? shieldCandidates : SHIELD_PROFILES);
@@ -1187,11 +1203,16 @@ export function generateStarship(opts: GeneratorOptions): GeneratedPayload {
   const hullMax = Math.round(rule.hullDieSides + (diceCount - 1) * avgDie + diceCount * conMod);
   const shieldMax = Math.round((rule.hullDieSides + (diceCount - 1) * avgDie + diceCount * strMod) * shield.capacityMult);
   const regenAvg = Math.max(2, Math.round(avgDie * shield.regenCoeff + strMod));
-  const hyperClass = pick(['Class 1', 'Class 1.5', 'Class 2', 'Class 3 (backup Class 12)']);
+  const hd = rule.size === 'Tiny' ? null : pick(ALL_HYPERDRIVES);
+  const hyperClass = hd ? `Class ${hd.classRating}` : 'None (Sublight only)';
+  const reactor = pick(ALL_REACTORS_COUPLINGS.filter((r) => r.kind === 'Reactor'));
+  const coupling = pick(ALL_REACTORS_COUPLINGS.filter((r) => r.kind === 'Power Coupling'));
   const ac = rule.baseAc + Math.floor(tier / 2);
 
-  const weapons = pickMany(STARSHIP_WEAPONS, rule.size === 'Tiny' ? 1 : rule.size === 'Huge' ? 3 : 2);
-  const mods = pickMany(SHIP_MODIFICATIONS, Math.min(3, tier + 1));
+  const weaponCount = rule.size === 'Tiny' ? 1 : rule.size === 'Gargantuan' ? 4 : rule.size === 'Huge' ? 3 : 2;
+  const weapons = pickMany(ALL_SHIP_WEAPONS, weaponCount);
+  const ordnance = pickMany(ALL_ORDNANCE_AMMO, rule.size === 'Tiny' ? 0 : rule.size === 'Gargantuan' ? 2 : 1);
+  const mods = pickMany(ALL_SHIP_MODS, Math.min(rule.size === 'Gargantuan' ? 4 : 3, tier + 1));
   const usedSlots = mods.reduce((sum, m) => sum + m.slotCost, 0);
   const quirk = pick(SHIP_QUIRKS);
 
@@ -1203,8 +1224,12 @@ export function generateStarship(opts: GeneratorOptions): GeneratedPayload {
     { label: 'Docking & Transponder', value: flavor.dockingNote },
     { label: 'Hull Dice', value: `${diceCount}d${rule.hullDieSides} + ${diceCount * conMod} (CON ${formatMod(10 + conMod * 2)})` },
     { label: 'Shield Profile', value: `${shield.name} · ${diceCount}d${rule.hullDieSides} (Regen ~${regenAvg} SP/die)` },
-    { label: 'Modification Slots', value: `${usedSlots} used / ${rule.modSlots} total (${rule.modSlots - usedSlots} open)` },
+    { label: 'Reactor & Coupling', value: `${reactor.name} (${reactor.recovery}) · ${coupling.name}` },
+    { label: 'Modification Slots', value: `${usedSlots} used / ${rule.modSlots} total (${Math.max(0, rule.modSlots - usedSlots)} open)` },
     { label: 'Crew, Cargo & Speed', value: `Min ${rule.minCrew} · ${rule.cargoBase} · ${rule.flyingSpeed} · ${hyperClass}` },
+    ...(ordnance.length > 0
+      ? [{ label: 'Loaded Ordnance', value: ordnance.map((o) => `${o.name} (${o.damage})`).join(', ') }]
+      : []),
   ];
 
   const actionRows = weapons.map((w) => ({
@@ -1251,7 +1276,7 @@ export function generateStarship(opts: GeneratorOptions): GeneratedPayload {
 }
 
 export function generatePower(opts: GeneratorOptions): GeneratedPayload {
-  let pool = SW5E_POWERS;
+  let pool = ALL_POWERS;
   if (opts.powerTradition !== 'any') {
     pool = pool.filter((p) => p.tradition === opts.powerTradition);
   }
@@ -1268,11 +1293,12 @@ export function generatePower(opts: GeneratorOptions): GeneratedPayload {
     pool = pool.filter((p) => p.level >= 6);
   }
   if (opts.powerDamageType !== 'Any') {
-    const byDmg = pool.filter((p) => p.damageType === opts.powerDamageType);
+    const targetDmg = opts.powerDamageType.toLowerCase();
+    const byDmg = pool.filter((p) => (p.damageType ?? '').toLowerCase() === targetDmg);
     if (byDmg.length > 0) pool = byDmg;
   }
 
-  const p = pick(pool.length > 0 ? pool : SW5E_POWERS);
+  const p = pick(pool.length > 0 ? pool : ALL_POWERS);
   const lvlLabel = p.level === 0 ? 'At-Will' : `Level ${p.level}`;
   const pointCost = p.level === 0 ? '0 pts' : `${p.level + 1} pts`;
   const castLabel = p.tradition === 'Force' ? 'Force Points' : 'Tech Points';
@@ -1330,9 +1356,9 @@ export function generatePower(opts: GeneratorOptions): GeneratedPayload {
 export function generateDowntime(opts: GeneratorOptions): GeneratedPayload {
   const pool =
     opts.downtimeActivity !== 'Any'
-      ? DOWNTIME_ACTIVITIES.filter((d) => d.name === opts.downtimeActivity)
-      : DOWNTIME_ACTIVITIES;
-  const dt = pick(pool.length > 0 ? pool : DOWNTIME_ACTIVITIES);
+      ? ALL_DOWNTIME_ACTIVITIES.filter((d) => d.name === opts.downtimeActivity)
+      : ALL_DOWNTIME_ACTIVITIES;
+  const dt = pick(pool.length > 0 ? pool : ALL_DOWNTIME_ACTIVITIES);
   const rolledOutcome = pick(dt.outcomes);
   const complication = pick(dt.complications);
   const hook = pick(JOB_HOOKS);
@@ -1340,7 +1366,7 @@ export function generateDowntime(opts: GeneratorOptions): GeneratedPayload {
   const riskLabel = opts.downtimeRisk === 'low' ? 'Low Risk (Quiet Port)' : opts.downtimeRisk === 'high' ? 'High Risk (Underlevel)' : 'Standard Risk (Trade Hub)';
   const dcMod = opts.downtimeRisk === 'low' ? -2 : opts.downtimeRisk === 'high' ? 2 : 0;
   const payoutBonus = opts.downtimeRisk === 'low' ? '0.75× payout' : opts.downtimeRisk === 'high' ? '1.5× payout' : '1× payout';
-  const patron = `${pick(FIRST_NAMES)} ${pick(LAST_NAMES)} (${pick(SW5E_SPECIES).name}, ${clientFaction})`;
+  const patron = `${pick(FIRST_NAMES)} ${pick(LAST_NAMES)} (${pick(ALL_SPECIES).name}, ${clientFaction})`;
 
   const markdown = [
     `### ${dt.name}`,
@@ -1384,12 +1410,13 @@ export function generateCantina(opts: GeneratorOptions): GeneratedPayload {
   const faction = opts.cantinaFaction !== 'Any' ? opts.cantinaFaction : pick(UNIFIED_FACTIONS);
   const vibeLabel = opts.cantinaVibe !== 'Any' ? opts.cantinaVibe : pick(['Spaceport Dive', 'Upper-Tier Lounge', 'Underlevel Den', 'Mining Outpost', 'Orbital Station']);
   const vibeDetail = pick(CANTINA_VIBES);
-  const drinks = pickMany(CANTINA_DRINKS, 3);
+  const whSub = pickMany(ALL_WH_SUBSTANCES, 1).map((s) => `${s.name} (Wretched Hives house pour / spice)`);
+  const drinks = [...pickMany(CANTINA_DRINKS, 2), ...whSub];
   const entertainment = pick(CANTINA_ENTERTAINMENT);
   const rumors = pickMany(CANTINA_RUMORS, 2);
   const hook = pick(JOB_HOOKS);
-  const keeper = `${pick(FIRST_NAMES)} ${pick(LAST_NAMES)} (${pick(SW5E_SPECIES).name})`;
-  const patron = `${pick(FIRST_NAMES)} ${pick(LAST_NAMES)} (${pick(SW5E_SPECIES).name}, ${faction})`;
+  const keeper = `${pick(FIRST_NAMES)} ${pick(LAST_NAMES)} (${pick(ALL_SPECIES).name})`;
+  const patron = `${pick(FIRST_NAMES)} ${pick(LAST_NAMES)} (${pick(ALL_SPECIES).name}, ${faction})`;
   const buyIn = `${pick([25, 50, 100, 250])} cr`;
   const securityDc = `DC ${randInt(12, 15)}`;
 

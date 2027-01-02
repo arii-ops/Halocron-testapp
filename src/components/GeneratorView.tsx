@@ -2,14 +2,10 @@ import { useState } from 'react';
 import { Bookmark, Check, Copy, RotateCw, UserPlus } from 'lucide-react';
 import type { GeneratedPayload, GeneratorCategory, MapPin } from '../types';
 import { GALACTIC_REGIONS, PLANET_BIOMES } from '../lib/sw5eData';
-import { SW5E_CLASSES, SW5E_DAMAGE_TYPES, SW5E_SPECIES } from '../lib/sw5e/phbData';
+import { SW5E_CLASSES, SW5E_DAMAGE_TYPES } from '../lib/sw5e/phbData';
 import { SHIELD_PROFILES } from '../lib/sw5e/starshipsData';
-import {
-  ARMOR_MATERIALS,
-  DOWNTIME_ACTIVITIES,
-  ENHANCED_RARITIES,
-  type EnhancedRarity,
-} from '../lib/sw5e/wretchedData';
+import { ARMOR_MATERIALS, ENHANCED_RARITIES, type EnhancedRarity } from '../lib/sw5e/wretchedData';
+import { ALL_DOWNTIME_ACTIVITIES, ALL_SPECIES } from '../lib/sw5e/fullPools';
 import {
   CANTINA_VIBES_SELECTABLE,
   FACTION_SHIP_FLAVOR,
@@ -241,7 +237,7 @@ export function GeneratorView({
                   className="h-9 rounded-lg border border-[#283141] bg-[#131821] px-3 text-sm text-[#F1F3F5] focus:border-[#D99B38] focus:outline-none"
                 >
                   <option value="Any">Any Species</option>
-                  {SW5E_SPECIES.map((s) => (
+                  {ALL_SPECIES.map((s) => (
                     <option key={s.name} value={s.name}>{s.name}</option>
                   ))}
                 </select>
@@ -571,6 +567,11 @@ export function GeneratorView({
                     <option value="Wasteland">Wasteland</option>
                     <option value="Ship">Starship Corridor</option>
                     <option value="Base">Garrison Base</option>
+                    <option value="Desert">Desert</option>
+                    <option value="Arctic">Arctic</option>
+                    <option value="Forest / Jungle">Forest / Jungle</option>
+                    <option value="Aquatic / Swamp">Aquatic / Swamp</option>
+                    <option value="Dark Side Ruins">Dark Side Ruins</option>
                   </select>
                 </label>
               )}
@@ -605,6 +606,7 @@ export function GeneratorView({
                   <option value="Medium">Medium (30 Mod Slots)</option>
                   <option value="Large">Large (50 Mod Slots)</option>
                   <option value="Huge">Huge (60 Mod Slots)</option>
+                  <option value="Gargantuan">Gargantuan (70 Mod Slots)</option>
                 </select>
               </label>
               <label className="flex flex-col gap-1.5 text-xs text-[#9AA4B2]">
@@ -691,7 +693,7 @@ export function GeneratorView({
                   className="h-9 rounded-lg border border-[#283141] bg-[#131821] px-3 text-sm text-[#F1F3F5] focus:border-[#D99B38] focus:outline-none"
                 >
                   <option value="Any">Any Activity</option>
-                  {DOWNTIME_ACTIVITIES.map((d) => (
+                  {ALL_DOWNTIME_ACTIVITIES.map((d) => (
                     <option key={d.name} value={d.name}>{d.name}</option>
                   ))}
                 </select>

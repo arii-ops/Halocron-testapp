@@ -1,0 +1,1197 @@
+{
+  "gargantuanClass": {
+    "size": "Gargantuan",
+    "role": "Blockade Ship / Flag Ship / Industrial Center / Mobile Metropolis / Researcher / Warship",
+    "hullDice": "11d20",
+    "hullDieSides": 20,
+    "baseDiceCount": 11,
+    "shieldDice": "11d20",
+    "modSlots": 70,
+    "minCrew": "80,000 crew",
+    "cargoBase": "200,000 tons",
+    "baseAc": 15,
+    "flyingSpeed": "150 ft.",
+    "turnSpeed": "50 ft.",
+    "fuelCapacity": "1,800 fuel units"
+  },
+  "shipRoles": [
+    {
+      "size": "Small",
+      "roles": "Bomber, Interceptor, Scout, Scrambler, Shuttle, Strike Fighter"
+    },
+    {
+      "size": "Medium",
+      "roles": "Courier, Freighter, Gunboat, Missile Boat, Navigator, Yacht"
+    },
+    {
+      "size": "Large",
+      "roles": "Ambassador, Corvette, Cruiser, Explorer, Picket Ship, Ship's Tender"
+    },
+    {
+      "size": "Huge",
+      "roles": "Battleship, Carrier, Colonizer, Command Ship, Interdictor, Juggernaut"
+    },
+    {
+      "size": "Gargantuan",
+      "roles": "Blockade Ship, Flag Ship, Industrial Center, Mobile Metropolis, Researcher, Warship"
+    }
+  ],
+  "spaceStationVariant": "SPACE STATION TIER FEATURES Players may decide they want to invest in a space When players upgrade a space station to certain tier station. Only size categories Large and larger are levels, they can choose from the following feature appropriate for space stations. If players elect to own a options, instead of those available only to starships. space station instead of—or in addition to—a starship, use the following rules. ROLE SPECIALIZATION At 2nd tier, you adopt a particular style of design for ARMOR CLASS your ship. Choose from the following. When calculating a space station's armor class, space stations receive a -2 penalty to their AC. SPACE STATION (LARGE) Your station gains the Central Computer, Makeshift STOCK MODIFICATIONS modification at no cost. Additionally, when a crew Your space station comes with the Central Computer, member on your station has to make an Intelligence Makeshift universal system in addition to the other",
+  "deploymentAbilities": [
+    {
+      "name": "Battle Stations",
+      "role": "Coordinator",
+      "kind": "Collaboration",
+      "summary": "Power Die Location: Comms If you are surprised at the start of combat and aren't incapacitated, you can expend one power die to act normally. Additionally, on yourfirst turn in combat, as a bonus action you can choose a number of creatures equal to the amount rolled on the power die who can see or hear you to act normally on theirfirst turn."
+    },
+    {
+      "name": "Bolster",
+      "role": "Coordinator",
+      "kind": "Collaboration",
+      "summary": "Power Die Location: Comms On your turn, you can use your action and expend one power die to bolster the resolve of the crew of your or another allied ship. That ship gains temporary hit points equal to the power die roll + your Charisma modifier."
+    },
+    {
+      "name": "Call For Backup",
+      "role": "Coordinator",
+      "kind": "Collaboration",
+      "summary": "Power Die Location: Comms When a ship makes an attack roll against your ship, you can use your reaction and expend a power die and command another willing ally ship within 300 feet of the enemy ship to intercede. A crew member on that allied ship manning a weapon station must use their reaction to do so. The enemy ship is then forced to make an attack on the ally ship instead. If the attack misses, the crew member can immediately make a weapon attack against the enemy ship as a part of that same reaction. Roll the power die, and add the result to the ally's attack roll."
+    },
+    {
+      "name": "Head's Up",
+      "role": "Coordinator",
+      "kind": "Collaboration",
+      "summary": "Power Die Location: Comms When you roll initiative and you are not surprised, you can expend a power die and add the number rolled to the initiative of any friendly ship including your own."
+    },
+    {
+      "name": "Incite",
+      "role": "Coordinator",
+      "kind": "Collaboration",
+      "summary": "Power Die Location: Comms On your turn, you can use an action and expend one Power die to bolster the resolve of a crew on your or another allied ship who can see or hear you. The allied ship can add your ship's Charisma modifier to a number of damage rolls they make until the start of your next turn equal to the number rolled on the die."
+    },
+    {
+      "name": "Overwhelming Presence",
+      "role": "Coordinator",
+      "kind": "Collaboration",
+      "summary": "Power Die Location: Comms As an action, you can make a Charisma (Impress) or Charisma (Menace) skill check and expend one power die to attempt to charm or frighten a humanoid creature who can see and perceive your ship within 600 feet. Add the power die to the roll. The target makes a contested Intelligence (Probe) check. If your check succeeds, the target is charmed by you if you used Impress, or frightened of you if you used Menace, until the end of your next turn."
+    },
+    {
+      "name": "Steady As She Goes",
+      "role": "Coordinator",
+      "kind": "Collaboration",
+      "summary": "Power Die Location: Comms As an action, you can expend one power die to strengthen your allies' defenses. Roll a power die. Until the end of your next turn, your ship and all allied ships within 500 feet of you when you use this action have a bonus to any saving throws they make equal to the amount rolled. 15 CHAPTER 2 | DEPLOYMENTS"
+    },
+    {
+      "name": "Watch Out",
+      "role": "Coordinator",
+      "kind": "Collaboration",
+      "summary": "Power Die Location: Comms When a friendly ship, including your own, who can see or hear you makes a saving throw, you can use your reaction and expend a power die, adding the number rolled to the result of the saving throw. You can use this collaboration before or after making the saving throw, but before any effects of the saving throw are determined."
+    },
+    {
+      "name": "Crippling Shot",
+      "role": "Gunner",
+      "kind": "Gambit",
+      "summary": "Power Die Location: Weapons When you hit a ship with a ship attack, you can expend one power die to cripple it. Add the power die to the attack's damage roll, and the target ship's flying speed is reduced by half until the end of their next turn."
+    },
+    {
+      "name": "Disabling Shot",
+      "role": "Gunner",
+      "kind": "Gambit",
+      "summary": "Power Die Location: Weapons When you make a ship attack roll against a ship, you can expend one power die to add it to the roll. On a hit, the ship has disadvantage on the next ability check or attack roll it makes before the end of your next turn."
+    },
+    {
+      "name": "Distracting Shot",
+      "role": "Gunner",
+      "kind": "Gambit",
+      "summary": "Power Die Location: Weapons When you hit a ship with a ship attack, you can expend one power die to give your allies an opening. You add the power die to the attack's damage roll, and the next attack roll against the target by someone other than you has advantage if the attack is made before the start of your next turn."
+    },
+    {
+      "name": "Explosive Shot",
+      "role": "Gunner",
+      "kind": "Gambit",
+      "summary": "Power Die Location: Weapons When you reduce a ship to 0 hit points, you can expend one power die and use a bonus action on your turn to make one additional ship attack against a different ship within range. If that attack hits, add the power die to the attack's damage roll."
+    },
+    {
+      "name": "Expose Weakness",
+      "role": "Gunner",
+      "kind": "Gambit",
+      "summary": "Power Die Location: Weapons When you hit a ship with a ship attack, you can expend a power die and deal additional damage equal to the number rolled. This damage cannot be reduced in any way."
+    },
+    {
+      "name": "Feinting Shot",
+      "role": "Gunner",
+      "kind": "Gambit",
+      "summary": "Power Die Location: Weapons You can expend one power die and use a bonus action on your turn to feint, choosing one ship within your primary weapon's normal range as your target. You have advantage on your next attack roll against that ship. If that attack hits, add the power die to the attack's damage roll."
+    },
+    {
+      "name": "Penetrating Shot",
+      "role": "Gunner",
+      "kind": "Gambit",
+      "summary": "Power Die Location: Weapons When you hit a ship with a ship attack, you can expend one power die to attempt to damage another ship with the same attack. Choose a second ship within 150 feet of and directly behind your initial target. If the original attack roll would hit the second ship, it takes damage equal to the number you roll on your power die. The damage is of the same type dealt by the original attack."
+    },
+    {
+      "name": "Precision Shot",
+      "role": "Gunner",
+      "kind": "Gambit",
+      "summary": "Power Die Location: Weapons When you make a ship attack roll against a ship, you can expend one power die to add it to the roll. If that attack hits, add the power die to the attack's damage roll. You can use this power before or after making the attack roll, but before any effects of the attack are applied."
+    },
+    {
+      "name": "Comms Boost",
+      "role": "Mechanic",
+      "kind": "Technique",
+      "summary": "As a bonus action, you can roll a tech die and add it to the next Charisma (Interfere) check your ship makes before the end of your next turn."
+    },
+    {
+      "name": "Engine Tuning",
+      "role": "Mechanic",
+      "kind": "Technique",
+      "summary": "As an action, you can roll your tech die. Take the result of the die and multiply it by 50. The flying speed of your ship increases by this amount until the end of your next turn."
+    },
+    {
+      "name": "Power Distribution",
+      "role": "Mechanic",
+      "kind": "Technique",
+      "summary": "As a bonus action, you can roll your tech die and move that number of power dice from their current location to another location."
+    },
+    {
+      "name": "Quiet Electronics",
+      "role": "Mechanic",
+      "kind": "Technique",
+      "summary": "As a bonus action, you can roll a tech die and add it to the next Dexterity (Stealth) check your ship makes before the end of your next turn."
+    },
+    {
+      "name": "Reactor Boost",
+      "role": "Mechanic",
+      "kind": "Technique",
+      "summary": "As an action, you can roll your tech die. Your reactor immediately produces that many power dice that must be stored immediately based on your ship's power coupling. For any power dice produced in excess of your ship's capacity to store, your ship takes that many hull points in damage. Additionally, your ship must succeed on a Constitution (Regulation) check (DC = 10 + the number rolled on your tech die) or take hull damage equal to one hull die + your ship's strength modifier."
+    },
+    {
+      "name": "Sensor Boost",
+      "role": "Mechanic",
+      "kind": "Technique",
+      "summary": "As a bonus action, you can roll a tech die and add it to the next Wisdom (Scan) or Intelligence (Probe) check your ship makes before the end of your next turn."
+    },
+    {
+      "name": "Shield Reinforcement",
+      "role": "Mechanic",
+      "kind": "Technique",
+      "summary": "As a bonus action, you can roll your tech die. Your shields immediately regenerate by the result of the die."
+    },
+    {
+      "name": "Weapon Overload",
+      "role": "Mechanic",
+      "kind": "Technique",
+      "summary": "As a bonus action, you can roll your tech die. The next time a ship weapon deals damage before the end of your next turn, it deals additional damage equal to the result of the die. The damage is of the same type dealt by the original attack."
+    },
+    {
+      "name": "Enhance Scopes",
+      "role": "Operator",
+      "kind": "Disruption",
+      "summary": "Power Die Location: Sensors As a bonus action, can expend one power die to increase the ranges of your ship's next primary or secondary weapon attack by 500 feet. If it hits, you add the power die to the attack's damage roll."
+    },
+    {
+      "name": "Disarming Shot",
+      "role": "Operator",
+      "kind": "Disruption",
+      "summary": "Power Die Location: Sensors As an action, you can expend one power die to attempt to disarm the target. You add the power die to your ship's next attack roll. On a hit, in addition to the normal damage taken, the target must make a Constitution saving throw. On a failed save, you disable a weapon of the target ship of your choice until the ship recharges."
+    },
+    {
+      "name": "Hacked Communications",
+      "role": "Operator",
+      "kind": "Disruption",
+      "summary": "Power Die Location: Comms As an action, you may expend a power die, and choose any number of ships that you can see within 600 feet of you. Each ship must succeed on a Wisdom saving throw or take ionic damage equal to the number rolled on the die + your ship's Charisma modifier (minimum of one). Additionally, on a failed save, the ship's communication devices are disabled until rebooted."
+    },
+    {
+      "name": "Reactor Vulnerability",
+      "role": "Operator",
+      "kind": "Disruption",
+      "summary": "Power Die Location: Comms When a friendly ship hits a ship with a weapon attack, you can expend a superiority die as a reaction to temporarily destabilize the ship's reactor. Add the number rolled to the damage of the weapon attack and the ship must succeed on a Constitution saving throw or be shocked until the end of its next turn."
+    },
+    {
+      "name": "Remote Sensors",
+      "role": "Operator",
+      "kind": "Disruption",
+      "summary": "Power Die Location: Sensors Whenever you make a Wisdom (Scan) or an Intelligence (Probe) check, you can employ the aid of remote sensors by expending a power die, adding the number rolled to the check. You can use this maneuver before or after making the ability check, but before the results of the ability check are determined."
+    },
+    {
+      "name": "Sensor Blast",
+      "role": "Operator",
+      "kind": "Disruption",
+      "summary": "Power Die Location: Comms When a friendly ship hits a target with a weapon attack, you can expend one power die as a reaction to attempt to saturate the target's sensors. You add the power die to the attack's damage roll, and the target must make a Wisdom saving throw. On a failed save, the target has disadvantage on all attack rolls against targets other than your ship until the end of your next turn."
+    },
+    {
+      "name": "Systems Block",
+      "role": "Operator",
+      "kind": "Disruption",
+      "summary": "Power Die Location: Comms When a friendly ship makes an attack roll, you can use your reaction and expend a power die and add it to the attack roll. On a hit, the target's next attack has disadvantage and it cannot regain shield points until the start of your next turn."
+    },
+    {
+      "name": "Targeted Strike",
+      "role": "Operator",
+      "kind": "Disruption",
+      "summary": "Power Die Location: Sensors When a friendly ship makes an attack against a target, you can use your reaction to expend a power die. You add the power die to the attack roll, and the damage roll if it hits. You can use this maneuver before or after the attack roll, but before the GM determines whether or not the attack hits."
+    },
+    {
+      "name": "Attack Pattern Delta",
+      "role": "Pilot",
+      "kind": "Tactic",
+      "summary": "Power Die Location: Engines When your ship makes a ship attack while there is a friendly ship within 100 feet of you, you can expend a power die to grant advantage to the roll. If the attack hits, add the result of the die to the attack's damage roll."
+    },
+    {
+      "name": "Break The Lock",
+      "role": "Pilot",
+      "kind": "Tactic",
+      "summary": "Power Die Location: Engines When the ship fails a Strength, Dexterity, or Constitution saving throw, as a reaction, you can expend a power die to attempt to recover. Roll the die and add the result to the saving throw."
+    },
+    {
+      "name": "Defense Screen",
+      "role": "Pilot",
+      "kind": "Tactic",
+      "summary": "Power Die Location: Engines As a bonus action, you can expend a power die and take a defensive formation as long as there is a friendly ship within 100 feet of you. When you do so, your AC increases by the amount rolled on the die until the start of your next turn."
+    },
+    {
+      "name": "Koiogran Turn",
+      "role": "Pilot",
+      "kind": "Tactic",
+      "summary": "Power Die Location: Engines When you are the target of an attack roll, you can expend a power die and attempt to maneuver out of the line offire. Roll the die, take the result, and multiply it by 50. You immediately move that many feet in a direction of your choice. The orientation of your ship does not change."
+    },
+    {
+      "name": "Skim The Surface",
+      "role": "Pilot",
+      "kind": "Tactic",
+      "summary": "Power Die Location: Engines As a bonus action, you can expend a power die and attempt tofly through the space of a hostile ship. Roll the die, take the result, and multiply it by 50. Your ship's flying speed increases by that amount until the end of your turn. Additionally, moving through a hostile ship's space does not count as hostile terrain this turn."
+    },
+    {
+      "name": "Snap Roll",
+      "role": "Pilot",
+      "kind": "Tactic",
+      "summary": "Power Die Location: Engines When you are hit by a ship attack, you can expend a power die and attempt to roll to mitigate the damage. When you do so, the damage you take from the attack is reduced by the amount rolled on the die."
+    },
+    {
+      "name": "Starship Charge",
+      "role": "Pilot",
+      "kind": "Tactic",
+      "summary": "Power Die Location: Engines When you take the Ram action, you can expend a power die to increase the damage. On a failed save, the target ship takes additional kinetic damage equal to the amount rolled on the die + your ship's Strength modifier. Your ship has resistance to the additional damage dealt by this tactic."
+    },
+    {
+      "name": "Target Acquired",
+      "role": "Pilot",
+      "kind": "Tactic",
+      "summary": "Power Die Location: Engines As a bonus action, you can expend a power die and hone in on a target you can see. The next attack roll made by your ship has advantage, and if the attack hits, add the result of the die to the attack's damage roll."
+    },
+    {
+      "name": "Angle Deflector Shields",
+      "role": "Technician",
+      "kind": "Stratagem",
+      "summary": "Power Die Location: Shields When you are hit by a ship attack, you can expend one power die as a reaction to redirect some of the impact. Reduce the damage absorbed by your shields by the amount rolled on the power die plus the ship's intelligence modifier."
+    },
+    {
+      "name": "Brace For Impact",
+      "role": "Technician",
+      "kind": "Stratagem",
+      "summary": "Power Die Location: Shields When you are reduced to zero shields, as a reaction, you can expend a power die to instead reduce your shields to one."
+    },
+    {
+      "name": "Bring 'Em Back Up!",
+      "role": "Technician",
+      "kind": "Stratagem",
+      "summary": "Power Die Location: Shields When you have no shields, as an action, you can expend one power die to use a shield die to bring your shields back online with a value equal to your ship's regeneration rate plus the amount rolled on the power die."
+    },
+    {
+      "name": "Close Blast Doors",
+      "role": "Technician",
+      "kind": "Stratagem",
+      "summary": "Power Die Location: Shields When you are hit by a ship attack, you can expend one power die as a reaction to mitigate some of the damage. Reduce the damage done to your hull by the amount rolled on the power die plus the ship's constitution modifier."
+    },
+    {
+      "name": "Countermeasures",
+      "role": "Technician",
+      "kind": "Stratagem",
+      "summary": "Power Die Location: Shields When you fail a Dexterity Saving throw forced by a Ship weapon, you can expend one power die as a reaction. Until the start of your next turn, your ship has a bonus to dexterity saving throws equal to the amount rolled on the power die. This includes the triggering save."
+    },
+    {
+      "name": "I Need More Power!",
+      "role": "Technician",
+      "kind": "Stratagem",
+      "summary": "Power Die Location: Shields When you use your action to regenerate your ship's shields, you can use a bonus action to expend a power die and add its result to the amount regenerated."
+    },
+    {
+      "name": "Intensify Shields",
+      "role": "Technician",
+      "kind": "Stratagem",
+      "summary": "Power Die Location: Shields When you are hit by a ship attack, you can expend one power die as a reaction. Until the start of your next turn, your ship has a bonus to AC equal to the amount rolled on the power die. This includes the triggering attack."
+    },
+    {
+      "name": "Powerful Patch",
+      "role": "Technician",
+      "kind": "Stratagem",
+      "summary": "Power Die Location: Shields As an action, you can expend one power die to use a hull dice and recover Hull Points. You gain additional Hull Points equal to the amount rolled on the power die."
+    }
+  ],
+  "ventures": [
+    {
+      "name": "Analytical Coordinator",
+      "summary": "When an ally makes an ability check or attack roll affected by your Direct action, and they are also the target of your Critical Analysis class feature, they can also roll a d6 and add it to the ability check or attack roll.",
+      "prerequisite": "at least 1 level in scholar"
+    },
+    {
+      "name": "Calculating Gunner",
+      "summary": "When you make an attack roll with a secondary ship weapon, you can use your Intelligence modifier, instead of the ship's Intelligence modifier, for the attack rolls."
+    },
+    {
+      "name": "Combustive Salvo",
+      "summary": "rank in gunner Once per turn, when you hit a target with a ship attack from a primary or secondary weapon, you may use a reaction to spend one tech point to cause the target to takefire damage equal to your techcasting ability modifier at the start of your next turn.",
+      "prerequisite": "The ability to cast tech powers, at least 1"
+    },
+    {
+      "name": "Counterslicer",
+      "summary": "When you are the target of the Interfere action and are forced to make a Wisdom (Scan) check, if you succeed on the contest, you have advantage on the next Charisma (Interfere) check you make before the end of your next turn."
+    },
+    {
+      "name": "Cunning Operator",
+      "summary": "When you take the Interfere action and fail the contest, you can use your bonus action to repeat the check against the same target."
+    },
+    {
+      "name": "Diamond Deployment",
+      "summary": "While deployed, when your ship fails a saving throw, you can spend 1 focus point to reroll the die.",
+      "prerequisite": "at least 14 levels in monk"
+    },
+    {
+      "name": "Dogfighter Superiority",
+      "summary": "When you expend a die granted by your Deployment, roll the die as normal, but you can instead subtract it from your pool of superiority dice.",
+      "prerequisite": "at least 2 levels in fighter"
+    },
+    {
+      "name": "Dual Roles",
+      "summary": "When you take Dual Role, choose a secondary deployment. When you advance a rank in your primary deployment, you may select a maneuver from your secondary deployment instead of your primary deployment."
+    },
+    {
+      "name": "Experienced Slicer",
+      "summary": "_Prerequisite: at least 1 rank in operator* When setting your Operator's Disruptions save DC and whenever a Disruption uses your ship's Charisma modifier, you may add half your Intelligence modifier."
+    },
+    {
+      "name": "Explosive Gambits",
+      "summary": "Once per turn, when you roll the maximum on a gambit die, you can roll an additional die and add it to the roll.",
+      "prerequisite": "at least 3 ranks in gunner"
+    },
+    {
+      "name": "Flurry Of Fire",
+      "summary": "Immediately after you take the Fire action you can spend 1 focus point to make an additional attack as a bonus action. This additional attack must be made with a primary weapon.",
+      "prerequisite": "at least 2 levels in monk"
+    },
+    {
+      "name": "Force-Empowered Accuracy",
+      "summary": "Once per turn, when you miss with a ship attack, or when a target succeeds on the saving throw against a ship weapon, you can spend 1 force point to reroll the die. You must use the new roll.",
+      "prerequisite": "at least 2 levels in consular"
+    },
+    {
+      "name": "Force-Empowered Blasting",
+      "summary": "Once per turn, when you deal damage with a ship weapon, you can spend 1 force point to deal an additional 1d8 damage to the target. The damage is the same type as the weapon's damage.",
+      "prerequisite": "at least 2 levels in guardian"
+    },
+    {
+      "name": "Force-Empowered Shooting",
+      "summary": "When you take the Fire action, you can spend 1 force point and use your bonus action to make an additional attack. This additional attack must be made with a primary weapon.",
+      "prerequisite": "at least 2 levels in sentinel"
+    },
+    {
+      "name": "Force Piloting",
+      "summary": "When you make a Dexterity (Manuever) check while aboard your ship, you may add half (round up) your Wisdom or Charisma modifier (your choice), to your result. Additionally, you can add half (round up) your Wisdom or Charisma modifier (your choice) to your ship's AC while deployed as the pilot.",
+      "prerequisite": "The ability to cast force powers"
+    },
+    {
+      "name": "Furious Gunner",
+      "summary": "While raging andfiring a primary wapon, you can take a penalty to your attack roll up to your rage damage bonus, adding twice the amount to the damage roll on a hit.",
+      "prerequisite": "at least 1 level in berserker"
+    },
+    {
+      "name": "Greater Spacecasting",
+      "summary": "When casting a force or tech power while aboard your ship and in space, the power's range is instead multiplied by 100. You cannot target a hostile creature with a power unless you are aware of their presence and location. Additionally, when casting a force or tech power while aboard your ship and in space that affects an area, the area's dimensions are instead multiplied by 10. Lastly, when casting a force or tech power while aboard your ship and in space, you instead divide by 5 when scaling damage against Tiny ships.",
+      "prerequisite": "Improved Spacecasting venture"
+    },
+    {
+      "name": "Gunner Adept",
+      "summary": "You have gunner training that allows you to perform special combat gambits. You learn two gambits of your choice from among those available to the gunner deployment.",
+      "prerequisite": "2nd rank"
+    },
+    {
+      "name": "Gunning Master",
+      "summary": "You master a particular style of gunning. Choose one of the gunning mastery options options, detailed later in this chapter. You can't take a gunning mastery option more than once, even if you later get to choose again. You can select this venture multiple times.",
+      "prerequisite": "5th rank"
+    },
+    {
+      "name": "Gunning Stylist",
+      "summary": "You adopt a particular style of gunning as your specialty. Choose one of the gunning style options options, detailed later in this chapter. You can't take a gunning style option more than once, even if you later get to choose again. You can select this venture multiple times.",
+      "prerequisite": "3rd rank"
+    },
+    {
+      "name": "Hot Wire",
+      "summary": "When you would make a Constitution (Patch) check while aboard your ship, you can instead make an Intelligence (Mechanic's Kit) check. 93 CHAPTER 6 | CUSTOMIZATION OPTIONS"
+    },
+    {
+      "name": "Improved Spacecasting",
+      "summary": "When casting a force or tech power while aboard your ship and in space, the power's range is instead multiplied by 10. You can not target a hostile creature with a power unless you are aware of their presence and location. Additionally, when casting a force or tech power while aboard your ship and in space that affects an area, the area's dimensions are multiplied by 2.",
+      "prerequisite": "Spacecasting venture"
+    },
+    {
+      "name": "Indomitable Starship",
+      "summary": "While deployed, when your ship fails a saving throw, you can use your Indomitable class feature to reroll the die.",
+      "prerequisite": "at least 9 levels in fighter"
+    },
+    {
+      "name": "Infuse Ship Weapon",
+      "summary": "Ship weapons become valid targets for your Infuse Item class feature.",
+      "prerequisite": "at least 2 levels in engineer"
+    },
+    {
+      "name": "Intuitive Gunner",
+      "summary": "When you determine the save DC for a tertiary ship weapon while on a Medium or smaller ship, you can add half your Wisdom or Charisma modifier (your choice) to the save DC.",
+      "prerequisite": "The ability to cast force powers"
+    },
+    {
+      "name": "Jack Of All Roles",
+      "summary": "Over a long rest you may switch out a number of maneuvers you know up to your intelligence modifier (minimum of 1) for an equal number of maneuvers from other deployments.",
+      "prerequisite": "5th rank, Multi-Roles venture"
+    },
+    {
+      "name": "Keen Eye",
+      "summary": "When you take the Search action and succeed on a Wisdom (Scan) or Intelligence (Probe) check aided by your ship's scanners, you can learn certain information about a target if you are aware of them. The GM tells you if the ship is your ship's equal, superior, or inferior in regard to one of the following characteristics of your choice: Any one Ability Score Armor Class Current total hull and shield points Current Shield die type and number, and shield regeneration rate Total ship tiers (if any) Total deployment ranks (if any) Once you'five targeted a ship with this feature, you can't target it again until you complete a long rest.",
+      "prerequisite": "4th rank"
+    },
+    {
+      "name": "Legendary Multitasking",
+      "summary": "_Prerequisite: 5th rank, _ Split Focused venture When operating a ship, you gain a second action you can take with the ship."
+    },
+    {
+      "name": "Legendary Spacecasting",
+      "summary": "When casting a force or tech power while aboard your ship and in space that affects an area, the area's dimensions are instead multiplied by 1,000. Additionally, when casting a force or tech power while aboard your ship and in space, you ignore the damage scaling against Medium and smaller ships.",
+      "prerequisite": "Master Spacecasting venture"
+    },
+    {
+      "name": "Master Spacecasting",
+      "summary": "When casting a force or tech power while aboard your ship and in space, the power's range is instead multiplied by 1,000. You can not target a hostile creature with a power unless you are aware of their presence and location. Additionally, when casting a force or tech power while aboard your ship and in space that affects an area, the area's dimensions are instead multiplied by 100. Lastly, when casting a force or tech power while aboard your ship and in space, you instead divide by 2 when scaling damage against Small and smaller ships.",
+      "prerequisite": "Greater Spacecasting venture"
+    },
+    {
+      "name": "Multi-Roles",
+      "summary": "_Prerequisite: _ Dual Roles venture When you advance a rank in your primary deployment, you may select a maneuver from any deployment instead of your primary deployment."
+    },
+    {
+      "name": "Multitasker",
+      "summary": "When operating a ship, you gain a second reaction you can take with the ship."
+    },
+    {
+      "name": "Natural Slicer",
+      "summary": "Whenever you make a Charisma (Interfere) check, you may instead make an Intelligence (Slicer Tools) check."
+    },
+    {
+      "name": "Perceptive Techie",
+      "summary": "When you make a Wisdom (Scan) or Intelligence (Probe) check while aboard your ship, you may use your Wisdom modifier instead of your ship's Ability modifier."
+    },
+    {
+      "name": "Persistent Interference",
+      "summary": "When you take the Interfere action and succeed on the contest, the target has disadvantage on the next Charisma (Interfere) check before the end of your next turn.",
+      "prerequisite": "at least 3 ranks in operator"
+    },
+    {
+      "name": "Pilot Adept",
+      "summary": "You have pilot training that allows you to perform special combat tactics. You learn two tactics of your choice from among those available to the pilot deployment.",
+      "prerequisite": "2nd rank"
+    },
+    {
+      "name": "Pilot In Training",
+      "summary": "When you make a Dexterity (Maneuver) check while deployed as a pilot, you can add your proficiency bonus to checks you make if you do not already do so."
+    },
+    {
+      "name": "Precision Gunner",
+      "summary": "When you make an attack roll with a primary ship weapon while on a Medium or smaller ship, you can use your Dexterity modifier, instead of the ship's Intelligence modifier, for the attack rolls."
+    },
+    {
+      "name": "Reckless Ramming",
+      "summary": "When you take the Ram action, you can throw aside all concern for defense to attack with erce desperation. The target has disadvantage on the Dexterity (Maneuver) check, and you deal additional damage equal to your rage damage bonus. Thefirst attack roll made against your ship before the start of your next turn has advantage.",
+      "prerequisite": "at least 2 levels in berserker"
+    },
+    {
+      "name": "Recurrent Repairs",
+      "summary": "When you succeed on a Constitution (Patch) check as a part of a Patch action you take, you have advantage on the next Constitution (Patch) check you take as a part of the Patch action you take before the end of your next turn.",
+      "prerequisite": "at least 3 ranks in mechanic"
+    },
+    {
+      "name": "Resourceful Display",
+      "summary": "Once per round, when you, or an ally with your Inspiring Display die, roll an Inspiring Display, they can roll the die twice and take either result.",
+      "prerequisite": "at least 1 rank in coordinator"
+    },
+    {
+      "name": "Resourceful Gambits",
+      "summary": "Once per round, when you roll a power die used for a gunner's gambit, you can roll the die twice and take either result.",
+      "prerequisite": "at least 1 rank in gunner"
+    },
+    {
+      "name": "Resourceful Boost",
+      "summary": "Once per round, when you use your System Boost feature, you can roll the tech die twice and take either result.",
+      "prerequisite": "at least 1 rank in mechanic"
+    },
+    {
+      "name": "Resourceful Disruption",
+      "summary": "Once per round, when you roll a power die as part of an operator's disruption, you can roll the die twice and take either result.",
+      "prerequisite": "at least 1 rank in operator"
+    },
+    {
+      "name": "Resourceful Tactics",
+      "summary": "Once per round, when you roll a power die as part of a pilot's tactic, you can roll the die twice and take either result.",
+      "prerequisite": "at least 1 rank in pilot"
+    },
+    {
+      "name": "Resourceful Technician",
+      "summary": "Once per round, when you roll a power die as part of a technician's stratagem, you can roll the die twice and take either result.",
+      "prerequisite": "at least 1 rank in technician"
+    },
+    {
+      "name": "Rime Salvo",
+      "summary": "rank in gunner Once per turn, when you hit a target with a ship attack from a primary or secondary weapon, you may use a reaction to spend one tech point to make the target gain 1 slowed level until the end of its turn as the hull is coated in frigid carbonite.",
+      "prerequisite": "The ability to cast tech powers, at least 1"
+    },
+    {
+      "name": "Scanner Specialist",
+      "summary": "When you take the Search action, you have advantage on Wisdom (Scan) and Intelligence (Probe) checks that rely on the scanner."
+    },
+    {
+      "name": "Shrewd Interrogator",
+      "summary": "When you make a Wisdom (Insight) or Charisma (Deception) check while aboard your ship, you may use your Intelligence modifier instead of your Wisdom or Charisma modifier."
+    },
+    {
+      "name": "Slippery Pilot",
+      "summary": "Your quick thinking and agility allow you to act and move your ship quickly. You can take a bonus action on each of your turns in combat. This action can be used only to take the Dash, Disengage, or Hide action.",
+      "prerequisite": "at least 2 levels in operative"
+    },
+    {
+      "name": "Sneak Firing",
+      "summary": "Once per turn, you can deal an extra 1d6 damage to one ship you hit with a ship attack if you have advantage on the attack roll. You can select this venture multiple times.",
+      "prerequisite": "at least 1 level in operative"
+    },
+    {
+      "name": "Spacecasting",
+      "summary": "When casting a force or tech power while aboard your ship and in space, the power's range is multiplied by 2. You can not target a hostile creature with a power unless you are aware of their presence and location.",
+      "prerequisite": "The ability to cast force or tech powers"
+    },
+    {
+      "name": "Space Explorer",
+      "summary": "While deployed, parts of your Skilled Explorer class feature extend to your ship: Your ship is not slowed by difficult terrain. Your ship can't get lost by unenhanced means. Your ship can move stealthily at a normal pace.",
+      "prerequisite": "at least 1 level in scout"
+    },
+    {
+      "name": "Split Focused",
+      "summary": "When operating a ship, you gain a second bonus action you can take with the ship.",
+      "prerequisite": "Multitasker venture"
+    },
+    {
+      "name": "Storming Gunner",
+      "summary": "You can use your immense strength to steady primary weapons with the burst, rapid, or saturate features. When you make an attack roll with a primary ship weapon having at least one of these features while on a Medium or smaller ship, you can use your Strength modifier, instead of the ship's Intelligence modifier, for the attack rolls or setting the DC for the targets' saves. 95 CHAPTER 6 | CUSTOMIZATION OPTIONS"
+    },
+    {
+      "name": "Strong Alone, Stronger Together",
+      "summary": "When you take the Direct action, you have advantage on the next ability check or saving throw you make before the start of your next turn.",
+      "prerequisite": "at least 3 ranks in coordinator"
+    },
+    {
+      "name": "Tactical Superiority",
+      "summary": "When you expend a power die, roll the die as normal, but you can instead subtract it from your pool of superiority dice.",
+      "prerequisite": "at least 2 levels in scholar"
+    },
+    {
+      "name": "Targeting Salvo",
+      "summary": "rank in gunner Once per turn, when you hit a target with a ship attack from a primary or secondary weapon, you may use a reaction to spend one tech point to mark the target only visible to you. The next attack roll you make against the ship before the end of your next turn can't suffer from disadvantage.",
+      "prerequisite": "The ability to cast tech powers, at least 1"
+    },
+    {
+      "name": "Thread The Needle",
+      "summary": "When you take the Evade action, you can gain the benefits of Evade against only a single target in order to avoid the penalty of disadvantage on any skill check or attack roll made by your ship or anyone on it.",
+      "prerequisite": "at least 3 ranks in pilot"
+    },
+    {
+      "name": "Weapon Enhancement",
+      "summary": "An unenhanced ship weapon on your ship becomes an enhanced weapon. Choose one of these damage types: acid, cold, energy, re, ion, kinetic, or lightning. For the duration, an unenhanced ship weapon you touch has a +1 to attack rolls and deals an extra 1d4 damage of the chosen type.",
+      "prerequisite": "The ability to cast 3rd level tech powers"
+    },
+    {
+      "name": "Weapon Overheat",
+      "summary": "As a bonus action, you may spend three tech points to empower a ship weapon on your ship. For the duration, you can cool the weapon once per turn without using an action, and as a bonus action on each of your turns you can make one attack with the weapon.",
+      "prerequisite": "The ability to cast 2nd level tech powers"
+    }
+  ],
+  "gunningStyles": [
+    {
+      "name": "Cannoneer",
+      "summary": "You are skilled with laser cannons. While you arefiring a primary weapon, you gain a +2 bonus to damage rolls and save DCs."
+    },
+    {
+      "name": "Heavy Gunner",
+      "summary": "You are skilled with railguns and turbolasers. While you arefiring a secondary weapon, you gain a +2 bonus to attack rolls and save DCs."
+    },
+    {
+      "name": "Payload Delivery",
+      "summary": "You are skilled with mines, missiles, rockets, and other explosive weapons. When you roll a 1 or 2 on a damage die for a tertiary or quaternary weapon, you can reroll the die and must use the new roll, even if the new roll is a 1 or a 2."
+    }
+  ],
+  "gunningMasteries": [
+    {
+      "name": "Cannon Mastery",
+      "summary": "You are the master of laser cannons. While you arefiring a primary weapon, when you take the Attack action, you can choose tofire rapidly at the expense of accuracy. Your attacks are made without the aid of your proficiency bonus, but you use your bonus action to make an additional attack, also without your proficiency bonus."
+    },
+    {
+      "name": "Heavy Gun Mastery",
+      "summary": "You are the master of railguns and turbolasers. While you arefiring a secondary weapon, before you make an attack, you can choose to double your proficiency bonus. If the attack hits, you reduce the damage dealt by an amount equal to your proficiency bonus."
+    },
+    {
+      "name": "Payload Mastery",
+      "summary": "You are the master of missiles, rockets, and other shipboard explosive weapons. While you arefiring a tertiary or quaternary weapon, you can choose to reduce the DC by an amount equal to your proficiency bonus. If you do, and the target fails the saving throw, they take additional damage equal to twice your proficiency bonus."
+    }
+  ],
+  "reactorsAndCouplings": [
+    {
+      "name": "Fuel Cell Reactor",
+      "kind": "Reactor",
+      "cost": "4,500 cr",
+      "fuelMod": "×1 (Standard)",
+      "recovery": "1 die/turn",
+      "central": "—",
+      "system": "—",
+      "summary": "Most common and balanced starship reactor on the market."
+    },
+    {
+      "name": "Ionization Reactor",
+      "kind": "Reactor",
+      "cost": "5,100 cr",
+      "fuelMod": "×2/3",
+      "recovery": "1d2-1 dice/turn",
+      "central": "—",
+      "system": "—",
+      "summary": "Highly fuel-efficient reactor trading power output for superior fuel economy."
+    },
+    {
+      "name": "Power Core Reactor",
+      "kind": "Reactor",
+      "cost": "5,750 cr",
+      "fuelMod": "×3/2",
+      "recovery": "1d2 dice/turn",
+      "central": "—",
+      "system": "—",
+      "summary": "High-output military power core with variable surge capacity; consumes more fuel."
+    },
+    {
+      "name": "Direct Power Coupling",
+      "kind": "Power Coupling",
+      "cost": "4,100 cr",
+      "fuelMod": "—",
+      "recovery": "—",
+      "central": "4",
+      "system": "—",
+      "summary": "Routes maximum power dice into central shared storage for flexible crew allocation."
+    },
+    {
+      "name": "Distributed Power Coupling",
+      "kind": "Power Coupling",
+      "cost": "5,100 cr",
+      "fuelMod": "—",
+      "recovery": "—",
+      "central": "—",
+      "system": "2 per system",
+      "summary": "Sacrifices central flexibility to allocate dedicated backup power dice to each system."
+    },
+    {
+      "name": "Hub & Spoke Power Coupling",
+      "kind": "Power Coupling",
+      "cost": "5,600 cr",
+      "fuelMod": "—",
+      "recovery": "—",
+      "central": "2",
+      "system": "1 per system",
+      "summary": "Balanced hybrid coupling combining central storage flexibility with dedicated system reserves."
+    }
+  ],
+  "hyperdrives": [
+    {
+      "name": "Hyperdrive, class 0.5",
+      "classRating": 0.5,
+      "cost": "50,000 cr",
+      "summary": "Travel time multiplier ×0.5 (takes 1 minute to boot up; requires a vacant hyperdrive slot modification). Lower class = faster jump."
+    },
+    {
+      "name": "Hyperdrive, class 0.75",
+      "classRating": 0.75,
+      "cost": "25,000 cr",
+      "summary": "Travel time multiplier ×0.75 (takes 1 minute to boot up; requires a vacant hyperdrive slot modification). Lower class = faster jump."
+    },
+    {
+      "name": "Hyperdrive, class 1.0",
+      "classRating": 1.0,
+      "cost": "15,000 cr",
+      "summary": "Travel time multiplier ×1.0 (takes 1 minute to boot up; requires a vacant hyperdrive slot modification). Lower class = faster jump."
+    },
+    {
+      "name": "Hyperdrive, class 1.5",
+      "classRating": 1.5,
+      "cost": "12,500 cr",
+      "summary": "Travel time multiplier ×1.5 (takes 1 minute to boot up; requires a vacant hyperdrive slot modification). Lower class = faster jump."
+    },
+    {
+      "name": "Hyperdrive, class 2",
+      "classRating": 2.0,
+      "cost": "10,000 cr",
+      "summary": "Travel time multiplier ×2.0 (takes 1 minute to boot up; requires a vacant hyperdrive slot modification). Lower class = faster jump."
+    },
+    {
+      "name": "Hyperdrive, class 3",
+      "classRating": 3.0,
+      "cost": "7,500 cr",
+      "summary": "Travel time multiplier ×3.0 (takes 1 minute to boot up; requires a vacant hyperdrive slot modification). Lower class = faster jump."
+    },
+    {
+      "name": "Hyperdrive, class 4",
+      "classRating": 4.0,
+      "cost": "5,000 cr",
+      "summary": "Travel time multiplier ×4.0 (takes 1 minute to boot up; requires a vacant hyperdrive slot modification). Lower class = faster jump."
+    },
+    {
+      "name": "Hyperdrive, class 5",
+      "classRating": 5.0,
+      "cost": "2,500 cr",
+      "summary": "Travel time multiplier ×5.0 (takes 1 minute to boot up; requires a vacant hyperdrive slot modification). Lower class = faster jump."
+    },
+    {
+      "name": "Hyperdrive, class 8",
+      "classRating": 8.0,
+      "cost": "1,000 cr",
+      "summary": "Travel time multiplier ×8.0 (takes 1 minute to boot up; requires a vacant hyperdrive slot modification). Lower class = faster jump."
+    },
+    {
+      "name": "Hyperdrive, class 15",
+      "classRating": 15.0,
+      "cost": "500 cr",
+      "summary": "Travel time multiplier ×15.0 (takes 1 minute to boot up; requires a vacant hyperdrive slot modification). Lower class = faster jump."
+    }
+  ],
+  "ordnanceAmmo": [
+    {
+      "name": "Adv. Cluster Missile",
+      "tier": "Tertiary",
+      "launcher": "Cluster pod",
+      "cost": "200 cr",
+      "damage": "3d6 (6d6) kinetic",
+      "weight": "20 (40) lb",
+      "properties": "Range 600/2400, auto, burst 6, explosive, rapid 6",
+      "summary": "Tertiary ordnance fired from an (Assault) cluster pod. Values in parentheses apply to Huge and larger ships."
+    },
+    {
+      "name": "Adv. Homing Cluster Missile",
+      "tier": "Tertiary",
+      "launcher": "Cluster pod",
+      "cost": "250 cr",
+      "damage": "3d6 (6d6) kinetic",
+      "weight": "25 (50) lb",
+      "properties": "Range 600/2400, auto, burst 6, explosive, homing, rapid 6",
+      "summary": "Tertiary ordnance fired from an (Assault) cluster pod. Values in parentheses apply to Huge and larger ships."
+    },
+    {
+      "name": "Cluster Missile",
+      "tier": "Tertiary",
+      "launcher": "Cluster pod",
+      "cost": "100 cr",
+      "damage": "3d4 (6d4) kinetic",
+      "weight": "10 (20) lb",
+      "properties": "Range 600/2400, auto, burst 6, explosive, rapid 6",
+      "summary": "Tertiary ordnance fired from an (Assault) cluster pod. Values in parentheses apply to Huge and larger ships."
+    },
+    {
+      "name": "Homing Cluster Missile",
+      "tier": "Tertiary",
+      "launcher": "Cluster pod",
+      "cost": "150 cr",
+      "damage": "3d4 (6d4) kinetic",
+      "weight": "15 (30) lb",
+      "properties": "Range 600/2400, auto, burst 6, explosive, homing, rapid 6",
+      "summary": "Tertiary ordnance fired from an (Assault) cluster pod. Values in parentheses apply to Huge and larger ships."
+    },
+    {
+      "name": "Nano Cluster Rocket",
+      "tier": "Tertiary",
+      "launcher": "Cluster pod",
+      "cost": "100 cr",
+      "damage": "1d4 (2d4) kinetic",
+      "weight": "10 (20) lb",
+      "properties": "Range 800/3200, explosive, homing",
+      "summary": "Tertiary ordnance fired from an (Assault) cluster pod. Values in parentheses apply to Huge and larger ships."
+    },
+    {
+      "name": "Adv. Concussion Missile",
+      "tier": "Tertiary",
+      "launcher": "Missile launcher",
+      "cost": "1,250 cr",
+      "damage": "2d10 (4d10) energy",
+      "weight": "125 (250) lb",
+      "properties": "Range 800/3200, auto, burst 1, explosive, rapid 1",
+      "summary": "Tertiary ordnance fired from an (Assault) missile launcher. Values in parentheses apply to Huge and larger ships."
+    },
+    {
+      "name": "Concussion Missile",
+      "tier": "Tertiary",
+      "launcher": "Missile launcher",
+      "cost": "750 cr",
+      "damage": "2d8 (4d8) energy",
+      "weight": "75 (150) lb",
+      "properties": "Range 600/2400, auto, burst 1, explosive, rapid 1",
+      "summary": "Tertiary ordnance fired from an (Assault) missile launcher. Values in parentheses apply to Huge and larger ships."
+    },
+    {
+      "name": "Conner Net (Missile)",
+      "tier": "Tertiary",
+      "launcher": "Missile launcher",
+      "cost": "850 cr",
+      "damage": "Special",
+      "weight": "85 (170) lb",
+      "properties": "Range 600/2400, special",
+      "summary": "On a failed saving throw for a missile or upon detonation for a mine, a conner net deploys on the target, which must make a Constitution saving throw (DC 15). On a failed save, the ship is stunned for 1 minute. As an action on each of their turns, a crew member can have the ship repeat the saving throw, ending the effect on a success."
+    },
+    {
+      "name": "Discord Missile",
+      "tier": "Tertiary",
+      "launcher": "Missile launcher",
+      "cost": "850 cr",
+      "damage": "Special",
+      "weight": "85 (170) lb",
+      "properties": "Range 600/2400, special",
+      "summary": "On a failed saving throw, the missile deploys pistoeka sabotage or \"buzz\" droids on the target. At the end of each of the target ship's turns, the target ship gains one level of system damage. As an action on each of their turns, a crew member can have the ship attempt their choice of a dexterity or constitution saving throw (DC 15), ending the effect on a success."
+    },
+    {
+      "name": "Proton Rocket",
+      "tier": "Tertiary",
+      "launcher": "Missile launcher",
+      "cost": "950 cr",
+      "damage": "10d4 (20d4) kinetic",
+      "weight": "95 (190) lb",
+      "properties": "Range 200/800, explosive, vicious 1",
+      "summary": "Tertiary ordnance fired from an (Assault) missile launcher. Values in parentheses apply to Huge and larger ships."
+    },
+    {
+      "name": "Ion Pulse Missile",
+      "tier": "Tertiary",
+      "launcher": "Missile launcher",
+      "cost": "700 cr",
+      "damage": "2d10 (4d10) ion",
+      "weight": "70 (140) lb",
+      "properties": "Range 1000/4000, ionizing",
+      "summary": "Tertiary ordnance fired from an (Assault) missile launcher. Values in parentheses apply to Huge and larger ships."
+    },
+    {
+      "name": "Silent Thunder Missile",
+      "tier": "Tertiary",
+      "launcher": "Missile launcher",
+      "cost": "1,500 cr",
+      "damage": "4d10 (8d10) energy",
+      "weight": "150 (300) lb",
+      "properties": "Range 1200/4800, explosive",
+      "summary": "Tertiary ordnance fired from an (Assault) missile launcher. Values in parentheses apply to Huge and larger ships."
+    },
+    {
+      "name": "S-Thread Tracer",
+      "tier": "Tertiary",
+      "launcher": "Missile launcher",
+      "cost": "1,500 cr",
+      "damage": "Special",
+      "weight": "50 (100) lb",
+      "properties": "Range 1200/4800, special",
+      "summary": "On a failed saving throw, the missile latches an S- thread tracer onto the target. When making an Intelligence (Probe) check to detect the S-threaded ship's hyperspace travel, its angle of departure can be detected on a roll of 15 instead of 25."
+    },
+    {
+      "name": "Advanced Proton Torpedo",
+      "tier": "Tertiary",
+      "launcher": "Torpedo launcher",
+      "cost": "850 cr",
+      "damage": "2d12 (4d12) energy",
+      "weight": "85 (170) lb",
+      "properties": "Range 800/3200, explosive, keen 1",
+      "summary": "Tertiary ordnance fired from an (Assault) torpedo launcher. Values in parentheses apply to Huge and larger ships."
+    },
+    {
+      "name": "Flechette Torpedo",
+      "tier": "Tertiary",
+      "launcher": "Torpedo launcher",
+      "cost": "850 cr",
+      "damage": "Special",
+      "weight": "85 (170) lb",
+      "properties": "Range 600/2400, special",
+      "summary": "A Flechette torpedo detonates at a point within range, creating a 200 (400) foot cube of difficult terrain. Any ship entering or starting their turn in this area must succeed at a Dexterity saving throw (DC 15) or take 1d8 [2d8] kinetic damage."
+    },
+    {
+      "name": "Homing Torpedo",
+      "tier": "Tertiary",
+      "launcher": "Torpedo launcher",
+      "cost": "250 cr",
+      "damage": "1d12 (2d12) energy",
+      "weight": "25 (50) lb",
+      "properties": "Range 1200/4800, explosive, homing",
+      "summary": "Tertiary ordnance fired from an (Assault) torpedo launcher. Values in parentheses apply to Huge and larger ships."
+    },
+    {
+      "name": "Plasma Torpedo",
+      "tier": "Tertiary",
+      "launcher": "Torpedo launcher",
+      "cost": "700 cr",
+      "damage": "2d12 (4d12) ion",
+      "weight": "70 (140) lb",
+      "properties": "Range 1200/4800, vicious 1",
+      "summary": "Tertiary ordnance fired from an (Assault) torpedo launcher. Values in parentheses apply to Huge and larger ships."
+    },
+    {
+      "name": "Proton Torpedo",
+      "tier": "Tertiary",
+      "launcher": "Torpedo launcher",
+      "cost": "650 cr",
+      "damage": "2d10 (4d10) energy",
+      "weight": "65 (130) lb",
+      "properties": "Range 1200/4800, explosive, keen 1",
+      "summary": "Tertiary ordnance fired from an (Assault) torpedo launcher. Values in parentheses apply to Huge and larger ships."
+    },
+    {
+      "name": "Thermite Torpedo",
+      "tier": "Tertiary",
+      "launcher": "Torpedo launcher",
+      "cost": "700 cr",
+      "damage": "2d10 (4d10) fire",
+      "weight": "70 (140) lb",
+      "properties": "Range 1200/4800, melt, keen 1",
+      "summary": "Tertiary ordnance fired from an (Assault) torpedo launcher. Values in parentheses apply to Huge and larger ships."
+    },
+    {
+      "name": "Bomblets",
+      "tier": "Quaternary",
+      "launcher": "Bomb bay / Mine deployer",
+      "cost": "320 cr",
+      "damage": "See effect",
+      "weight": "16 (32) lb",
+      "properties": "AC 20, 1 HP, detonates on destroy",
+      "summary": "When a bomblet detonates, each ship within 50 [100] feet must make a Dexterity saving throw (DC 15). A ship takes 1d10 [2d10] energy damage on a failed save, or half as much on a successful one."
+    },
+    {
+      "name": "Conner Net (Mine)",
+      "tier": "Quaternary",
+      "launcher": "Bomb bay / Mine deployer",
+      "cost": "600 cr",
+      "damage": "See effect",
+      "weight": "30 (60) lb",
+      "properties": "AC 20, 1 HP, detonates on destroy",
+      "summary": "On a failed saving throw for a missile or upon detonation for a mine, a conner net deploys on the target, which must make a Constitution saving throw (DC 15). On a failed save, the ship is stunned for 1 minute. As an action on each of their turns, a crew member can have the ship repeat the saving throw, ending the effect on a success."
+    },
+    {
+      "name": "EMP Bomb",
+      "tier": "Quaternary",
+      "launcher": "Bomb bay / Mine deployer",
+      "cost": "900 cr",
+      "damage": "See effect",
+      "weight": "45 (90) lb",
+      "properties": "AC 20, 1 HP, detonates on destroy",
+      "summary": "When an EMP bomb detonates, each ship within 150 [300] feet must make a Constitution saving throw (DC 15). On a failed save, a ship is stunned for 1 minute. As an action on each of their turns, a crew member can have the ship repeat the saving throw, ending the effect on a success."
+    },
+    {
+      "name": "Glop Bomb",
+      "tier": "Quaternary",
+      "launcher": "Bomb bay / Mine deployer",
+      "cost": "600 cr",
+      "damage": "See effect",
+      "weight": "30 (60) lb",
+      "properties": "AC 20, 1 HP, detonates on destroy",
+      "summary": "When a glop bomb detonates, each ship within 50 [100] feet must make a Dexterity saving throw (DC 15). On a failed save, a ship is blinded for 1 minute. As an action on each of their turns, a crew member can have the ship repeat the saving throw, ending the effect on a success. Ships larger than you have advantage on their saving throw."
+    },
+    {
+      "name": "Gravity Bomb",
+      "tier": "Quaternary",
+      "launcher": "Bomb bay / Mine deployer",
+      "cost": "800 cr",
+      "damage": "See effect",
+      "weight": "40 (80) lb",
+      "properties": "AC 20, 1 HP, detonates on destroy",
+      "summary": "Rather than exploding on contact, gravity bombs detonate any time a ship comes within range of it. When a gravity bomb detonates, it attaches itself to the closest ship hull within 50 [100] feet, creating a mass shadow centered on the ship with a radius of 50 feet that lasts for 10 minutes. A ship can attempt to dislodge the gravity bomb at the beginning of each ship turn by making a Strength saving throw (DC 15). Any Large or smaller [Gargantuan or smaller] ships with an attached gravity bomb are unable to activate their hyperdrives."
+    },
+    {
+      "name": "Gravity Mine",
+      "tier": "Quaternary",
+      "launcher": "Bomb bay / Mine deployer",
+      "cost": "600 cr",
+      "damage": "See effect",
+      "weight": "30 (60) lb",
+      "properties": "AC 20, 1 HP, detonates on destroy",
+      "summary": "Rather than exploding on contact, gravity mines detonate any time a ship comes within range of it. When a gravity mine detonates, it creates a mass shadow centered on the point of detonation with a radius of 50 [100] feet that lasts for 10 minutes. Any ships touching this mass shadow are unable to activate their hyperdrives."
+    },
+    {
+      "name": "Proton Bomb",
+      "tier": "Quaternary",
+      "launcher": "Bomb bay / Mine deployer",
+      "cost": "650 cr",
+      "damage": "See effect",
+      "weight": "32 (65) lb",
+      "properties": "AC 20, 1 HP, detonates on destroy",
+      "summary": "When a proton bomb detonates, each ship within 100 [200] feet must make a Dexterity saving throw (DC 15). A ship takes 4d10 [8d10] energy damage on a failed save, or half as much on a successful one."
+    },
+    {
+      "name": "Proximity Mine",
+      "tier": "Quaternary",
+      "launcher": "Bomb bay / Mine deployer",
+      "cost": "650 cr",
+      "damage": "See effect",
+      "weight": "32 (65) lb",
+      "properties": "AC 20, 1 HP, detonates on destroy",
+      "summary": "Rather than exploding on contact, proximity mines detonate any time a ship comes within range of it. When a proximity mine detonates, each ship within 100 [200] feet must make a Dexterity saving throw (DC 15). A ship takes 2d10 [4d10] re damage on a failed save, or half as much on a successful one."
+    },
+    {
+      "name": "Pulse Bomb",
+      "tier": "Quaternary",
+      "launcher": "Bomb bay / Mine deployer",
+      "cost": "700 cr",
+      "damage": "See effect",
+      "weight": "35 (70) lb",
+      "properties": "AC 20, 1 HP, detonates on destroy",
+      "summary": "When a pulse bomb detonates, each ship within 200 [400] feet must make a Constitution saving throw (DC 15). A ship takes 2d10 [4d10] ion damage on a failed save, or half as much on a successful one. Additionally, on a failed save, it is ionized for 1 minute. As an action on each of their turns, a crew member can have the ship repeat the saving throw, ending the effect on a success. Ships larger than you have advantage on their saving throw."
+    },
+    {
+      "name": "Seismic Charge",
+      "tier": "Quaternary",
+      "launcher": "Bomb bay / Mine deployer",
+      "cost": "600 cr",
+      "damage": "See effect",
+      "weight": "30 (60) lb",
+      "properties": "AC 20, 1 HP, detonates on destroy",
+      "summary": "When a seismic charge detonates, each ship within 150 [300] feet must make a Dexterity saving throw (DC 15). A ship takes 1d10 [2d10] kinetic damage on a failed save, or half as much on a successful one."
+    }
+  ],
+  "weaponProperties": [
+    {
+      "name": "Ammunition",
+      "rule": "You can use a weapon that has the ammunition property to make a ranged attack only if you have ammunition tofire from the weapon. Each time you attack with the weapon, you expend one piece of ammunition. Weapons with the ammunition property come with a range in parentheses after the property. The range property varies based on the weapon type."
+    },
+    {
+      "name": "Auto",
+      "rule": "Automatic weapons onlyfire in burst or rapid mode."
+    },
+    {
+      "name": "Burst",
+      "rule": "A weapon that has the burst property can spray a 150- foot-cube area within range with shots. Each ship in the area must make a Dexterity saving throw (DC = 8 + your bonus to ranged ship attacks). On a failure, the ship takes the weapon's normal damage. The ship takes no damage on a success. This produces an amount of heat or consumes an amount of ammunition as indicated by the burst number. If the ranged ship attack would have disadvantage, affected targets instead have advantage."
+    },
+    {
+      "name": "Constitution",
+      "rule": "A weapon with this special property requires more hull structure to securely hold and use and more cooling capacity to safely operate. Whilefiring it, you have disadvantage on attack rolls unless you meet the Constitution requirement."
+    },
+    {
+      "name": "Dire",
+      "rule": "Before you make an attack with a weapon with the dire property, you can choose to suffer a penalty to the attack roll up to the dire number. If you do so and you hit with it, you gain the same bonus to the damage roll."
+    },
+    {
+      "name": "Explosive",
+      "rule": "When a ship is dealt damage by a weapon with the explosive property, creatures inside are forced to make a Constitution saving throw to maintain concentration. The DC for the check equals 10 or half the damage taken by the ship, whichever number is higher."
+    },
+    {
+      "name": "Heavy",
+      "rule": "When you hit with an attack roll with this weapon, you deal additional damage equal to half your Strength modifier (rounded up, minimum of +1). Heavy is incompatible with saturate."
+    },
+    {
+      "name": "Hidden",
+      "rule": "You have advantage on Charisma (Swindle) checks made to conceal a hidden weapon."
+    },
+    {
+      "name": "Homing",
+      "rule": "A weapon with the homing property gives disadvantage on saving throws made within normal range. Targets are not granted advantage on their saving throws for being at long range. 83 CHAPTER 5 | EQUIPMENT"
+    },
+    {
+      "name": "Ionizing",
+      "rule": "On a hit, the target must succeed on a DC 13 Constitution saving throw or it is ionized for 1 minute. As an action by a crew member on their turn, the ship can repeat the saving throw, ending the effect early on a success. Ships larger than you have advantage on the saving throw."
+    },
+    {
+      "name": "Keen",
+      "rule": "When you make a weapon attack with a weapon with the keen property, the critical hit range increases by an amount equal to the keen number."
+    },
+    {
+      "name": "Melt",
+      "rule": "You may choose to forgo your proficiency bonus to your attack roll or suffer a penalty to the saving throw DC of the weapon equal to your proficiency bonus. If you do so, on a hit, you may add your proficiency bonus to the damage result."
+    },
+    {
+      "name": "Overheat",
+      "rule": "A limited number of shots can be made with a weapon that has the overheat property. A character must then cool the weapon using an action or a bonus action (the character's choice). A weapon will naturally cool over a period of ten minutes of non-use."
+    },
+    {
+      "name": "Piercing",
+      "rule": "Before you make a weapon attack with a weapon with the piercing property, you can choose to suffer a penalty to the attack roll up to the piercing number. If you do so, you gain the same bonus to the next attack roll you make against the same target before the start of your next turn."
+    },
+    {
+      "name": "Power",
+      "rule": "You can use a weapon that has this property to make a ranged attack without the use of ammunition. The weapon draws directly from the ship's power source. Weapons with the power property come with a range in parentheses after the property. The range lists two numbers. The effect of these two numbers varies based on the weapon type."
+    },
+    {
+      "name": "Rapid",
+      "rule": "A weapon that has the rapid property can unload on a single target. The target must make a Dexterity saving throw (DC = 8 + your bonus to ranged ship attacks). On a failed save, the target takes normal weapon damage, plus an additional amount equal to the weapon's damage dice. On a success, the target takes no damage. This produces an amount of heat or consumes an amount of ammunition as indicated by the rapid number. If the ranged ship attack would have disadvantage, the target instead has advantage."
+    },
+    {
+      "name": "Reload",
+      "rule": "A limited number of shots can be made with a weapon that has the reload property. A crew member must then reload it. Reloading a weapon takes 1 minute per ammunition"
+    },
+    {
+      "name": "Saturate",
+      "rule": "When making an attack with a weapon with saturate, you use your choice of your Strength or Wisdom modifier for the attack roll. Saturate is incompatible with heavy."
+    },
+    {
+      "name": "Special",
+      "rule": "A weapon with the special property has unusual rules governing its use, explained in the weapon's description (see \"Special Weapons\" later in this section)."
+    },
+    {
+      "name": "Vicious",
+      "rule": "Whenever you deal damage with a weapon with the vicious property and roll the maximum on a weapon damage die, you gain a bonus to damage equal to the vicious number."
+    },
+    {
+      "name": "Zone",
+      "rule": "Weapons with the zone property are activated with an action and persist until deactivated (no action required). The weapon creates a zone of difficult terrain within normal range, grants the ship advantage on dexterity saving throws against ammunition launched within thefiring arc of the weapon and outside of normal range."
+    }
+  ],
+  "conditions": [
+    {
+      "name": "Blinded",
+      "summary": "A blinded ship can't see and automatically fails any ability check that relies on sight or the ship's sensors. Attack rolls against the ship have advantage, and the ship's attack rolls have disadvantage."
+    },
+    {
+      "name": "Disabled",
+      "summary": "A disabled ship can't communicate with external sources more than 1,000 feet away. A disabled ship can't take actions or reactions. A disabled ship has 4 slowed levels."
+    },
+    {
+      "name": "Ionized",
+      "summary": "An ionized starship has disadvantage on attack rolls and ability checks."
+    },
+    {
+      "name": "Invisible",
+      "summary": "An invisible starship is impossible to see without the aid of powers or a special sense. For the purpose of hiding, the starship is heavily obscured. The starship's location can be detected by any noise it makes or any tracks it leaves. Attack rolls against the creature have disadvantage, and the creature's attack rolls have advantage."
+    },
+    {
+      "name": "Shocked",
+      "summary": "A shocked starship can't take reactions. On its turn, a shocked starship can take either an action or a bonus action, but not both."
+    },
+    {
+      "name": "Stalled",
+      "summary": "A stalled ship is disabled (see the condition). Any active features controlled by the ship, such as a Tractor Beam or Gravity Well Projector, automatically end. The ship automatically fails Strength and Dexterity saving throws. Attack rolls against the ship have advantage. 119 APPENDIX A | CONDITIONS"
+    },
+    {
+      "name": "Slowed",
+      "summary": "Some abilities, effects, and hazards can lead to a special condition called slowed. Slowed is measured in four levels. An effect can give a ship one or more levels of slowed, as specified in the effect's description. Slowed Level Level effect 1 Speed reduced by 150 feet 2 Speed reduced by 250 feet 3 Speed reduced by 300 feet Speed reduced to 0, and can't benefit from any bonus 4 to speed If an already slowed ship suffers another effect that causes it to be slowed, its current slowed level increases by the amount specified in the effect's description. An effect that removes slowed reduces its level as specified in the effect's description, with all slowed effects ending if a ship's slowed level is reduced below 1."
+    },
+    {
+      "name": "Stunned",
+      "summary": "A stunned ship has 4 slowed levels. The ship automatically fails Strength and Dexterity saving throws. Attack rolls against the ship have advantage."
+    },
+    {
+      "name": "System Damage",
+      "summary": "Some special abilities, or when certain conditions are met, cause a ship to sustain a special condition called system damage. such as and the long-term effects of freezing or scorching temperatures, can lead to a special condition called system damage. System damage is measured in six levels. An effect can give a starship one or more levels of system damage, as specified in the effect's description. Level effect 1 Disadvantage on ability checks 2 1 slowed level 3 Disadvantage on attack rolls and saving throws Hit point maximum, shield point maximum, and shield 4 regeneration rate halved 5 Ship becomes permanently \"used\" (see the condition) Ship suffers catastrophic power failure. All primary 6 systems fail. If a ship with system damage suffers another effect that causes system damage, its current level of system damage increases by the amount specified in the effect's description. A ship suffers the effect of its current level of system damage as well as all lower levels. For example, a ship suffering level 2 system damage 1 slowed level and disadvantage on ability checks. An effect that removes system damage reduces its level as specified in the effect's description, with all system damage effects (except for \"used\") ending if a ship's system damage level is reduced below 1. Finishing maintenance reduces a ship's system damage level by 1."
+    },
+    {
+      "name": "Tractored",
+      "summary": "A tractored ship has 4 slowed levels. The condition ends if the tractoring ship is disabled (see the condition). The condition also ends if an effect removes the tractored ship from the reach of the tractoring ship or effect."
+    },
+    {
+      "name": "Used",
+      "summary": "A used starship's value is reduced by half. When a deployed crew member on a used starship rolls a 1 on an ability check, attack roll, or saving throw, they must make a destruction saving throw. If the roll is 10 or higher, they succeed. On a failure, the ship suffers 1 level of system damage."
+    }
+  ]
+}

@@ -1,0 +1,2011 @@
+{
+  "armor": [
+    {
+      "name": "Duranium combat suit",
+      "category": "Light Armor",
+      "acFormula": "11 + DEX",
+      "cost": 1100,
+      "weight": "10.00 lb",
+      "properties": [
+        "Cumbersome",
+        "Reactive 1"
+      ]
+    },
+    {
+      "name": "Duravlex fiber armor",
+      "category": "Light Armor",
+      "acFormula": "11 + DEX",
+      "cost": 1450,
+      "weight": "13.00 lb",
+      "properties": [
+        "Silent"
+      ]
+    },
+    {
+      "name": "Fleximetal fiber armor",
+      "category": "Light Armor",
+      "acFormula": "12 + DEX",
+      "cost": 1450,
+      "weight": "13.00 lb",
+      "properties": [
+        "Avoidant 1",
+        "Strength 11"
+      ]
+    },
+    {
+      "name": "Neutronium mesh",
+      "category": "Medium Armor",
+      "acFormula": "13 + DEX (max 2)",
+      "cost": 2500,
+      "weight": "20.00 lb",
+      "properties": [
+        "Insulated 1",
+        "Strength 11"
+      ]
+    },
+    {
+      "name": "Beskar weave armor",
+      "category": "Medium Armor",
+      "acFormula": "14 + DEX (max 2)",
+      "cost": 3000,
+      "weight": "25.00 lb",
+      "properties": [
+        "Regulated",
+        "Strength 11"
+      ]
+    },
+    {
+      "name": "Plastoid composite",
+      "category": "Medium Armor",
+      "acFormula": "15 + DEX (max 2)",
+      "cost": 4500,
+      "weight": "45.00 lb",
+      "properties": [
+        "Bulky",
+        "Reinforced",
+        "Rigid"
+      ]
+    },
+    {
+      "name": "Durafiber battle armor",
+      "category": "Heavy Armor",
+      "acFormula": "15",
+      "cost": 6750,
+      "weight": "55.00 lb",
+      "properties": [
+        "Bulky",
+        "Strength 11"
+      ]
+    },
+    {
+      "name": "Laminanium assault",
+      "category": "Heavy Armor",
+      "acFormula": "17",
+      "cost": 8000,
+      "weight": "60.00 lb",
+      "properties": [
+        "Bulky",
+        "Cumbersome",
+        "Obscured",
+        "Strength 15"
+      ]
+    },
+    {
+      "name": "Durasteel exoskeleton",
+      "category": "Heavy Armor",
+      "acFormula": "18",
+      "cost": 15000,
+      "weight": "65.00 lb",
+      "properties": [
+        "Bulky",
+        "Impermeable",
+        "Rigid",
+        "Strength 17"
+      ]
+    },
+    {
+      "name": "Bone light shield",
+      "category": "Light Shield",
+      "acFormula": "+0 AC (spiked)",
+      "cost": 300,
+      "weight": "6.00 lb",
+      "properties": [
+        "Spiked (1d4)"
+      ]
+    },
+    {
+      "name": "Crystadium medium shield",
+      "category": "Medium Shield",
+      "acFormula": "+2 AC",
+      "cost": 900,
+      "weight": "18.00 lb",
+      "properties": [
+        "Absorptive 1",
+        "Imbalanced",
+        "Strength 13"
+      ]
+    },
+    {
+      "name": "Quadanium heavy shield",
+      "category": "Heavy Shield",
+      "acFormula": "+3 AC",
+      "cost": 2000,
+      "weight": "36.00 lb",
+      "properties": [
+        "Charging 1",
+        "Cumbersome",
+        "Obtrusive",
+        "Strength 15"
+      ]
+    }
+  ],
+  "weapons": [
+    {
+      "name": "Cryo carbine",
+      "family": "Simple Blaster",
+      "damage": "1d6",
+      "damageType": "cold",
+      "cost": 1250,
+      "weight": "6.00 lb",
+      "properties": [
+        "Power cell (45/180)",
+        "Reload 12",
+        "Two-handed",
+        "Vicious 1"
+      ]
+    },
+    {
+      "name": "Cryo pistol",
+      "family": "Simple Blaster",
+      "damage": "1d4",
+      "damageType": "cold",
+      "cost": 750,
+      "weight": "2.00 lb",
+      "properties": [
+        "Power cell (30/120)",
+        "Reload 8",
+        "Vicious 1"
+      ]
+    },
+    {
+      "name": "Disruptor carbine",
+      "family": "Simple Blaster",
+      "damage": "1d8",
+      "damageType": "acid",
+      "cost": 1450,
+      "weight": "8.50 lb",
+      "properties": [
+        "Power cell (60/240)",
+        "Disintegrate 13",
+        "Reload 8",
+        "Strength 11",
+        "Two-handed"
+      ]
+    },
+    {
+      "name": "Disruptor pistol",
+      "family": "Simple Blaster",
+      "damage": "1d6",
+      "damageType": "acid",
+      "cost": 750,
+      "weight": "4.50 lb",
+      "properties": [
+        "Power cell (45/180)",
+        "Disintegrate 13",
+        "Reload 12",
+        "Strength 11"
+      ]
+    },
+    {
+      "name": "Incinerator carbine",
+      "family": "Simple Blaster",
+      "damage": "1d6",
+      "damageType": "fire",
+      "cost": 1650,
+      "weight": "7.50 lb",
+      "properties": [
+        "Power cell (60/240)",
+        "Dire 1",
+        "Disintegrate 13",
+        "Reload 12",
+        "Strength 11",
+        "Two-handed"
+      ]
+    },
+    {
+      "name": "Incinerator pistol",
+      "family": "Simple Blaster",
+      "damage": "1d4",
+      "damageType": "fire",
+      "cost": 1250,
+      "weight": "3.50 lb",
+      "properties": [
+        "Power cell (40/160)",
+        "Dire 1",
+        "Disintegrate 13",
+        "Reload 16",
+        "Strength 11"
+      ]
+    },
+    {
+      "name": "BKG",
+      "family": "Martial Blaster",
+      "damage": "3d4",
+      "damageType": "energy",
+      "cost": 2750,
+      "weight": "19.00 lb",
+      "properties": [
+        "Power cell (120/480)",
+        "Auto",
+        "Burst 2",
+        "Disintegrate 13",
+        "Reload 2",
+        "Strength 19",
+        "Two-handed",
+        "Vicious 1"
+      ]
+    },
+    {
+      "name": "Chaingun",
+      "family": "Martial Blaster",
+      "damage": "2d4",
+      "damageType": "kinetic",
+      "cost": 1325,
+      "weight": "10.50 lb",
+      "properties": [
+        "Slug cartridge (80/320)",
+        "Auto",
+        "Rapid 2",
+        "Reload 8",
+        "Strength 13",
+        "Two-handed",
+        "Vicious 1"
+      ]
+    },
+    {
+      "name": "Cryo cannon",
+      "family": "Martial Blaster",
+      "damage": "2d4",
+      "damageType": "cold",
+      "cost": 3300,
+      "weight": "12.50 lb",
+      "properties": [
+        "Power cell (75/300)",
+        "Auto",
+        "Burst 2",
+        "Reload 4",
+        "Strength 13",
+        "Two-handed",
+        "Vicious 1"
+      ]
+    },
+    {
+      "name": "Cryo rifle",
+      "family": "Martial Blaster",
+      "damage": "2d4",
+      "damageType": "cold",
+      "cost": 2400,
+      "weight": "10.50 lb",
+      "properties": [
+        "Power cell (50/200)",
+        "Reload 4",
+        "Strength 11",
+        "Two-handed",
+        "Vicious 1"
+      ]
+    },
+    {
+      "name": "Disruptor rifle",
+      "family": "Martial Blaster",
+      "damage": "1d10",
+      "damageType": "acid",
+      "cost": 2900,
+      "weight": "13.50 lb",
+      "properties": [
+        "Power cell (60/240)",
+        "Disintegrate 13",
+        "Reload 4",
+        "Strength 13",
+        "Two-handed"
+      ]
+    },
+    {
+      "name": "Disruptor sniper",
+      "family": "Martial Blaster",
+      "damage": "1d12",
+      "damageType": "acid",
+      "cost": 3300,
+      "weight": "15.00 lb",
+      "properties": [
+        "Power cell (120/480)",
+        "Disintegrate 13",
+        "Reload 2",
+        "Strength 15",
+        "Two-handed"
+      ]
+    },
+    {
+      "name": "Flechette cannon",
+      "family": "Martial Blaster",
+      "damage": "Special",
+      "damageType": "kinetic",
+      "cost": 2300,
+      "weight": "13.00 lb",
+      "properties": [
+        "Ammunition (range special)",
+        "Reload 6",
+        "Special",
+        "Strength 13",
+        "Two-handed"
+      ]
+    },
+    {
+      "name": "Grenade launcher",
+      "family": "Martial Blaster",
+      "damage": "Special",
+      "damageType": "kinetic",
+      "cost": 1800,
+      "weight": "11.50 lb",
+      "properties": [
+        "Ammunition (90/360)",
+        "Reload 16",
+        "Special",
+        "Strength 11",
+        "Two-handed"
+      ]
+    },
+    {
+      "name": "Hand BKG",
+      "family": "Martial Blaster",
+      "damage": "1d10",
+      "damageType": "energy",
+      "cost": 1550,
+      "weight": "10.00 lb",
+      "properties": [
+        "Power cell (50/200)",
+        "Brutal 1",
+        "Disintegrate 1",
+        "Keen 1",
+        "Reload 4",
+        "Strength 15"
+      ]
+    },
+    {
+      "name": "Hand blaster",
+      "family": "Martial Blaster",
+      "damage": "1d4",
+      "damageType": "kinetic",
+      "cost": 500,
+      "weight": "0.50 lb",
+      "properties": [
+        "Power cell (40/160)",
+        "Keen 1",
+        "Light",
+        "Reload 8"
+      ]
+    },
+    {
+      "name": "Hand cannon",
+      "family": "Martial Blaster",
+      "damage": "1d10",
+      "damageType": "kinetic",
+      "cost": 1300,
+      "weight": "10.50 lb",
+      "properties": [
+        "Slug cartridge (25/100)",
+        "Brutal 1",
+        "Reload 8",
+        "Strength 11",
+        "Two-handed"
+      ]
+    },
+    {
+      "name": "Incinerator rifle",
+      "family": "Martial Blaster",
+      "damage": "1d8",
+      "damageType": "fire",
+      "cost": 1950,
+      "weight": "9.50 lb",
+      "properties": [
+        "Power cell (80/320)",
+        "Dire 1",
+        "Disintegrate 13",
+        "Reload 8",
+        "Strength 11",
+        "Two-handed"
+      ]
+    },
+    {
+      "name": "Incinerator sniper",
+      "family": "Martial Blaster",
+      "damage": "1d10",
+      "damageType": "fire",
+      "cost": 3300,
+      "weight": "14.50 lb",
+      "properties": [
+        "Power cell (120/480)",
+        "Dire 1",
+        "Disintegrate 13",
+        "Reload 2",
+        "Strength 15",
+        "Two-handed"
+      ]
+    },
+    {
+      "name": "Lightbow",
+      "family": "Martial Blaster",
+      "damage": "2d6",
+      "damageType": "energy",
+      "cost": 1800,
+      "weight": "14.00 lb",
+      "properties": [
+        "Power cell (60/240)",
+        "Piercing 1",
+        "Reload 2",
+        "Strength 15",
+        "Two-handed"
+      ]
+    },
+    {
+      "name": "Railgun",
+      "family": "Martial Blaster",
+      "damage": "2d6",
+      "damageType": "kinetic",
+      "cost": 1900,
+      "weight": "16.00 lb",
+      "properties": [
+        "Slug cartridge (150/600)",
+        "Piercing 1",
+        "Reload 2",
+        "Strength 17",
+        "Two-handed"
+      ]
+    },
+    {
+      "name": "Rocket launcher",
+      "family": "Martial Blaster",
+      "damage": "Special",
+      "damageType": "fire",
+      "cost": 2250,
+      "weight": "14.00 lb",
+      "properties": [
+        "Ammunition (150/600)",
+        "Reload 1",
+        "Special",
+        "Strength 13",
+        "Two-handed"
+      ]
+    },
+    {
+      "name": "Shoulder blaster",
+      "family": "Martial Blaster",
+      "damage": "1d6",
+      "damageType": "energy",
+      "cost": 1275,
+      "weight": "3.00 lb",
+      "properties": [
+        "Power cell (40/160)",
+        "Rapid 4",
+        "Reload 16",
+        "Smart (15/+2)",
+        "Special"
+      ]
+    },
+    {
+      "name": "Shoulder cannon",
+      "family": "Martial Blaster",
+      "damage": "1d8",
+      "damageType": "energy",
+      "cost": 1625,
+      "weight": "8.50 lb",
+      "properties": [
+        "Power cell (60/240)",
+        "Auto",
+        "Burst 8",
+        "Reload 8",
+        "Smart (15/+2)",
+        "Special",
+        "Strength 11"
+      ]
+    },
+    {
+      "name": "Smart cannon",
+      "family": "Martial Blaster",
+      "damage": "1d10",
+      "damageType": "kinetic",
+      "cost": 2250,
+      "weight": "13.50 lb",
+      "properties": [
+        "Slug cartridge (75/300)",
+        "Auto",
+        "Burst 2",
+        "Rapid 2",
+        "Reload 4",
+        "Smart (15/+2)",
+        "Strength 15",
+        "Two-handed"
+      ]
+    },
+    {
+      "name": "Smart pistol",
+      "family": "Martial Blaster",
+      "damage": "1d6",
+      "damageType": "kinetic",
+      "cost": 1075,
+      "weight": "4.00 lb",
+      "properties": [
+        "Slug cartridge (40/160)",
+        "Piercing 1",
+        "Rapid 2",
+        "Reload 16",
+        "Smart (15/+2)",
+        "Strength 11"
+      ]
+    },
+    {
+      "name": "Vapor projector",
+      "family": "Martial Blaster",
+      "damage": "Special",
+      "damageType": "acid",
+      "cost": 2300,
+      "weight": "13.00 lb",
+      "properties": [
+        "Ammunition (range special)",
+        "Reload 6",
+        "Special",
+        "Strength 13",
+        "Two-handed"
+      ]
+    },
+    {
+      "name": "Saber-mace",
+      "family": "Simple Lightweapon",
+      "damage": "1d8",
+      "damageType": "energy",
+      "cost": 950,
+      "weight": "2.75 lb",
+      "properties": [
+        "Brutal 1",
+        "Dexterity 13",
+        "Hidden",
+        "Luminous",
+        "Versatile (1d10)"
+      ]
+    },
+    {
+      "name": "Sickle-saber",
+      "family": "Simple Lightweapon",
+      "damage": "1d6",
+      "damageType": "energy",
+      "cost": 700,
+      "weight": "1.00 lb",
+      "properties": [
+        "Dexterity 11",
+        "Dire 1",
+        "Hidden",
+        "Light",
+        "Luminous"
+      ]
+    },
+    {
+      "name": "Bite-saber",
+      "family": "Martial Lightweapon",
+      "damage": "1d6",
+      "damageType": "energy",
+      "cost": 1800,
+      "weight": "2.50 lb",
+      "properties": [
+        "Biting 13",
+        "Hidden",
+        "Luminous",
+        "Versatile (2d4)"
+      ]
+    },
+    {
+      "name": "Blight-saber",
+      "family": "Martial Lightweapon",
+      "damage": "1d6",
+      "damageType": "energy",
+      "cost": 1800,
+      "weight": "2.50 lb",
+      "properties": [
+        "Corruption 13",
+        "Hidden",
+        "Luminous",
+        "Versatile (2d4)"
+      ]
+    },
+    {
+      "name": "Bright-saber",
+      "family": "Martial Lightweapon",
+      "damage": "1d6",
+      "damageType": "energy",
+      "cost": 1800,
+      "weight": "2.50 lb",
+      "properties": [
+        "Bright 13",
+        "Hidden",
+        "Luminous",
+        "Versatile (2d4)"
+      ]
+    },
+    {
+      "name": "Broad-saber",
+      "family": "Martial Lightweapon",
+      "damage": "2d4",
+      "damageType": "energy",
+      "cost": 1000,
+      "weight": "2.75 lb",
+      "properties": [
+        "Dexterity 13",
+        "Dire 1",
+        "Luminous",
+        "Versatile (1d8)"
+      ]
+    },
+    {
+      "name": "Buster-saber",
+      "family": "Martial Lightweapon",
+      "damage": "1d12",
+      "damageType": "energy",
+      "cost": 2900,
+      "weight": "7.25 lb",
+      "properties": [
+        "Brutal 1",
+        "Dexterity 19",
+        "Heavy",
+        "Keen 1",
+        "Luminous",
+        "Reach",
+        "Two-handed"
+      ]
+    },
+    {
+      "name": "Crossguard saber",
+      "family": "Martial Lightweapon",
+      "damage": "1d8",
+      "damageType": "energy",
+      "cost": 725,
+      "weight": "3.25 lb",
+      "properties": [
+        "Defensive 1",
+        "Dexterity 13",
+        "Heavy",
+        "Luminous",
+        "Versatile (1d10)"
+      ]
+    },
+    {
+      "name": "Dual-phase saber",
+      "family": "Martial Lightweapon",
+      "damage": "2d4",
+      "damageType": "energy",
+      "cost": 1250,
+      "weight": "3.00 lb",
+      "properties": [
+        "Dexterity 13",
+        "Hidden",
+        "Luminous",
+        "Versatile (1d12)",
+        "Vicious 1"
+      ]
+    },
+    {
+      "name": "Guard shoto",
+      "family": "Martial Lightweapon",
+      "damage": "1d4",
+      "damageType": "energy",
+      "cost": 375,
+      "weight": "1.25 lb",
+      "properties": [
+        "Defensive 1",
+        "Finesse",
+        "Hidden",
+        "Light",
+        "Luminous"
+      ]
+    },
+    {
+      "name": "Light-glaive",
+      "family": "Martial Lightweapon",
+      "damage": "1d10",
+      "damageType": "energy",
+      "cost": 2050,
+      "weight": "5.75 lb",
+      "properties": [
+        "Brutal 1",
+        "Dexterity 13",
+        "Luminous",
+        "Reach",
+        "Two-handed"
+      ]
+    },
+    {
+      "name": "Light-katana",
+      "family": "Martial Lightweapon",
+      "damage": "1d8",
+      "damageType": "energy",
+      "cost": 925,
+      "weight": "2.75 lb",
+      "properties": [
+        "Dexterity 11",
+        "Hidden",
+        "Luminous",
+        "Piercing 1",
+        "Versatile (1d10)"
+      ]
+    },
+    {
+      "name": "Light-nodachi",
+      "family": "Martial Lightweapon",
+      "damage": "3d4",
+      "damageType": "energy",
+      "cost": 3050,
+      "weight": "4.50 lb",
+      "properties": [
+        "Dexterity 17",
+        "Luminous",
+        "Piercing 1",
+        "Two-handed",
+        "Vicious 1"
+      ]
+    },
+    {
+      "name": "Sith saber",
+      "family": "Martial Lightweapon",
+      "damage": "2d4",
+      "damageType": "energy",
+      "cost": 925,
+      "weight": "2.75 lb",
+      "properties": [
+        "Dexterity 11",
+        "Hidden",
+        "Keen 1",
+        "Versatile (1d10)"
+      ]
+    },
+    {
+      "name": "Warsaber",
+      "family": "Martial Lightweapon",
+      "damage": "2d6",
+      "damageType": "energy",
+      "cost": 2175,
+      "weight": "4.25 lb",
+      "properties": [
+        "Dexterity 15",
+        "Reckless 1",
+        "Two-handed",
+        "Vicious 1"
+      ]
+    },
+    {
+      "name": "Diresword",
+      "family": "Simple Vibroweapon",
+      "damage": "1d6",
+      "damageType": "kinetic",
+      "cost": 300,
+      "weight": "3.75 lb",
+      "properties": [
+        "Dexterity 11",
+        "Dire 1",
+        "Heavy"
+      ]
+    },
+    {
+      "name": "Nerve-baton",
+      "family": "Simple Vibroweapon",
+      "damage": "1d4",
+      "damageType": "kinetic",
+      "cost": 375,
+      "weight": "2.00 lb",
+      "properties": [
+        "Disruptive",
+        "Neuralizing 13"
+      ]
+    },
+    {
+      "name": "Vibro-sabre",
+      "family": "Simple Vibroweapon",
+      "damage": "1d6",
+      "damageType": "kinetic",
+      "cost": 300,
+      "weight": "1.75 lb",
+      "properties": [
+        "Dexterity 11",
+        "Keen 1",
+        "Light"
+      ]
+    },
+    {
+      "name": "Dire vibroblade",
+      "family": "Martial Vibroweapon",
+      "damage": "1d8",
+      "damageType": "kinetic",
+      "cost": 550,
+      "weight": "7.00 lb",
+      "properties": [
+        "Dexterity 13",
+        "Dire 1",
+        "Versatile (1d10)"
+      ]
+    },
+    {
+      "name": "Echostaff",
+      "family": "Martial Vibroweapon",
+      "damage": "1d6",
+      "damageType": "kinetic",
+      "cost": 600,
+      "weight": "5.00 lb",
+      "properties": [
+        "Double (1d6 kinetic)",
+        "Finesse",
+        "Sonorous 13"
+      ]
+    },
+    {
+      "name": "Electro-baton",
+      "family": "Martial Vibroweapon",
+      "damage": "1d4",
+      "damageType": "kinetic",
+      "cost": 275,
+      "weight": "1.00 lb",
+      "properties": [
+        "Finesse",
+        "Light",
+        "Shocking 13"
+      ]
+    },
+    {
+      "name": "Electro-hammer",
+      "family": "Martial Vibroweapon",
+      "damage": "1d10",
+      "damageType": "kinetic",
+      "cost": 950,
+      "weight": "8.75 lb",
+      "properties": [
+        "Dexterity 11",
+        "Heavy",
+        "Shocking 13",
+        "Two-handed"
+      ]
+    },
+    {
+      "name": "Electro-staff",
+      "family": "Martial Vibroweapon",
+      "damage": "1d6",
+      "damageType": "kinetic",
+      "cost": 600,
+      "weight": "5.00 lb",
+      "properties": [
+        "Double (1d6 kinetic)",
+        "Finesse",
+        "Shocking 13"
+      ]
+    },
+    {
+      "name": "Vibro-battleaxe",
+      "family": "Martial Vibroweapon",
+      "damage": "1d12",
+      "damageType": "kinetic",
+      "cost": 1200,
+      "weight": "10.00 lb",
+      "properties": [
+        "Brutal 1",
+        "Dexterity 13",
+        "Heavy",
+        "Two-handed"
+      ]
+    },
+    {
+      "name": "Vibro-buster",
+      "family": "Martial Vibroweapon",
+      "damage": "1d12",
+      "damageType": "kinetic",
+      "cost": 1850,
+      "weight": "13.25 lb",
+      "properties": [
+        "Brutal 1",
+        "Dexterity 19",
+        "Heavy",
+        "Keen 1",
+        "Reach",
+        "Two-handed"
+      ]
+    },
+    {
+      "name": "Vibro-flail",
+      "family": "Martial Vibroweapon",
+      "damage": "2d4",
+      "damageType": "kinetic",
+      "cost": 500,
+      "weight": "4.75 lb",
+      "properties": [
+        "Dexterity 11",
+        "Reckless 1"
+      ]
+    },
+    {
+      "name": "Vibro-glaive",
+      "family": "Martial Vibroweapon",
+      "damage": "1d10",
+      "damageType": "kinetic",
+      "cost": 1200,
+      "weight": "10.00 lb",
+      "properties": [
+        "Brutal 1",
+        "Dexterity 13",
+        "Reach",
+        "Two-handed"
+      ]
+    },
+    {
+      "name": "Vibro-hammer",
+      "family": "Martial Vibroweapon",
+      "damage": "2d4",
+      "damageType": "kinetic",
+      "cost": 600,
+      "weight": "7.50 lb",
+      "properties": [
+        "Heavy",
+        "Two-handed",
+        "Vicious 1"
+      ]
+    },
+    {
+      "name": "Vibro-katana",
+      "family": "Martial Vibroweapon",
+      "damage": "1d8",
+      "damageType": "kinetic",
+      "cost": 450,
+      "weight": "5.75 lb",
+      "properties": [
+        "Dexterity 11",
+        "Piercing 1",
+        "Versatile (1d10)"
+      ]
+    },
+    {
+      "name": "Vibro-knife",
+      "family": "Martial Vibroweapon",
+      "damage": "1d4",
+      "damageType": "kinetic",
+      "cost": 225,
+      "weight": "1.00 lb",
+      "properties": [
+        "Finesse",
+        "Light",
+        "Piercing 1"
+      ]
+    },
+    {
+      "name": "Vibro-nodachi",
+      "family": "Martial Vibroweapon",
+      "damage": "3d4",
+      "damageType": "kinetic",
+      "cost": 2200,
+      "weight": "12.00 lb",
+      "properties": [
+        "Dexterity 17",
+        "Piercing 1",
+        "Two-handed",
+        "Versatile (1d10)"
+      ]
+    },
+    {
+      "name": "Vibro-shield",
+      "family": "Martial Vibroweapon",
+      "damage": "1d8",
+      "damageType": "kinetic",
+      "cost": 325,
+      "weight": "3.75 lb",
+      "properties": [
+        "Defensive 1",
+        "Fixed"
+      ]
+    },
+    {
+      "name": "Vibro-stiletto",
+      "family": "Martial Vibroweapon",
+      "damage": "1d4",
+      "damageType": "kinetic",
+      "cost": 250,
+      "weight": "1.00 lb",
+      "properties": [
+        "Finesse",
+        "Keen 1",
+        "Light",
+        "Thrown (30/90)"
+      ]
+    },
+    {
+      "name": "Vibro-tonfa",
+      "family": "Martial Vibroweapon",
+      "damage": "1d4",
+      "damageType": "kinetic",
+      "cost": 225,
+      "weight": "1.00 lb",
+      "properties": [
+        "Defensive 1",
+        "Finesse",
+        "Light"
+      ]
+    },
+    {
+      "name": "War hat",
+      "family": "Martial Vibroweapon",
+      "damage": "1d6",
+      "damageType": "kinetic",
+      "cost": 350,
+      "weight": "3.25 lb",
+      "properties": [
+        "Defensive 1",
+        "Disguised",
+        "Returning",
+        "Thrown (30/90)"
+      ]
+    },
+    {
+      "name": "Warsword",
+      "family": "Martial Vibroweapon",
+      "damage": "2d6",
+      "damageType": "kinetic",
+      "cost": 1650,
+      "weight": "10.75 lb",
+      "properties": [
+        "Dexterity 15",
+        "Reckless 1",
+        "Two-handed",
+        "Vicious 1"
+      ]
+    }
+  ],
+  "armorProperties": [
+    {
+      "name": "Beskar",
+      "kind": "Armor Property",
+      "rule": "Armor and shields made from beskar gains the regulated property, but also the strength 11 property. If the armor or shield would already have the strength property, instead increase the strength number by 2."
+    },
+    {
+      "name": "Bone",
+      "kind": "Armor Property",
+      "rule": "Bone armor and shields have the barbed (1d4) and spiked (1d4) properties, respectively, but suffer a -1 penalty to Armor Class."
+    },
+    {
+      "name": "Crystadium",
+      "kind": "Armor Property",
+      "rule": "Armor and shields made from crystadium has the absorptive 1 property, but also the rigid and imbalanced properties, respectively."
+    },
+    {
+      "name": "Durafiber",
+      "kind": "Armor Property",
+      "rule": "Durafiber armor and shields have their strength number reduced by one step (from 19 to 17, 17 to 15, 15 to 13, or 13 to 11). If the strength number is 11, this removes the strength property from it entirely. If the armor or shield lacks the strength property, it instead gains the lightweight property. Additionally, durafiber armor and shields suffer a -1 penalty to Armor Class."
+    },
+    {
+      "name": "Duranium",
+      "kind": "Armor Property",
+      "rule": "Armor and shields made from duranium gain the reactive 1 and responsive 1 properties, respectively, but also the cumbersome property."
+    },
+    {
+      "name": "Durasteel",
+      "kind": "Armor Property",
+      "rule": "Durasteel armor has the impermeable and rigid properties. Durasteel shields have the interlocking and imbalanced properties."
+    },
+    {
+      "name": "Duravlex",
+      "kind": "Armor Property",
+      "rule": "Armor and shields made from duravlex have the silent and concealing properties, respectively, but suffer a -1 penalty to Armor Class."
+    },
+    {
+      "name": "Fleximetal",
+      "kind": "Armor Property",
+      "rule": "Fleximetal armor and shields gain the avoidant 1 property, but also the strength 11 property. If the armor or shield would already have the strength property, instead increase the strength number by 2."
+    },
+    {
+      "name": "Laminanium",
+      "kind": "Armor Property",
+      "rule": "Armor and shields made from laminanium gain the obscured and lambent properties, respectively, but also the cumbersome property."
+    },
+    {
+      "name": "Neutronium",
+      "kind": "Armor Property",
+      "rule": "Neutronium armor and shields gain the insulated 1 property, but also the strength 11 property. If the armor or shield would already have the strength property, instead increase the strength number by 2."
+    },
+    {
+      "name": "Plastoid",
+      "kind": "Armor Property",
+      "rule": "Armor made from plastoid has the reinforced and rigid properties. Shields made from plastoid have the anchor and imbalanced properties."
+    },
+    {
+      "name": "Quadanium",
+      "kind": "Armor Property",
+      "rule": "Quadanium armor and shields gain the charging 1 property, but also the cumbersome property. 41 CHAPTER 5 | EQUIPMENT"
+    },
+    {
+      "name": "Absorptive",
+      "kind": "Armor Property",
+      "rule": "When you are wearing armor or wielding a shield with this property, damage that you take from weapons is reduced by an amount equal to the absorptive number. If this would reduce the damage to 0, the damage is instead reduced to 1."
+    },
+    {
+      "name": "Agile",
+      "kind": "Armor Property",
+      "rule": "While wearing armor or wielding a shield with this property, your Dexterity score becomes equal to the agile number. If your Dexterity is already equal to or greater than the agile number, it has no effect on you."
+    },
+    {
+      "name": "Anchor",
+      "kind": "Armor Property",
+      "rule": "A shield with this property can be used to provide cover. As an action, you can anchor or recover the shield. While anchored, you gain no benefit from a shield, and it does not require the use of a hand. Instead, while anchored, a light shield provides onequarter cover, a medium shield provides half cover, and a heavy shield provides three-quarters cover."
+    },
+    {
+      "name": "Avoidant",
+      "kind": "Armor Property",
+      "rule": "When wearing armor or wielding a shield with this property and a creature makes an attack against you, the critical hit range decreases by an amount equal to the avoidant number, to a minimum of 1."
+    },
+    {
+      "name": "Barbed",
+      "kind": "Armor Property",
+      "rule": "When you succeed on a Strength (Athletics) check to initiate or maintain a grapple while wearing armor with this property, the creature takes kinetic damage using the barbed damage (which appears in parentheses with the property) + your Strength modifier."
+    },
+    {
+      "name": "Charging",
+      "kind": "Armor Property",
+      "rule": "When you take damage while wearing armor or wielding a shield with this property, you gain a charge. You can store a maximum number of charges equal to the charging number, and the charges last for 1 minute. The next time you hit with a melee weapon attack while you have charges, you deal additional damage of the same type as the weapon's damage equal to the number of charges stored, and the charges are expended."
+    },
+    {
+      "name": "Concealing",
+      "kind": "Armor Property",
+      "rule": "While wielding a shield with this property, you have advantage on Dexterity (Stealth) checks that rely on sight."
+    },
+    {
+      "name": "Cumbersome",
+      "kind": "Armor Property",
+      "rule": "While wearing armor or wielding a shield with this property, your speed is reduced by 5."
+    },
+    {
+      "name": "Gauntleted",
+      "kind": "Armor Property",
+      "rule": "While wearing armor with this property, your unarmed strikes deal kinetic damage using the gauntleted damage (which appears in parentheses with the property) + your Strength modifier."
+    },
+    {
+      "name": "Imbalanced",
+      "kind": "Armor Property",
+      "rule": "When you are critically hit while wielding a shield with this property, you can't take reactions until the start of your next turn, and you gain no AC benefit from your shield against the next attack against you before the start of your next turn."
+    },
+    {
+      "name": "Impermeable",
+      "kind": "Armor Property",
+      "rule": "Armor with this property functions as an enviro-suit, flight suit, and water suit."
+    },
+    {
+      "name": "Insulated",
+      "kind": "Armor Property",
+      "rule": "When you make a saving throw against an effect that would deal ion or lightning damage while wearing armor or wielding a shield with this property, you can treat a d20 roll of below the insulated number as the insulated number."
+    },
+    {
+      "name": "Interlocking",
+      "kind": "Armor Property",
+      "rule": "While wielding a shield with this property within 5 feet of a friendly creature who is also wielding a shield with this property, you can both use your reactions on either of your turns to interlock the shields. While interlocked, both creatures gain a bonus to AC equal to the interlocking number. If at any point the creatures are more than 5 feet from each other, the shields immediately de-interlock, and this effect ends."
+    },
+    {
+      "name": "Lambent",
+      "kind": "Armor Property",
+      "rule": "While wielding a shield with this property, you can use a bonus action to activate or deactivate the shield's light. While active, the shield sheds bright light in a 5- foot radius and dim light for an additional 5 feet. Additionally, Dexterity (Stealth) checks made while the shield's light is active that rely on sight have disadvantage."
+    },
+    {
+      "name": "Lightweight",
+      "kind": "Armor Property",
+      "rule": "Armor and shields with this property have their weight reduced by half."
+    },
+    {
+      "name": "Magnetic",
+      "kind": "Armor Property",
+      "rule": "While you are wielding a shield with this property and a melee weapon attack misses you by an amount less than or equal to your bonus to AC from your shield, the attacking creature must make a Strength check, DC equal to the magnetic number. On a failed save, the creature's weapon adheres to the shield. As an action, a creature can repeat this check. On a success, the weapon is freed."
+    },
+    {
+      "name": "Obscured",
+      "kind": "Armor Property",
+      "rule": "While wearing armor or wielding a shield with this property, electronic sensors and cameras have disadvantage on Wisdom (Perception) and Intelligence (Investigation) checks against you that rely on sight."
+    },
+    {
+      "name": "Powered",
+      "kind": "Armor Property",
+      "rule": "While wearing armor with this property, your Strength score becomes equal to the powered number. If your Strength is already equal to or greater than the powered number, it has no effect on you."
+    },
+    {
+      "name": "Reactive",
+      "kind": "Armor Property",
+      "rule": "When you are wearing armor with this property and a creature hits you with an attack roll, you gain a bonus to AC against the next attack from that creature before the start of your next turn equal to the reactive number."
+    },
+    {
+      "name": "Regulated",
+      "kind": "Armor Property",
+      "rule": "When you are wearing armor or wielding a shield with this property and a creature rolls the maximum on a weapon damage die against you, they must reroll and use the new roll, even if the new roll is the maximum on the weapon damage die."
+    },
+    {
+      "name": "Reinforced",
+      "kind": "Armor Property",
+      "rule": "When you make a long jump while wearing armor with this property, you can cover a number of feet up to twice your Strength score. When you make a high jump, you can leap a number of feet up into the air equal to 3 + twice your Strength modifier."
+    },
+    {
+      "name": "Responsive",
+      "kind": "Armor Property",
+      "rule": "While you are wielding a shield with this property and an attack misses you by an amount less than or equal to your bonus to AC from your shield, you gain a bonus to AC against the next attack from that creature before the start of your next turn equal to the responsive number."
+    },
+    {
+      "name": "Rigid",
+      "kind": "Armor Property",
+      "rule": "While wearing armor with this property, you add half your Dexterity modifier (rounded down), instead of your full Dexterity modifier, to Dexterity saving throws you make. If your Dexterity modifier is negative, you instead subtract the full modifier."
+    },
+    {
+      "name": "Silent",
+      "kind": "Armor Property",
+      "rule": "While wearing armor with this property, you have advantage on Dexterity (Stealth) checks that rely on sound."
+    },
+    {
+      "name": "Spiked",
+      "kind": "Armor Property",
+      "rule": "When you succeed on a Strength (Athletics) check to shove or trip a creature while wielding a shield with this property, the creature takes kinetic damage using the spiked damage (which appears in parentheses with the property) + your Strength modifier. If you use a shield with this property as an improvised weapon, the damage increases by one step (from d4 to d6, d6 to d8, or d8 to 2d4)."
+    },
+    {
+      "name": "Steadfast",
+      "kind": "Armor Property",
+      "rule": "While wearing armor or wielding a shield with this property, you have advantage on Strength checks and Strength saving throws to avoid being moved."
+    },
+    {
+      "name": "Versatile",
+      "kind": "Armor Property",
+      "rule": "A shield with this property can be used with one or two hands. While wielded in two hands, you gain an additional bonus to AC equal to the versatile number."
+    }
+  ],
+  "weaponProperties": [
+    {
+      "name": "Biting",
+      "kind": "Weapon Property",
+      "rule": "This weapon's damage becomes acid. Additionally, when you would make a melee weapon attack with a weapon with the biting property, you can instead force the target to make a Constitution saving throw (DC = 8 + your bonus to attacks with the weapon, or the biting number, whichever is lower). If you would have advantage on your attack roll, the creature instead has disadvantage on their saving throw, and if you would have disadvantage on your attack roll, the creature instead has advantage on their saving throw. On a failed save, the target takes normal weapon damage and is subjected to any additional effects that would occur on a hit, and the first attack it makes before the end of its next turn has disadvantage. If damage dealt by this weapon reduces a creature to 0 hit points, it must make a DC 13 Constitution saving throw. On a failed save, it dies immediately without making death saving throws. A disintegrated creature and everything unenhanced it is wearing and carrying are reduced"
+    },
+    {
+      "name": "Bright",
+      "kind": "Weapon Property",
+      "rule": "This weapon's damage becomes fire, and its luminous property sheds bright light in a 5-foot radius and dim light for an additional 5 feet while activated, instead of only dim light in a 5-foot radius. Additionally, when you would make a melee weapon attack with a weapon with the bright property, you can instead force the target to make a Dexterity saving throw (DC = 8 + your bonus to attacks with the weapon, or the bright number, whichever is lower). If you would have advantage on your attack roll, the creature instead has disadvantage on their saving throw, and if you would have disadvantage on your attack roll, the creature instead has advantage on their saving throw. On a failed save, the target takes normal weapon damage and is subjected to any additional effects that would occur on a hit, and the creature takes additional damage of the same type at the start of its next turn equal to your governing ability modifier."
+    },
+    {
+      "name": "Brutal",
+      "kind": "Weapon Property",
+      "rule": "When you score a critical hit with a weapon with the brutal property, you roll a number of additional weapon damage dice equal to the brutal number."
+    },
+    {
+      "name": "Corruption",
+      "kind": "Weapon Property",
+      "rule": "This weapon's damage becomes necrotic, and it loses the luminous property if it has it. Additionally, when you would make a melee weapon attack with a weapon with the corruption property, you can instead force the target to make a Wisdom saving throw (DC = 8 + your bonus to attacks with the weapon, or the corruption number, whichever is lower). If you would have advantage on your attack roll, the creature instead has disadvantage on their saving throw, and if you would have disadvantage on your attack roll, the creature instead has advantage on their saving throw. On a failed save, the target takes normal weapon damage and is subjected to any additional effects that would occur on a hit, and the creature cannot regain hit points until the start of your next turn."
+    },
+    {
+      "name": "Defensive",
+      "kind": "Weapon Property",
+      "rule": "When you make your first attack on your turn with a weapon with the defensive property, you can choose to suffer a penalty to attack and damage rolls with that weapon up to the defensive number. If you do so, you gain the same bonus to AC. These effects last until the start of your next turn, as long as you're holding the weapon."
+    },
+    {
+      "name": "Dire",
+      "kind": "Weapon Property",
+      "rule": "Before you make a weapon attack with a weapon with the dire property, you can choose to suffer a penalty to the attack roll up to the dire number. If you do so and you hit with it, you gain an equivalent bonus to the damage roll."
+    },
+    {
+      "name": "Disarming",
+      "kind": "Weapon Property",
+      "rule": "When you score a critical hit with a weapon with the disarming property against a creature that is holding an object, you can attempt to disarm the target (no action required). If the target is no more than one size larger than you (your size or smaller if your weapon has the light property), it must succeed on a Strength saving throw (DC = 8 + your bonus to attacks with the weapon) or it drops an object of your choice at its feet."
+    },
+    {
+      "name": "Disintegrate",
+      "kind": "Weapon Property",
+      "rule": "When a creature is reduced to 0 hit points by a weapon with the disintegrate property, it must make a Constitution saving throw, DC equal to the disintegrate number. On a failed save, it dies immediately without making death saving throws. A disintegrated creature and everything unenhanced it is wearing or carrying are reduced to a pile of fine gray dust. A creature destroyed in this way can not be revitalized."
+    },
+    {
+      "name": "Disruptive",
+      "kind": "Weapon Property",
+      "rule": "When a creature is forced to make a Constitution saving throw to maintain concentration due to taking damage from a weapon with the disruptive property, the DC for the check equals 10 or the full damage taken, whichever number is higher, instead of only half."
+    },
+    {
+      "name": "Keen",
+      "kind": "Weapon Property",
+      "rule": "When you make a weapon attack with a weapon with the keen property, the critical hit range increases by an amount equal to the keen number."
+    },
+    {
+      "name": "Mighty",
+      "kind": "Weapon Property",
+      "rule": "When making an attack with a mighty weapon, you use your choice of your Strength or Dexterity modifier for the attack and damage rolls. You must use the same modifier for both rolls."
+    },
+    {
+      "name": "Neuralizing",
+      "kind": "Weapon Property",
+      "rule": "When you hit a creature with a weapon with the neuralizing property, you can force it to make a Wisdom saving throw, DC equal to the neuralizing number. On a failed save, the creature takes an additional 1d4 psychic damage and becomes frightened of you until the start of its next turn."
+    },
+    {
+      "name": "Piercing",
+      "kind": "Weapon Property",
+      "rule": "Before you make a weapon attack with a weapon with the piercing property, you can choose to gain a bonus to the attack roll up to the piercing number. If you do so and you hit with it, you suffer an equivalent penalty to the damage roll."
+    },
+    {
+      "name": "Shocking",
+      "kind": "Weapon Property",
+      "rule": "When you hit a creature with a weapon with the shocking property, you can force it to make a Dexterity saving throw, DC equal to the shocking number. On a failed save, the creature takes an additional 1d4 lightning damage and becomes shocked until the end of its next turn."
+    },
+    {
+      "name": "Silent",
+      "kind": "Weapon Property",
+      "rule": "When you make a ranged weapon attack with a weapon with the silent property while hidden, it does not automatically reveal your presence. Make a Dexterity (Stealth) check contested by your targets' Wisdom (Perception) check. On a success, you remain hidden."
+    },
+    {
+      "name": "Smart",
+      "kind": "Weapon Property",
+      "rule": "This weapon ignores your Dexterity score and proficiency bonus. Two numbers appear in parentheses with the property—the first is the weapon's Dexterity score, and the second is the weapon's proficiency bonus. The weapon uses these values instead of yours when you make attack and damage rolls with it. If you lack proficiency with the weapon, the weapon does not benefit from its proficiency bonus."
+    },
+    {
+      "name": "Sonorous",
+      "kind": "Weapon Property",
+      "rule": "When you hit a creature with a weapon with the sonorous property, you can force it to make a Constitution saving throw, DC equal to the sonorous number. On a failed save, the creature takes an additional 1d4 sonic damage and becomes deafened until the end of its next turn."
+    },
+    {
+      "name": "Switch",
+      "kind": "Weapon Property",
+      "rule": "A weapon with the switch property can deal an alternate type of damage. A damage value appears in parentheses appears with the property-the damage when the weapon uses its alternate damage type. On your turn, you can use your object interaction to change the weapon's damage type."
+    },
+    {
+      "name": "Vicious",
+      "kind": "Weapon Property",
+      "rule": "Whenever you deal damage with a weapon with the vicious property and roll the maximum on a weapon damage die, you gain a bonus to damage equal to the vicious number. 45 CHAPTER 5 | EQUIPMENT"
+    },
+    {
+      "name": "Flechette Cannon",
+      "kind": "Weapon Property",
+      "rule": "The flechette cannon does not make attack rolls. Rather than traditional power cells, the flechette cannon uses specialized projector tanks, which, when fired, spray an area with the contents of the tank. Projector tanks require your target to make a saving throw to resist the tank's effects. It can have different ammunition types loaded simultaneously, and you can choose which ammunition you're using as you fire it (no action required). If you don't meet the flechette cannon's strength requirement, creatures have advantage on their saving throws. If you lack proficiency in the flechette cannon, you must roll the damage dice twice and take the lesser total."
+    },
+    {
+      "name": "Grenade Launcher",
+      "kind": "Weapon Property",
+      "rule": "Rather than traditional power cells, the grenade launcher fires grenades. When firing a grenade at long range, or if you don't meet the grenade launcher's strength requirement, creatures within the radius of the grenade's explosion have advantage on the saving throw. If you lack proficiency in the grenade launcher, you must roll the damage dice twice and take the lesser total."
+    },
+    {
+      "name": "Rocket Launcher",
+      "kind": "Weapon Property",
+      "rule": "Rather than traditional power cells, the rocket launcher fires specialized projectiles in the form of rockets. When firing a rocket at long range, or if you don't meet the rocket launcher's strength requirement, creatures within the radius of the rocket's explosion have advantage on the saving throw."
+    },
+    {
+      "name": "Shoulder Blaster",
+      "kind": "Weapon Property",
+      "rule": "Mounted by the shoulder slot, a shoulder blaster does not require a free hand to use. Additionally, you have advantage on Strength ability checks and saving throws to avoid being disarmed of this weapon."
+    },
+    {
+      "name": "Shoulder Cannon",
+      "kind": "Weapon Property",
+      "rule": "Mounted by the shoulder slot, a shoulder cannon does not require a free hand to use. Additionally, you have advantage on Strength ability checks and saving throws to avoid being disarmed of this weapon."
+    },
+    {
+      "name": "Vapor Projector",
+      "kind": "Weapon Property",
+      "rule": "The vapor projector does not make attack rolls. Rather than traditional power cells, the vapor projector uses specialized projector tanks, which, when fired, spray an area with the contents of the tank. Projector tanks require your target to make a saving throw to resist the tank's effects. It can have different ammunition types loaded simultaneously, and you can choose which ammunition you're using as you fire it (no action required). If you don't meet the vapor projector's strength requirement, creatures have advantage on their saving throws. If you lack proficiency in the vapor projector, you must roll the damage dice twice and take the lesser total."
+    }
+  ],
+  "castingProperties": [
+    {
+      "name": "Absorbing",
+      "kind": "Casting Property",
+      "rule": "While using this item as your focus, when you take damage from any source, you can reduce that damage by an amount up to the absorptive number, provided you have a number of force or tech points equal to half the damage absorbed. When you do so, you lose half the damage taken in force or tech points."
+    },
+    {
+      "name": "Accessing",
+      "kind": "Casting Property",
+      "rule": "While using this item as your focus, you gain access to a number of new powers (chosen by the GM) of a combined total no greater than the access number. The powers count as known by you, and you can't unlearn the powers."
+    },
+    {
+      "name": "Amplifying",
+      "kind": "Casting Property",
+      "rule": "While using this item as your focus, your critical hit range with melee force or tech attacks increases by an amount equal to the amplifying number."
+    },
+    {
+      "name": "Bolstering",
+      "kind": "Casting Property",
+      "rule": "While using this item as your focus, your maximum force points increase by the bolstering number."
+    },
+    {
+      "name": "Constitution",
+      "kind": "Casting Property",
+      "rule": "While using an item with this property as your focus, you gain no benefit from any additional properties the item has unless your Constitution score meets or exceeds the constitution number."
+    },
+    {
+      "name": "Dispelling",
+      "kind": "Casting Property",
+      "rule": "While using this item as your focus, your level of proficiency in forceor tech-casting ability checks increases by a number of steps equal to the dispelling number (to trained, from trained to proficient, from proficient to expertise, from expertise to mastery, from mastery to high mastery, or from high mastery to grand mastery). CHAPTER 5 | EQUIPMENT"
+    },
+    {
+      "name": "Elongating",
+      "kind": "Casting Property",
+      "rule": "While using this item as your focus, when you cast a power that affects a cylinder, the height of the cylinder increases by an amount equal to the elongating number, and the radius of the cylinder increases by an amount equal to half the elongating number."
+    },
+    {
+      "name": "Enlarging",
+      "kind": "Casting Property",
+      "rule": "While using this item as your focus, when you cast a power that affects a cube, the length of each side of the cube increases by an amount equal to the enlarging number."
+    },
+    {
+      "name": "Expanding",
+      "kind": "Casting Property",
+      "rule": "While using this item as your focus, when you cast a power that affects a cone, the length of that cone increases by an amount equal to the expanding number."
+    },
+    {
+      "name": "Extending",
+      "kind": "Casting Property",
+      "rule": "While using this item as your focus, when you cast a power that affects a line, the length of the line increases by an amount equal to the extending number, and the width of the line increases by an amount equal to half the extending number."
+    },
+    {
+      "name": "Fading",
+      "kind": "Casting Property",
+      "rule": "While using this item as your focus, the critical fail range of force or tech powers that require a Strength or Constitution saving throw increases by an amount equal to the fading number."
+    },
+    {
+      "name": "Focused",
+      "kind": "Casting Property",
+      "rule": "While using this item as your focus, you can't have disadvantage on Constitution saving throws to maintain concentration."
+    },
+    {
+      "name": "Increasing",
+      "kind": "Casting Property",
+      "rule": "While using this item as your focus, when you cast a power that has a range of 5 feet or greater, the range of that power increases by an amount equal to the increasing number."
+    },
+    {
+      "name": "Inflating",
+      "kind": "Casting Property",
+      "rule": "While using this item as your focus, when you cast a power that affects a sphere, the radius of the sphere increases by an amount equal to the inflating number."
+    },
+    {
+      "name": "Mitigating",
+      "kind": "Casting Property",
+      "rule": "While using this item as your focus, using the Ready action to cast a force or tech power no longer requires concentration. You can only have one instance of this feature active at a time. Additionally, if the power would not be released, and the power was 1st level or higher, the cost of the power is reduced by a number of points equal to the mitigating number, to a minimum of 1."
+    },
+    {
+      "name": "Ranging",
+      "kind": "Casting Property",
+      "rule": "While using this item as your focus, your critical hit range with ranged force or tech attacks increases by an amount equal to the ranging number."
+    },
+    {
+      "name": "Rending",
+      "kind": "Casting Property",
+      "rule": "While using this item as your focus, the critical fail range of force or tech powers that require a Dexterity or Intelligence saving throw increases by an amount equal to the rending number."
+    },
+    {
+      "name": "Repelling",
+      "kind": "Casting Property",
+      "rule": "While using this item as your focus, your powers are no longer automatically dispelled or interrupted. Instead, the DC to interrupt or dispel your powers is equal to 10 + the power's level, or 8 + half your proficiency bonus + your casting modifier for that power, whichever is greater."
+    },
+    {
+      "name": "Storing",
+      "kind": "Casting Property",
+      "rule": "While using this item as your focus, you can store 1stlevel or higher powers of a combined total no greater than the storing number within the focus for later use. You can cast a power into this item while touching it. The power has no effect other than to be stored in the item. If the item can't hold the power, the power is expended without effect. You can cast any power stored in it at its base level, causing the power to no longer be stored, freeing up the space."
+    },
+    {
+      "name": "Surging",
+      "kind": "Casting Property",
+      "rule": "While using this item as your focus, your maximum tech points increase by the surging number."
+    },
+    {
+      "name": "Withering",
+      "kind": "Casting Property",
+      "rule": "While using this item as your focus, the critical fail range of force or tech powers that require a Wisdom or Charisma saving throw increases by an amount equal to the withering number. VARIANT: FOCUS PROPERTIES AND"
+    }
+  ],
+  "tools": [
+    {
+      "name": "Artist's implements",
+      "group": "Artisan's Implements",
+      "cost": "100 cr",
+      "weight": "5.00 lb",
+      "summary": "Tools designed to create physical or digital works of art."
+    },
+    {
+      "name": "Audiotech's implements",
+      "group": "Artisan's Implements",
+      "cost": "550 cr",
+      "weight": "7.00 lb",
+      "summary": "Tools for crafting, repairing, and tuning musical instruments."
+    },
+    {
+      "name": "Constructor's implements",
+      "group": "Artisan's Implements",
+      "cost": "100 cr",
+      "weight": "7.00 lb",
+      "summary": "Tools for creating, engineering, and fortifying structures."
+    },
+    {
+      "name": "Cybertech's implements",
+      "group": "Artisan's Implements",
+      "cost": "250 cr",
+      "weight": "4.00 lb",
+      "summary": "Tools used for crafting and modifying wristpads and cyber-consoles."
+    },
+    {
+      "name": "Geneticist's implements",
+      "group": "Artisan's Implements",
+      "cost": "900 cr",
+      "weight": "4.00 lb",
+      "summary": "Tools for creating and grafting genetic mutations and biotech."
+    },
+    {
+      "name": "Jeweler's implements",
+      "group": "Artisan's Implements",
+      "cost": "250 cr",
+      "weight": "2.00 lb",
+      "summary": "Tools used to appraise gemstones and craft precision jewelry."
+    },
+    {
+      "name": "Surveyor's implements",
+      "group": "Artisan's Implements",
+      "cost": "500 cr",
+      "weight": "6.00 lb",
+      "summary": "Tools used to create both physical and digital cartographic maps."
+    },
+    {
+      "name": "Synthweaver's implements",
+      "group": "Artisan's Implements",
+      "cost": "250 cr",
+      "weight": "2.00 lb",
+      "summary": "Tools to create and modify reinforced garments and clothing."
+    },
+    {
+      "name": "Writer's implements",
+      "group": "Artisan's Implements",
+      "cost": "200 cr",
+      "weight": "3.00 lb",
+      "summary": "Everything needed to draft, encrypt, and publish written or datapad works."
+    },
+    {
+      "name": "Chatta-ragul set",
+      "group": "Gaming Set",
+      "cost": "450 cr",
+      "weight": "11.00 lb",
+      "summary": "Strategic tabletop gaming set popular in mid- and core-world cantinas."
+    },
+    {
+      "name": "Kirgatz set",
+      "group": "Gaming Set",
+      "cost": "250 cr",
+      "weight": "6.00 lb",
+      "summary": "Tactical tile/card gaming set favored by traders and smugglers."
+    },
+    {
+      "name": "Bandfill",
+      "group": "Musical Instrument",
+      "cost": "300 cr",
+      "weight": "2.00 lb",
+      "summary": "Cantina wind instrument featured in classic jizz ensembles."
+    },
+    {
+      "name": "Chindinkalu horn",
+      "group": "Musical Instrument",
+      "cost": "120 cr",
+      "weight": "7.00 lb",
+      "summary": "Resonant brass-like horn played across Outer Rim lounges."
+    },
+    {
+      "name": "Fanfar",
+      "group": "Musical Instrument",
+      "cost": "220 cr",
+      "weight": "4.00 lb",
+      "summary": "Expressive horn capable of bright fanfares and mellow melodies."
+    },
+    {
+      "name": "Fizzz",
+      "group": "Musical Instrument",
+      "cost": "160 cr",
+      "weight": "3.00 lb",
+      "summary": "Reeded woodwind instrument with a fluttering vibrating tone."
+    },
+    {
+      "name": "Kloo horn",
+      "group": "Musical Instrument",
+      "cost": "330 cr",
+      "weight": "2.00 lb",
+      "summary": "Twin-tubed curved wind instrument famous with Modal Nodes bands."
+    },
+    {
+      "name": "Mandoviol",
+      "group": "Musical Instrument",
+      "cost": "425 cr",
+      "weight": "1.00 lb",
+      "summary": "Compact stringed instrument played with quick fingerwork or bow."
+    },
+    {
+      "name": "Shawm",
+      "group": "Musical Instrument",
+      "cost": "20 cr",
+      "weight": "1.00 lb",
+      "summary": "Portable folk woodwind commonly played on frontier settlements."
+    },
+    {
+      "name": "Slitherhorn",
+      "group": "Musical Instrument",
+      "cost": "120 cr",
+      "weight": "2.00 lb",
+      "summary": "Curved wind instrument producing smooth, low-register phrasing."
+    },
+    {
+      "name": "Traz",
+      "group": "Musical Instrument",
+      "cost": "300 cr",
+      "weight": "6.00 lb",
+      "summary": "Heavy percussion/synth instrument anchoring dance-hall rhythms."
+    },
+    {
+      "name": "Valahorn",
+      "group": "Musical Instrument",
+      "cost": "340 cr",
+      "weight": "4.00 lb",
+      "summary": "Full-bodied brass horn used in ceremonial and orchestral scores."
+    },
+    {
+      "name": "Xantha",
+      "group": "Musical Instrument",
+      "cost": "170 cr",
+      "weight": "7.00 lb",
+      "summary": "Deep stringed resonator prized by nomadic storytellers."
+    },
+    {
+      "name": "Alchemist's kit",
+      "group": "Specialist's Kit",
+      "cost": "500 cr",
+      "weight": "2.00 lb",
+      "summary": "Supplies to distill compounds and enhance items or creatures with alchemy."
+    },
+    {
+      "name": "Archaeologist kit",
+      "group": "Specialist's Kit",
+      "cost": "125 cr",
+      "weight": "4.00 lb",
+      "summary": "Precision brushes, scanners, and picks to recover relics and gems."
+    },
+    {
+      "name": "Artillerist's kit",
+      "group": "Specialist's Kit",
+      "cost": "275 cr",
+      "weight": "11.00 lb",
+      "summary": "Heavy tools to build, repair, calibrate, and modify portable turrets."
+    },
+    {
+      "name": "Bioanalysis kit",
+      "group": "Specialist's Kit",
+      "cost": "50 cr",
+      "weight": "3.00 lb",
+      "summary": "Instruments to safely harvest, preserve, and test flora and herbs."
+    },
+    {
+      "name": "Brewer's kit",
+      "group": "Specialist's Kit",
+      "cost": "200 cr",
+      "weight": "9.00 lb",
+      "summary": "Distillation coils and vessels for brewing regional spirits and ales."
+    },
+    {
+      "name": "Munitions kit",
+      "group": "Specialist's Kit",
+      "cost": "425 cr",
+      "weight": "6.00 lb",
+      "summary": "Tools to assemble blaster ammo and hone lightweapons or vibroweapons."
+    },
+    {
+      "name": "Scavenging kit",
+      "group": "Specialist's Kit",
+      "cost": "75 cr",
+      "weight": "4.00 lb",
+      "summary": "Cutters and pry-bars for salvaging ores, scrap, and usable alloys."
+    },
+    {
+      "name": "Spicer's kit",
+      "group": "Specialist's Kit",
+      "cost": "700 cr",
+      "weight": "4.00 lb",
+      "summary": "Labware required to refine, cut, or neutralize illicit spice compounds."
+    }
+  ],
+  "tradeGoods": [
+    {
+      "name": "Animal, common",
+      "cost": "100 cr"
+    },
+    {
+      "name": "Animal, livestock",
+      "cost": "500 cr"
+    },
+    {
+      "name": "Animal, uncommon",
+      "cost": "2,000 cr"
+    },
+    {
+      "name": "Art, common",
+      "cost": "100 cr"
+    },
+    {
+      "name": "Art, quality",
+      "cost": "1,000 cr"
+    },
+    {
+      "name": "Art, precious",
+      "cost": "10,000 cr"
+    },
+    {
+      "name": "Bacta, 1 gal",
+      "cost": "400 cr"
+    },
+    {
+      "name": "Food, common (5 lbs)",
+      "cost": "10 cr"
+    },
+    {
+      "name": "Food, quality (5 lbs)",
+      "cost": "20 cr"
+    },
+    {
+      "name": "Food, exotic (5 lbs)",
+      "cost": "50 cr"
+    },
+    {
+      "name": "Gems, exotic (1 carat)",
+      "cost": "10,000 cr"
+    },
+    {
+      "name": "Gems, semiprecious (1 carat)",
+      "cost": "100 cr"
+    },
+    {
+      "name": "Gems, precious (1 carat)",
+      "cost": "1,000 cr"
+    },
+    {
+      "name": "Holovid",
+      "cost": "10 cr"
+    },
+    {
+      "name": "Metal, common (1 ton)",
+      "cost": "2,500 cr"
+    },
+    {
+      "name": "Metal, semi-precious (1 lb)",
+      "cost": "100 cr"
+    },
+    {
+      "name": "Metal, precious (1 lb)",
+      "cost": "5,000 cr"
+    },
+    {
+      "name": "Ore, common (1 ton)",
+      "cost": "1,500 cr"
+    },
+    {
+      "name": "Spice, common (1 lb)",
+      "cost": "2,000 cr"
+    },
+    {
+      "name": "Spice, precious (1 lb)",
+      "cost": "5,000 cr"
+    },
+    {
+      "name": "Spice, illicit (1 lb)",
+      "cost": "10,000 cr"
+    }
+  ],
+  "substances": [
+    {
+      "name": "Deuterium-Pyro",
+      "summary": "This alcoholic beverage, favored amongst ruffians, features a terrible flavor and strong aftertaste. As an action, you can apply this substance to a creature within 5 feet. For the next minute, the creature experiences a high that allows them to roll an additional d3 when making an ability check, attack roll, or saving throw using Strength. At the end of the high, the creature must succeed on a DC 14 Constitution saving throw or experience a low that lasts 10 minutes, during which they must roll a d3 and subtract the result when making an ability check, attack roll, or saving throw using Strength. At the end of the low, the creature must make a DC 14 Wisdom saving throw to resist addiction."
+    },
+    {
+      "name": "Mummergy",
+      "summary": "Mummergy is a strong-smelling liquor derived from a plant of the same name. As an action, you can apply this substance to a creature within 5 feet. For the next minute, the creature experiences a high that allows them to roll an additional d3 when making an ability check, attack roll, or saving throw using Intelligence. At the end of the high, the creature must succeed on a DC 14 Constitution saving throw or experience a low that lasts 10 minutes, during which they must roll a d3 and subtract the result when making an ability check, attack roll, or saving throw using Intelligence. At the end of the low, the creature must make a DC 14 Wisdom saving throw to resist addiction."
+    },
+    {
+      "name": "Novanian Grog",
+      "summary": "This grog features a pungent odor and a strong kick. As an action, you can apply this substance to a creature within 5 feet. For the next minute, the creature experiences a high that increases their current and maximum tech points by 2d3. At the end of the high, the creature must succeed on a DC 14 Constitution saving throw or experience a low that lasts 10 minutes, their current and maximum tech points are reduced by 2d3. At the end of the low, the creature must make a DC 14 Wisdom saving throw to resist addiction."
+    },
+    {
+      "name": "Raava",
+      "summary": "Raava is a traditional liquor breed from zsajhira berries. As an action, you can apply this substance to a creature within 5 feet. For the next minute, the creature experiences a high that allows them to roll an additional d3 when making an ability check, attack roll, or saving throw using Dexterity. At the end of the high, the creature must succeed on a DC 14 Constitution saving throw or experience a low that lasts 10 minutes, during which they must roll a d3 and subtract the result when making an ability check, attack roll, or saving throw using Dexterity. At the end of the low, the creature must make a DC 14 Wisdom saving throw to resist addiction."
+    },
+    {
+      "name": "Spicebrew",
+      "summary": "Spicebrew, a popular drink across the galaxy, is a tanned alcoholic beverage topped with foam. As an action, you can apply this substance to a creature within 5 feet. For the next minute, the creature experiences a high that increases their current and maximum force points by 2d3. At the end of the high, the creature must succeed on a DC 14 Constitution saving throw or experience a low that lasts 10 minutes, their current and maximum force points are reduced by 2d3. At the end of the low, the creature must make a DC 14 Wisdom saving throw to resist addiction."
+    },
+    {
+      "name": "Tihaar",
+      "summary": "This colorless spirit, favored by Mandalorians, burns the mouth and throat when consumed. As an action, you can apply this substance to a creature within 5 feet. For the next minute, the creature experiences a high that allows them to roll an additional d3 when making an ability check or saving throw using Constitution, and at the start of each of the creature's turns it gains 2d3 temporary hit points. At the end of the high, the creature must succeed on a DC 14 Constitution saving throw or experience a low that lasts 10 minutes, during which they must roll a d3 and subtract the result when making an ability check or saving throw using Constitution, and for the duration their current and maximum hit points are reduced by 2d3. If this would reduce your maximum hit points below 1, it instead becomes 1. At the end of the low, the creature must make a DC 14 Wisdom saving throw to resist addiction."
+    },
+    {
+      "name": "Tsiraki",
+      "summary": "Tsiraki is a blue-colored alcoholic beverage crafted from fermented salakberries and pickling spices. As an action, you can apply this substance to a creature within 5 feet. For the next minute, the creature experiences a high that allows them to roll an additional d3 when making an ability check, attack roll, or saving throw using Charisma. At the end of the high, the creature must succeed on a DC 14 Constitution saving throw or experience a low that lasts 10 minutes, during which they must roll a d3 and subtract the result when making an ability check, attack roll, or saving throw using Charisma. At the end of the low, the creature must make a DC 14 Wisdom saving throw to resist addiction."
+    },
+    {
+      "name": "Vayerbok",
+      "summary": "Vayerbok is a thick, green, vegetable-based alcoholic beverage typically served hot. As an action, you can apply this substance to a creature within 5 feet. For the next minute, the creature experiences a high that allows them to roll an additional d3 when making an ability check, attack roll, or saving throw using Wisdom. At the end of the high, the creature must succeed on a DC 14 Constitution saving throw or experience a low that lasts 10 minutes, during which they must roll a d3 and subtract the result when making an ability check, attack roll, or saving throw using Wisdom. At the end of the low, the creature must make a DC 14 Wisdom saving throw to resist addiction."
+    },
+    {
+      "name": "Andris",
+      "summary": "Refined andris crystal, a spice mined most commonly on Sevarcos II, sharpens a creature's mind when smoked. As an action, you can apply this substance to a creature within 5 feet. For the next minute, the creature experiences a high that allows them to roll an additional d3 when making an ability check, attack roll, or saving throw using Wisdom. At the end of the high, the creature must succeed on a DC 14 Wisdom saving throw or experience a low that lasts 10 minutes, during which they must roll a d3 and subtract the result when making an ability check, attack roll, or saving throw using Wisdom. At the end of the low, the creature must make a DC 14 Constitution saving throw to resist addiction."
+    },
+    {
+      "name": "Cilona",
+      "summary": "Cilona, the active ingredient in deathsticks, is a hallucinogen that causes an ecstatic feeling that improves strength. As an action, you can apply this substance to a creature within 5 feet. For the next minute, the creature experiences a high that allows them to roll an additional d3 when making an ability check, attack roll, or saving throw using Strength. At the end of the high, the creature must succeed on a DC 14 Wisdom saving throw or experience a low that lasts 10 minutes, during which they must roll a d3 and subtract the result when making an ability check, attack roll, or saving throw using Strength. At the end of the low, the creature must make a DC 14 Constitution saving throw to resist addiction."
+    },
+    {
+      "name": "Giggledust",
+      "summary": "This sandy-brown powder makes everything humorous while enhancing a creature's nimbleness. As an action, you can apply this substance to a creature within 5 feet. For the next minute, the creature experiences a high that allows them to roll an additional d3 when making an ability check, attack roll, or saving throw using Dexterity. At the end of the high, the creature must succeed on a DC 14 Wisdom saving throw or experience a low that lasts 10 minutes, during which they must roll a d3 and subtract the result when making an ability check, attack roll, or saving throw using Dexterity. At the end of the low, the creature must make a DC 14 Constitution saving throw to resist addiction."
+    },
+    {
+      "name": "Glitterstim",
+      "summary": "A silvery-green webbing sharp to the touch, yet when liquidized causes a heightened mental state and pleasurable boost. As an action, you can apply this substance to a creature within 5 feet. For the next minute, the creature experiences a high that allows them to roll an additional d3 when making an ability check, attack roll, or saving throw using Intelligence. At the end of the high, the creature must succeed on a DC 14 Wisdom saving throw or experience a low that lasts 10 minutes, during which they must roll a d3 and subtract the result when making an ability check, attack roll, or saving throw using Intelligence. At the end of the low, the creature must make a DC 14 Constitution 63 CHAPTER 5 | EQUIPMENT saving throw to resist addiction."
+    },
+    {
+      "name": "Karrak",
+      "summary": "A powerful painkiller, karrak allows creatures to continue through the most grievous injuries. As an action, you can apply this substance to a creature within 5 feet. For the next minute, the creature experiences a high that allows them to roll an additional d3 when making an ability check or saving throw using Constitution, and at the start of each of the creature's turns it gains 2d3 temporary hit points. At the end of the high, the creature must succeed on a DC 14 Wisdom saving throw or experience a low that lasts 10 minutes, during which they must roll a d3 and subtract the result when making an ability check or saving throw using Constitution, and for the duration their current and maximum hit points are reduced by 2d3. If this would reduce your maximum hit points below 1, it instead becomes 1. At the end of the low, the creature must make a DC 14 Constitution saving throw to resist addiction."
+    },
+    {
+      "name": "Muon Gold",
+      "summary": "Muon gold is a lubricant-based spice that gives users intensified mental clarity and focus for a short time. As an action, you can apply this substance to a creature within 5 feet. For the next minute, the creature experiences a high that increases their current and maximum tech points by 2d3. At the end of the high, the creature must succeed on a DC 14 Wisdom saving throw or experience a low that lasts 10 minutes, their current and maximum tech points are reduced by 2d3. At the end of the low, the creature must make a DC 14 Constitution saving throw to resist addiction."
+    },
+    {
+      "name": "Yaladai",
+      "summary": "Yaladai is a powerful stimulant that grants extreme clarity, improving relaxation and focus. As an action, you can apply this substance to a creature within 5 feet. For the next minute, the creature experiences a high that increases their current and maximum force points by 2d3. At the end of the high, the creature must succeed on a DC 14 Wisdom saving throw or experience a low that lasts 10 minutes, their current and maximum force points are reduced by 2d3. At the end of the low, the creature must make a DC 14 Constitution saving throw to resist addiction."
+    },
+    {
+      "name": "Yarrock",
+      "summary": "Yarrock is a hallucinogen which is said to instill a creature with a clear vision of \"the meaning of life\", granting a boost to confidence. As an action, you can apply this substance to a creature within 5 feet. For the next minute, the creature experiences a high that allows them to roll an additional d3 when making an ability check, attack roll, or saving throw using Charisma. At the end of the high, the creature must succeed on a DC 14 Wisdom saving throw or experience a low that lasts 10 minutes, during which they must roll a d3 and subtract the result when making an ability check, attack roll, or saving throw using Charisma. At the end of the low, the creature must make a DC 14 Constitution saving throw to resist addiction."
+    }
+  ],
+  "feats": [
+    {
+      "name": "Augmented Cyborg",
+      "summary": "You've experimented with cybernetic augmentations, granting the following benefits: Increase an ability score of your choice by 1, to a maximum of 20. Choose one cybernetic augmentation of standard rarity from Appendix A. That augmentation is installed and doesn't count against the maximum cybernetic augmentations you can support, but it does count towards your total cybernetics augmentations as shown in the Cybernetic Augmentations Side Effects table in Chapter 7."
+    },
+    {
+      "name": "Customized Droid",
+      "summary": "You've been customized beyond other droids of the same model, granting the following benefits: Increase an ability score of your choice by 1, to a maximum of 20. Choose one droid customization of standard rarity from Appendix A. That customization is installed and doesn't count against the maximum droid customizations you can support, but it does count towards your maximum parts or protocols, as appropriate.",
+      "prerequisite": "Type droid"
+    },
+    {
+      "name": "Investigative Attunement",
+      "summary": "You've spent a significant amount of time appraising and testing enhanced items. You gain the following benefits: Increase an ability score of your choice by 1, to a maximum of 20. Your maximum attunement increases by 1. You have advantage on ability checks made to identify items. Once per long rest, you can choose one object that you must touch for 10 minutes. If it is an enhanced or modified item, you learn its properties and how to use them, whether it requires attunement to use, and how many charges it has, if any. You learn whether any powers are affecting the item and what they are. If the item was created by a power, you learn which power created it.",
+      "prerequisite": "4th level"
+    },
+    {
+      "name": "Muscled Menace",
+      "summary": "Despite being of otherwise average size, your might extends beyond that of your peers. You gain the following benefits: Increase your Strength score by 1, to a maximum of 20. Your speed increases by 5 feet. You can't add more than +3 when determining your bonus to AC from your Dexterity. You can't add more than +3 when determing your bonus to Dexterity saving throws from Dexterity. You gain the Oversized special trait: Oversized. Lightand vibro-weapons that lack the dexterity or light property are considered to have the heavy property for you. The strength number for blasters is reduced by one step (from 19 to 17, 17 to 15, 15 to 13, or 13 to 11). If the strength number is 11, you ignore it entirely.",
+      "prerequisite": "Strength 13, size Medium"
+    },
+    {
+      "name": "Savage Shorty",
+      "summary": "Despite being short of stature, your size has no impact on your strength and virility. You gain the following benefits: Increase your Strength score by 1, to a maximum of 20. Your speed increases by 5 feet. You lose the Undersized special trait. 65 CHAPTER 6 | CUSTOMIZATION OPTIONS",
+      "prerequisite": "Strength 13, size Small"
+    },
+    {
+      "name": "Tiny Terror",
+      "summary": "Despite falling below knee height of other species, your size has less impact on your strength and virility. You gain the following benefits: Increase your Strength score by 1, to a maximum of 20. Your speed increases by 5 feet. You lose the Pintsized special trait, and you are no longer limited to +3 when determining your bonus to attack and damage rolls for weapon attacks using Strength due to the Puny special trait. You gain the Undersized special trait: Undersized. Your small stature makes it hard for you to wield bigger weapons. You can't use heavy shields or martial weapons with the two-handed property unless it has the light property, and if a martial weapon has the versatile property, you can only wield it in two-hands.",
+      "prerequisite": "Strength 13, size Tiny"
+    },
+    {
+      "name": "Weapon Focused",
+      "summary": "You adopt a particular type of weapon as your focus. Choose one of the weapon focus options, detailed later in this chapter. You can take this feat multiple times.",
+      "prerequisite": "4th level"
+    },
+    {
+      "name": "Weapon Supremacist",
+      "summary": "You've mastered a particular type of weapon. Choose one of the weapon supremacist options, detailed later in this chapter. You can take this feat multiple times.",
+      "prerequisite": "4th level"
+    }
+  ],
+  "weaponFocuses": [
+    {
+      "name": "Alternative Weapon Focus",
+      "summary": "Your weapon of choice may be governed by one weapon focus, whereas your character can be better realized utilizing a different focus. For instance, your blaster rifle might work better for you with Carbine Focus rather than Rifle Focus. Work with your GM to determine if a different focus is better suited, and mechanically appropriate, to your character's identity. A weapon's focus and supremacy must match. You may choose your weapon focus from the following options or roll on the table below to determine it randomly. d8 Weapon Focus d8 Weapon Focus 1 Blade Weapon 5 Polearm Weapon 2 Carbine Weapon 6 Rifle Weapon 3 Crushing Weapon 7 Sidearm Weapon 4 Heavy Weapon 8 Trip Weapon"
+    },
+    {
+      "name": "Blade Focus",
+      "summary": "You've focused your combat training on blade weapons. You gain the following benefits while wielding any of these weapons, if you are proficient with it: You gain a +1 bonus to the weapon's damage rolls. When you score a critical hit with the weapon, the next attack roll the target makes before the start of your next turn has disadvantage. When you take the Attack action, you can choose to forgo one or more attacks to parry. For each attack you forgo, you gain a +1 bonus to AC until the start of your next turn."
+    },
+    {
+      "name": "Carbine Focus",
+      "summary": "You've focused your combat training on carbine weapons. You gain the following benefits while wielding any of these weapons, if you are proficient with it: You gain a +1 bonus to the weapon's damage rolls. When you score a critical hit with the weapon, the next attack roll the target makes before the start of your next turn has disadvantage. When you take the Attack action, you can choose to forgo one or more attacks to startle. For each attack you forgo, you expend 1 ammunition and choose a creature that is no more than one size larger than you (your size or smaller if your weapon has the light property) and is within your weapon's normal range. The creature must succeed on a Dexterity saving throw (DC = 8 + your bonus to attacks with the weapon) or become shocked until the start of your next turn."
+    },
+    {
+      "name": "Crushing Weapon Focus",
+      "summary": "You've focused your combat training on crushing weapons. You gain the following benefits while wielding any of these weapons, if you are proficient with it: You gain a +1 bonus to the weapon's damage rolls. When you score a critical hit with the weapon, you add the attack's governing ability modifier twice, instead of once, to the attack's damage. When you take the Attack action, you can choose to forgo one or more attacks to shatter the ground. For each attack you forgo, choose a separate 5-foot square within your weapon's reach to shatter. That square becomes difficult terrain until cleared. Each 5-footsquare portion of the area requires at least 1 minute to clear by hand. Additionally, each creature other than you in an affected square must make a Dexterity saving throw (DC = 8 + your bonus to attacks with the weapon). On a failed save, a creature takes damage equal to the attack's governing ability modifier."
+    },
+    {
+      "name": "Heavy Weapon Focus",
+      "summary": "You've focused your combat training on heavy weapons. You gain the following benefits while wielding any of these weapons, if you are proficient with it: You gain a +1 bonus to the weapon's damage rolls. When you score a critical hit with the weapon, you add the attack's governing ability modifier twice, instead of once, to the attack's damage. When you take the Attack action, you can choose to forgo one or more attacks to suppress. For each attack you forgo, you expend ammunition equal to half your weapon's reload number (minimum of 2) and choose a 10-foot-cube area within your weapon's normal range. Each creature in the area that is no more than one size larger than you (your size or smaller if your weapon has the light property) must make a Wisdom saving throw (DC = 8 + your bonus to attacks with the weapon) or become frightened of you until the end of their next turn."
+    },
+    {
+      "name": "Polearm Focus",
+      "summary": "You've focused your combat training on polearm weapons. You gain the following benefits while wielding any of these weapons, if you are proficient with it: You gain a +1 bonus to the weapon's damage rolls. When you score a critical hit with the weapon, you can roll one additional weapon damage die. When you take the Attack action, you can choose to forgo one of your attacks to choke up. If you do so, your reach increases by 5 feet until the start of your next turn."
+    },
+    {
+      "name": "Rifle Focus",
+      "summary": "You've focused your combat training on rifle weapons. You gain the following benefits while wielding any of these weapons, if you are proficient with it: You gain a +1 bonus to the weapon's damage rolls. When you score a critical hit with the weapon, you can roll one additional weapon damage die. When you take the Attack action, you can choose to forgo one or more attacks to scramble. For each attack you forgo, you can move up to 10 feet without provoking opportunity attacks."
+    },
+    {
+      "name": "Sidearm Focus",
+      "summary": "You've focused your combat training on sidearm weapons. You gain the following benefits while wielding any of these weapons, if you are proficient with it: You gain a +1 bonus to the weapon's damage rolls. When you score a critical hit with the weapon, the next attack roll made against the target before the start of your next turn has advantage. When you take the Attack action, you can choose to forgo one or more attacks to daze a creature. For each attack you forgo, you expend 2 ammunition and choose a creature that is no more than one size larger than you (your size or smaller if your weapon has the light property), has a head, and is within your weapon's normal range. The creature must succeed on a Constitution saving throw (DC = 8 + your bonus to attacks with the weapon) or become incapacitated until the end of its next turn or until it takes damage, whichever happens first."
+    },
+    {
+      "name": "Trip Weapon Focus",
+      "summary": "You've focused your combat training on trip weapons. You gain the following benefits while wielding any of these weapons, if you are proficient with it: You gain a +1 bonus to the weapon's damage rolls. When you score a critical hit with the weapon, the next attack roll made against the target before the start of your next turn has advantage. When you take the Attack action, you can choose to forgo one or more attacks to interrupt. For each attack you forgo, one creature within your reach gains no benefit to armor class from its shield until the end of its next turn. 67 CHAPTER 6 | CUSTOMIZATION OPTIONS"
+    }
+  ],
+  "weaponSupremacies": [
+    {
+      "name": "Alternative Weapon Supremacy",
+      "summary": "Your weapon of choice may be governed by one weapon supremacy, whereas your character can be better realized utilizing a different supremacy. For instance, your blaster rifle might work better for you with Carbine Supremacy rather than Rifle Supremacy. Work with your GM to determine if a different supremacy is better suited, and mechanically appropriate, to your character's identity. A weapon's focus and supremacy must match. You may choose your weapon supremacy from the following options or roll on the table below to determine it randomly. d8 Weapon Supremacy d8 Weapon Supremacy 1 Blade 1 Polearm 2 Carbine 2 Rifle 3 Crushing Weapon 3 Sidearm 4 Heavy Weapon 4 Trip Weapon"
+    },
+    {
+      "name": "Blade Supremacy",
+      "summary": "You've specialized your combat training with blade weapons. You gain the following benefits while wielding any of these weapons, if you are proficient with it: You gain a +1 bonus to the weapon's attack rolls. Whenever you have advantage on an attack roll and hit and the lower of the two d20 rolls would also hit (or a creature has disadvantage on a saving throw and the higher of the two d20s would also fail), and the target is no more than one size larger than you (your size or smaller if your weapon has the light property), it must succeed on a Dexterity saving throw (DC = 8 + your bonus to attacks with the weapon) or gain 1 slowed level until the start of your next turn. Your critical hit range increases by 1. When you take the Attack action, you can choose to forgo one or more attacks to parry. For each attack you forgo, you gain a +1 bonus to AC until the start of your next turn. If you could already parry, instead you can do so as your bonus action."
+    },
+    {
+      "name": "Carbine Supremacy",
+      "summary": "You've specialized your combat training with carbine weapons. You gain the following benefits while wielding any of these weapons, if you are proficient with it: You gain a +1 bonus to the weapon's attack rolls. Whenever you have advantage on an attack roll and hit and the lower of the two d20 rolls would also hit (or a creature has disadvantage on a saving throw and the higher of the two d20s would also fail), and the target is no more than one size larger than you (your size or smaller if your weapon has the light property), it must succeed on a Dexterity saving throw (DC = 8 + your bonus to attacks with the weapon) or gain 1 slowed level until the start of your next turn. You can wield this weapon in one hand. When you do so, you treat the weapon as if it would have the strength 11 property. If the weapon already has the strength property, its strength number increases by one step (from 11 to 13, 13 to 15, 15 to 17, 17 to 19, or 19 to 21). While wielding the weapon in one hand, you "
+    },
+    {
+      "name": "Crushing Weapon Supremacy",
+      "summary": "You've specialized your combat training with crushing weapons. You gain the following benefits while wielding any of these weapons, if you are proficient with it: You gain a +1 bonus to the weapon's attack rolls. Whenever you have advantage on an attack roll and hit and the lower of the two d20 rolls would also hit (or a creature has disadvantage on a saving throw and the higher of the two d20s would also fail), and the target is no more than one size larger than you (your size or smaller if your weapon has the light property), it must succeed on a Strength saving throw (DC = 8 + your bonus to attacks with the weapon) or it is pushed 5 feet in a direction of your choice. Once per round, when you use your reaction to make a melee weapon attack, you have advantage on the attack roll. When you take the Attack action, you can choose to forgo one or more attacks to shatter the ground. For each attack you forgo, choose a separate 5-foot square within your weapon's reach to shatter. That squa"
+    },
+    {
+      "name": "Heavy Weapon Supremacy",
+      "summary": "You've specialized your combat training with heavy weapons. You gain the following benefits while wielding any of these weapons, if you are proficient with it: You gain a +1 bonus to the weapon's attack rolls. Whenever you have advantage on an attack roll and hit and the lower of the two d20 rolls would also hit (or a creature has disadvantage on a saving throw and the higher of the two d20s would also fail), and the target is no more than one size larger than you (your size or smaller if your weapon has the light property), it must succeed on a Strength saving throw (DC = 8 + your bonus to attacks with the weapon) or it is pushed 5 feet in a direction of your choice. When a creature rolls a 1 on the saving throw against one of these weapons, they treat the effect's damage as if it had rolled the maximum. If a creature would already treat the effect's damage as if it had rolled the maximum when it rolls a 1 on this weapon's saving throw, it instead does so on a roll of 1 or 2. When you"
+    },
+    {
+      "name": "Polearm Supremacy",
+      "summary": "You've specialized your combat training with polearm weapons. You gain the following benefits while wielding any of these weapons, if you are proficient with it: You gain a +1 bonus to the weapon's attack rolls. Whenever you have advantage on an attack roll and hit and the lower of the two d20 rolls would also hit (or a creature has disadvantage on a saving throw and the higher of the two d20s would also fail), and the target is no more than one size larger than you (your size or smaller if your weapon has the light property), you have advantage on the weapon's damage roll. When you make an ability check or saving throw against an effect that would shove or trip you, you can treat a d20 roll of below half your level (rounded up) as half your level. When you take the Attack action, you can choose to forgo one of your attacks to choke up. If you do so, your reach increases by 5 feet until the start of your next turn. If you could already choke up, instead you can do so as your bonus acti"
+    },
+    {
+      "name": "Rifle Supremacy",
+      "summary": "You've specialized your combat training with rifle weapons. You gain the following benefits while wielding any of these weapons, if you are proficient with it: You gain a +1 bonus to the weapon's attack rolls. Whenever you have advantage on an attack roll and hit and the lower of the two d20 rolls would also hit (or a creature has disadvantage on a saving throw and the higher of the two d20s would also fail), and the target is no more than one size larger than you (your size or smaller if your weapon has the light property), you have advantage on the weapon's damage roll. Your ranged weapon attacks reduce partial cover by one step (from three-quarters to half or half to onequarter) against targets within 30 feet of you. If the target has one-quarter cover, you ignore it entirely. When you take the Attack action, you can choose to forgo one or more attacks to scramble. For each attack you forgo, you can move up to 10 feet without provoking opportunity attacks. If you could already scram"
+    },
+    {
+      "name": "Sidearm Supremacy",
+      "summary": "You've specialized your combat training with sidearm weapons. You gain the following benefits while wielding any of these weapons, if you are proficient with it: You gain a +1 bonus to the weapon's attack rolls. Whenever you have advantage on an attack roll and hit and the lower of the two d20 rolls would also hit (or a creature has disadvantage on a saving throw and the higher of the two d20s would also fail), and the target is no more than one size larger than you (your size or smaller if your weapon has the light property), it must succeed on a Strength saving throw (DC = 8 + your bonus to attacks with the weapon) or it drops an object of your choice. If you have a free hand and the object is within your reach, you catch the object. Otherwise, it lands at your feet. You can now reload these weapons using your reaction or object interaction, instead of just your action or bonus action. You must have one free hand to reload. When you take the Attack action, you can choose to forgo one"
+    },
+    {
+      "name": "Trip Weapon Supremacy",
+      "summary": "You've specialized your combat training with trip weapons. You gain the following benefits while wielding any of these weapons, if you are proficient with it: You gain a +1 bonus to the weapon's attack rolls. Whenever you have advantage on an attack roll and hit and the lower of the two d20 rolls would also hit (or a creature has disadvantage on a saving throw and the higher of the two d20s would also fail), and the target is no more than one size larger than you (your size or smaller if your weapon has the light property), it must succeed on a Strength saving throw (DC = 8 + your bonus to attacks with the weapon) or it drops an object of your choice. If you have a free hand, you catch the weapon. Otherwise, it lands at your feet. You have advantage on Strength (Athletics) checks and attack rolls made to trip a creature. When you take the Attack action, you can choose to forgo one or more attacks to interrupt. For each attack you forgo, one creature within your reach gains no benefit t"
+    }
+  ],
+  "downtimeActivities": [
+    {
+      "name": "Buying Enhanced Items",
+      "timeRequired": "1 workweek",
+      "creditCost": "Varies (100+ cr)",
+      "primaryCheck": "Investigation / Persuasion",
+      "summary": "Purchasing an enhanced item requires time and money to seek out and contact people willing to sell items. Even then, there is no guarantee a seller will have the items a character desires. A character looking to purchase a standard, premium, prototype, advanced, or possibly legendary enhanced item can spend downtime searching for a seller. The downtime activity can be performed only in a city or another location where one can find individuals interested in parting with enhanced items. Artifact enhanced items can't be purchased during downtime. Finding such an item can be the substance of an adventure in and of itself. RESOURCES Finding enhanced items to purchase requires at least five days of effort and 1,000 cr in expenses. Spending more time and money increases your chance of finding a high-quality item, as shown in Resolution. RESOLUTION A character seeking to buy an enhanced item mak"
+    },
+    {
+      "name": "Espionage",
+      "timeRequired": "1 workweek",
+      "creditCost": "0–100 cr",
+      "primaryCheck": "Stealth / Slicer's Kit / Deception",
+      "summary": "The galaxy is a vast place with many secrets to be uncovered. Between missions, many adventurers may want to spend their downtime engaging in espionage, uncovering the galaxies secrets. RESOURCES Espionage requires one workweek finding leads, bribing guards, and infiltrating clandestine locations. A character can attempt to spy on lower-, middle-, or upper-class people. Spying on lower-, middle-, or upper-class costs 100, 500, or 2,500 cr for the workweek, respectively. RESOLUTION The character must make at least one, but up to three checks, and then consult the Espionage Roll Modifier table below. If the character makes more than one check, they can choose the highest value amongst all checks made. However, for each check made beyond the first, the DC for each tier increases by 5. The player can choose to make a Charisma (Deception), Dexterity (Stealth), or Intelligence (slicer's kit) c"
+    },
+    {
+      "name": "Selling Enhanced Items",
+      "timeRequired": "1 workweek",
+      "creditCost": "Varies (100+ cr)",
+      "primaryCheck": "Persuasion / Deception",
+      "summary": "Few people can afford to buy an enhanced item, and fewer still know how to find one. Adventurers are exceptional in this regard due to the nature of their profession. A character who comes into possession of a standard, premium, prototype, advanced, or possibly legendary enhanced item that he or she wants to sell can spend downtime searching for a buyer. The downtime activity can be performed only in a city or another location where one can find wealthy individuals interested in acquiring enhanced items. Artifact enhanced items can't be sold during downtime. Finding someone to buy such an item can be the substance of an adventure in and of itself. RESOURCES Finding a buyer for a standard, premium, prototype, advanced, or legendary enhanced item takes up to twenty days of effort, depending on the rarity of the enhanced item for sale, and costs 100 cr per day. RESOLUTION For each salable i"
+    },
+    {
+      "name": "Training",
+      "timeRequired": "10 workweeks (minus INT mod)",
+      "creditCost": "25 cr/workweek",
+      "primaryCheck": "None (time + credits)",
+      "summary": "Given enough time, money, and the services of an instructor, a character can learn a language, pick up proficiency with a tool or kit, gain proficiency or even expertise in a skill, or possibly even earn a feat. RESOURCES Receiving training requires you first find a teacher who is willing and capable of teaching you. It then takes a varying amount of time and credits, depending on what you're training in. Costs are paid at the beginning of each workweek. LANGUAGE OR WEAPON Learning a new language or training in a new weapon takes 10 workweeks and costs 250 cr per workweek. During resolution, training in a language calls for an Intelligence check, while a weapon requires an attack roll with that weapon. If you are proficient in that saving throw, you add your proficiency bonus to the roll. TOOL TRAINING, PROFICIENCY, OR EXPERTISE Learning to use a new tool takes 5, 10, or 20 workweeks for"
+    },
+    {
+      "name": "Work",
+      "timeRequired": "1 workweek",
+      "creditCost": "0–100 cr",
+      "primaryCheck": "Ability / Tool Check",
+      "summary": "When all else fails, an adventurer can turn to an honest trade to earn a living. RESOURCES Taking on a job requires one workweek of work. RESOLUTION The character must make an ability check as appropriate to the job they are trying to perform. The GM might call for a Strength (Athletics) check if the character is working with their hands, an Intelligence check with a set of tools if the character is working as a tradesman, a Charisma (Performance) check if the character is working in a speaking capacity, a Charisma check with a musical instrument if the character is performing in a venue, or any other check the GM deems appropriate. Once the character has made their chosen check, they should consult the Work Roll Modifier table below. Work Roll Modifier Ability d100 Roll Check DC Modifier 10 +5 15 +10 20 +15 25 +20 30 +25 The d100 Roll Modifier is added to the percentile dice rolled for"
+    }
+  ]
+}

@@ -1,0 +1,500 @@
+[
+  {
+    "name": "Bith",
+    "size": "Medium",
+    "speed": "30 ft.",
+    "asi": "Your Intelligence score increases by 2, and your Dexterity score increases by 1.",
+    "vision": "Normal",
+    "languages": "You can speak, read, and write Galactic Basic, Bith, and one more language of your choice.",
+    "traits": [
+      "Medium: Speed.",
+      "Detail Oriented: You are practiced at scouring for details.",
+      "Keen Hearing and Smell: You have advantage on Wisdom (Perception) checks that involve hearing or smell.",
+      "Musician: You are proficient in one musical instrument of your choice.",
+      "Programmer: Whenever you make an Intelligence (Technology) check related to computers, you are considered to have expertise in the Technology skill.",
+      "Sonic Sensitivity: Your powerful sense of hearing makes you especially vulnerable to deafening sounds."
+    ],
+    "typicalHomeworld": "Galaxy-wide"
+  },
+  {
+    "name": "Bothan",
+    "size": "Medium",
+    "speed": "30 ft.",
+    "asi": "Your Intelligence score increases by 2, and your Dexterity score increases by 1.",
+    "vision": "Normal",
+    "languages": "You can speak, read, and write Galactic Basic and Bothese.",
+    "traits": [
+      "Medium: Speed.",
+      "Naturally Stealthy: You can attempt to hide even when you are obscured only by a creature that is your size or larger than you.",
+      "Nimble Escape: You can take the Disengage or Hide action as a bonus action on each of your turns.",
+      "Versatile Expertise: You gain proficiency in one skill of your choice.",
+      "Shrewd: You are proficient in the Insight and Deception skills."
+    ],
+    "typicalHomeworld": "Galaxy-wide"
+  },
+  {
+    "name": "Cathar",
+    "size": "Medium",
+    "speed": "30 ft.",
+    "asi": "Your Dexterity score increases by 2, and your Charisma score increases by 1.",
+    "vision": "Darkvision 60 ft.",
+    "languages": "You can speak, read, and write Galactic Basic and Catharese.",
+    "traits": [
+      "Medium: Speed.",
+      "Cat's Claws: Your unarmed strikes deal 1d6 kinetic damage and have the finesse property.",
+      "Darkvision: Your vision can easily cut through darkness.",
+      "Leonine Agility: Your reflexes and agility allow you to move with a burst of speed.",
+      "Silent Step: You have proficiency in the Stealth skill.",
+      "Treeclimber: You have a climbing speed of 30 feet."
+    ],
+    "typicalHomeworld": "Galaxy-wide"
+  },
+  {
+    "name": "Cerean",
+    "size": "Medium",
+    "speed": "30 ft.",
+    "asi": "Your Intelligence score increases by 2, and your Wisdom score increases by 1.",
+    "vision": "Normal",
+    "languages": "You can speak, read, and write Galactic Basic and Cerean.",
+    "traits": [
+      "Medium: Speed.",
+      "Intuitive Initiative: You can choose to reroll Initiative checks, but you must use the new roll.",
+      "Natural Instinct: You have proficiency with Nature or Perception (your choice).",
+      "Prediction: You can embrace the Force and use your advanced insight to predict likely outcomes, allowing you to turn failures into successes.",
+      "Second Heart: When you are reduced to 0 hit points but not killed outright, you can drop to 1 hit point instead.",
+      "Trance: You only need 3 hours of sleep during a long rest to gain its benefits, instead of 6."
+    ],
+    "typicalHomeworld": "Galaxy-wide"
+  },
+  {
+    "name": "Chiss",
+    "size": "Medium",
+    "speed": "30 ft.",
+    "asi": "Your Intelligence score increases by 2, and your Charisma score increases by 1.",
+    "vision": "Darkvision 60 ft.",
+    "languages": "You can speak, read, and write Galactic Basic, Cheunh, and your choice of Minnisiat or Sy Bisti.",
+    "traits": [
+      "Medium: Speed.",
+      "Martial Proficiency: You have proficiency with light and medium armor as well as the heavy pistol and sniper rifle.",
+      "Politically Minded: You have proficiency in the Insight skill.",
+      "Tech Resistance: Growing up around technology leaves an impact on chiss.",
+      "Superior Darkvision: Your vision can easily cut through darkness."
+    ],
+    "typicalHomeworld": "Galaxy-wide"
+  },
+  {
+    "name": "Devaronian",
+    "size": "Medium",
+    "speed": "30 ft.",
+    "asi": "Your Constitution score increases by 2, and your Charisma score increases by 1.",
+    "vision": "Normal",
+    "languages": "You can speak, read, and write Galactic Basic and Devaronese.",
+    "traits": [
+      "Medium: Speed.",
+      "Curiosity: You have proficiency with Survival or Investigation (your choice).",
+      "Heat Adaptation: You have advantage on Constitution saving throws made to avoid exhaustion due to extreme heat.",
+      "Jungle Dweller: Growing up in the jungles of Devaron has left an impact.",
+      "Silver Tongue: You have proficiency with Deception or Persuasion (your choice).",
+      "Tech Resistance: Growing up around technology leaves an impact on devaronians."
+    ],
+    "typicalHomeworld": "Galaxy-wide"
+  },
+  {
+    "name": "Droid, Class I",
+    "size": "Medium",
+    "speed": "25 ft.",
+    "asi": "Your Intelligence score increases by 2, and your Wisdom or Charisma score increases by 1.",
+    "vision": "Normal",
+    "languages": "You can speak, read, and write Galactic Basic and one language of your choice.",
+    "traits": [
+      "Medium: Speed.",
+      "Type: Your creature type is droid.",
+      "Armor Integration: You can not wear armor, but you can have the armor professionally integrated into your chassis over the course of a long rest.",
+      "Droid Resistances: You are resistant to necrotic, poison, and psychic damage, and are immune to poison and disease.",
+      "Droid Systems: You do not need to eat, drink, or breathe.",
+      "Droid Vulnerabilities: You are vulnerable to ion damage."
+    ],
+    "typicalHomeworld": "Galaxy-wide"
+  },
+  {
+    "name": "Droid, Class II",
+    "size": "Medium",
+    "speed": "25 ft.",
+    "asi": "Your Intelligence score increases by 2, and your Dexterity or Wisdom score increases by 1.",
+    "vision": "Normal",
+    "languages": "You can speak, read, and write Binary.",
+    "traits": [
+      "Small: Speed.",
+      "Type: Your creature type is droid.",
+      "Armor Integration: You can not wear armor, but you can have the armor professionally integrated into your chassis over the course of a long rest.",
+      "Droid Resistances: You are resistant to necrotic, poison, and psychic damage, and are immune to poison and disease.",
+      "Droid Systems: You do not need to eat, drink, or breathe.",
+      "Droid Vulnerabilities: You are vulnerable to ion damage."
+    ],
+    "typicalHomeworld": "Galaxy-wide"
+  },
+  {
+    "name": "Droid, Class III",
+    "size": "Medium",
+    "speed": "25 ft.",
+    "asi": "Your Charisma score increases by 2, and your Intelligence or Wisdom score increases by 1.",
+    "vision": "Normal",
+    "languages": "You can speak, read, and write all registered languages.",
+    "traits": [
+      "Medium: Speed.",
+      "Type: Your creature type is droid.",
+      "Armor Integration: You can not wear armor, but you can have the armor professionally integrated into your chassis over the course of a long rest.",
+      "Droid Resistances: You are resistant to necrotic, poison, and psychic damage, and are immune to poison and disease.",
+      "Droid Systems: You do not need to eat, drink, or breathe.",
+      "Droid Vulnerabilities: You are vulnerable to ion damage."
+    ],
+    "typicalHomeworld": "Galaxy-wide"
+  },
+  {
+    "name": "Droid, Class IV",
+    "size": "Medium",
+    "speed": "30 ft.",
+    "asi": "Your Constitution score increases by 2, and your Strength or Dexterity score increases by 1.",
+    "vision": "Normal",
+    "languages": "You can speak, read, and write Galactic Basic and one language of your choice.",
+    "traits": [
+      "Medium: Speed.",
+      "Type: Your creature type is droid.",
+      "Armor Integration: You can not wear armor, but you can have the armor professionally integrated into your chassis over the course of a long rest.",
+      "Droid Resistances: You are resistant to necrotic, poison, and psychic damage, and are immune to poison and disease.",
+      "Droid Systems: You do not need to eat, drink, or breathe.",
+      "Droid Vulnerabilities: You are vulnerable to ion damage."
+    ],
+    "typicalHomeworld": "Galaxy-wide"
+  },
+  {
+    "name": "Droid, Class V",
+    "size": "Medium",
+    "speed": "30 ft.",
+    "asi": "Your Strength score increases by 2, and your Dexterity or Constitution score increases by 1.",
+    "vision": "Normal",
+    "languages": "You can speak, read, and write Binary.",
+    "traits": [
+      "Medium: Speed.",
+      "Type: Your creature type is droid.",
+      "Armor Integration: You can not wear armor, but you can have the armor professionally integrated into your chassis over the course of a long rest.",
+      "Droid Resistances: You are resistant to necrotic, poison, and psychic damage, and are immune to poison and disease.",
+      "Droid Systems: You do not need to eat, drink, or breathe.",
+      "Droid Vulnerabilities: You are vulnerable to ion damage."
+    ],
+    "typicalHomeworld": "Galaxy-wide"
+  },
+  {
+    "name": "Duros",
+    "size": "Medium",
+    "speed": "30 ft.",
+    "asi": "Your Dexterity score increases by 2, and your Intelligence score increases by 1.",
+    "vision": "Darkvision 60 ft.",
+    "languages": "You can speak, read, and write Galactic Basic and Durese.",
+    "traits": [
+      "Medium: Speed.",
+      "Darkvision: You have a keen eyesight, especially in the dark.",
+      "Galactic Traveler: You have proficiency in the Piloting and Lore skills.",
+      "Navigators: You have proficiency in surveyor's implements.",
+      "Superior Memory: You can double your proficiency bonus for it when you make an Intelligence (Lore) check to recall information you have learned, or to recall the details of your experiences.",
+      "Tech Resistance: Growing up around technology leaves an impact on duros."
+    ],
+    "typicalHomeworld": "Galaxy-wide"
+  },
+  {
+    "name": "Ewok",
+    "size": "Medium",
+    "speed": "25 ft.",
+    "asi": "Your Dexterity score increases by 2, and your Constitution score increases by 1.",
+    "vision": "Normal",
+    "languages": "You can speak, read, and write Ewokese.",
+    "traits": [
+      "Small: Speed.",
+      "Crude Weapon Specialists: Ewoks are used to making do with less.",
+      "Keen Smell: You have advantage on Wisdom (Perception) checks that rely on smell.",
+      "Mask of the Wild: You can attempt to hide even when you are only lightly obscured by foliage, heavy rain, falling snow, mist, and other natural phenomena.",
+      "Musical Culture: Ewoks incorporate music in their celebrations and rituals.",
+      "Natural Survivalist: You have proficiency in Nature and Survival."
+    ],
+    "typicalHomeworld": "Galaxy-wide"
+  },
+  {
+    "name": "Gamorrean",
+    "size": "Medium",
+    "speed": "30 ft.",
+    "asi": "Your Strength score increases by 2, and your Constitution score increases by 1.",
+    "vision": "Normal",
+    "languages": "You can speak, read, and write Gamorrese.",
+    "traits": [
+      "Medium: Speed.",
+      "Gamorrean Toughness: Your hit point maximum increases by 1, and it increases by 1 every time you gain a level.",
+      "Constitution saving throws: Gamorrean Weaponry.",
+      "Savage Attacks: When you score a critical hit with a melee weapon attack, you can roll one of the weapon's damage dice one additional time and add it to the extra damage of the critical hit."
+    ],
+    "typicalHomeworld": "Galaxy-wide"
+  },
+  {
+    "name": "Gungan",
+    "size": "Medium",
+    "speed": "30 ft.",
+    "asi": "Your Dexterity score increases by 2, and your Strength score increases by 1.",
+    "vision": "Darkvision 60 ft.",
+    "languages": "You can speak, read, and write Galactic Basic and Gungan.",
+    "traits": [
+      "Medium: Speed.",
+      "Amphibious: You can breathe air and water.",
+      "Darkvision: Accustomed to life underwater, you have superior vision in low light conditions.",
+      "Flexible: You have advantage on Dexterity (Acrobatics) checks that involve flexibility.",
+      "Heat Sensitivity: You have disadvantage on Constitution saving throws made to avoid exhaustion due to extreme heat.",
+      "Martial Proficiency: You have proficiency with light and medium armor as well as the techstaff and vibropike."
+    ],
+    "typicalHomeworld": "Galaxy-wide"
+  },
+  {
+    "name": "Human",
+    "size": "Medium",
+    "speed": "30 ft.",
+    "asi": "One ability score of your choice increases by 2, and two other ability scores of your choice increase by 1.",
+    "vision": "Normal",
+    "languages": "You can speak, read, and write Galactic Basic and one extra language of your choice.",
+    "traits": [
+      "Medium: Speed.",
+      "Defiant: Humans are known to be stubborn and often refuse to give up, even against the worst odds.",
+      "Human Versatility: You gain proficiency in one skill, one tool, and one weapon of your choice."
+    ],
+    "typicalHomeworld": "Galaxy-wide"
+  },
+  {
+    "name": "Ithorian",
+    "size": "Medium",
+    "speed": "30 ft.",
+    "asi": "Your Charisma score increases by 2, and your Wisdom score increases by 1.",
+    "vision": "Normal",
+    "languages": "You can speak, read, and write Ithorese.",
+    "traits": [
+      "Medium: Speed.",
+      "Call for Peace: As an action on your turn, you can emphatically demand that your foes embrace peace, thereby distracting them.",
+      "Hold Breath: Ithorians have a great lung capacity and can hold their breath for up to 15 minutes at a time.",
+      "Law of Life: Ithorians have a sacred respect for the natural world, taking great care to preserve and study it.",
+      "Sonic Scream: As an action, you can violently expel air in a 15-foot cone."
+    ],
+    "typicalHomeworld": "Galaxy-wide"
+  },
+  {
+    "name": "Jawa",
+    "size": "Medium",
+    "speed": "25 ft.",
+    "asi": "Your Dexterity score increases by 2, and your Intelligence score increases by 1.",
+    "vision": "Darkvision 60 ft.",
+    "languages": "You can speak, read, and write Jawaese (and the Jawa Trade Language).",
+    "traits": [
+      "Small: Speed.",
+      "Darkvision: You have a keen eyesight, especially in the dark.",
+      "Beg: As an action on your turn, you can cower pathetically to distract nearby foes.",
+      "Heat Adaptation: You have advantage on Constitution saving throws made to avoid exhaustion due to extreme heat.",
+      "Tech Dabbler: You know the ion blast at-will tech power.",
+      "Intelligence: You do not require use of a wristpad for these powers."
+    ],
+    "typicalHomeworld": "Galaxy-wide"
+  },
+  {
+    "name": "Kel Dor",
+    "size": "Medium",
+    "speed": "30 ft.",
+    "asi": "Your Wisdom score increases by 2, and your Dexterity score increases by 1.",
+    "vision": "Darkvision 60 ft.",
+    "languages": "You can speak, read, and write Galactic Basic and Kel Dor.",
+    "traits": [
+      "Medium: Speed.",
+      "Darkvision: Your natural evolution allows you to see what others do not in dim and dark conditions.",
+      "Foreign Biology: You cannot breathe oxygen.",
+      "Life in the Void: You have resistance to necrotic damage, and while exposed to the vacuum of space, you can survive for a number of hours equal to your Constitution modifier (minimum 1 hour), instead of a number of rounds.",
+      "Telepathy: You can communicate telepathically with creatures within 30 feet of you."
+    ],
+    "typicalHomeworld": "Galaxy-wide"
+  },
+  {
+    "name": "Mon Calamari",
+    "size": "Medium",
+    "speed": "30 ft.",
+    "asi": "Your Charisma score increases by 2, and your Intelligence or Wisdom score increases by 1.",
+    "vision": "Darkvision 60 ft.",
+    "languages": "You can speak, read, and write Galactic Basic, Mon Cal, and one language of your choice.",
+    "traits": [
+      "Medium: Speed.",
+      "Amphibious: You can breathe air and water.",
+      "Darkvision: Accustomed to life underwater, you have superior vision in low light conditions.",
+      "Mon Calamari Resistance: You have advantage on saving throws against effects that grant the slowed condition and you have resistance against cold damage (explained in chapter 9).",
+      "Musical: You have proficiency in one musical instrument of your choice.",
+      "Swim: You have a swimming speed of 30 feet."
+    ],
+    "typicalHomeworld": "Galaxy-wide"
+  },
+  {
+    "name": "Nautolan",
+    "size": "Medium",
+    "speed": "30 ft.",
+    "asi": "Your Dexterity score increases by 2, and your Wisdom score increases by 1.",
+    "vision": "Darkvision 60 ft.",
+    "languages": "You can speak, read, and write Galactic Basic and Nautila.",
+    "traits": [
+      "Medium: Speed.",
+      "Acute Smell: Whenever you make a Wisdom (Perception) check involving smell, you are considered to have expertise in the Perception skill.",
+      "Amphibious: You can breathe air and water.",
+      "Darkvision: Accustomed to life underwater, you have superior vision in low light conditions.",
+      "Hide: You have a thick hide.",
+      "Dexterity modifier: Natural Empathy."
+    ],
+    "typicalHomeworld": "Galaxy-wide"
+  },
+  {
+    "name": "Rodian",
+    "size": "Medium",
+    "speed": "30 ft.",
+    "asi": "Your Dexterity score increases by 2, and your Constitution score increases by 1.",
+    "vision": "Darkvision 60 ft.",
+    "languages": "You can speak, read, and write Galactic Basic and Rodese.",
+    "traits": [
+      "Medium: Speed.",
+      "Adept Climbers: You have a climbing speed of 30 feet.",
+      "Darkvision: Your vision can easily cut through darkness.",
+      "Keen Hearing and Smell: You have advantage on Wisdom (Perception) checks that involve hearing or smell.",
+      "Stalking Hunter: You have proficiency in the Survival and Stealth skills."
+    ],
+    "typicalHomeworld": "Galaxy-wide"
+  },
+  {
+    "name": "Sith Pureblood",
+    "size": "Medium",
+    "speed": "30 ft.",
+    "asi": "Your Charisma score increases by 2, and your Strength or Dexterity score increases by 1.",
+    "vision": "Darkvision 60 ft.",
+    "languages": "You can speak, read, and write Galactic Basic and Sith.",
+    "traits": [
+      "Medium: Speed.",
+      "Darkvision: Your vision can easily cut through darkness.",
+      "Force-Sensitive: You know the denounce at-will force power.",
+      "Charisma for these powers: Keen Senses.",
+      "Perception skill: Menacing.",
+      "Intimidation skill: Languages."
+    ],
+    "typicalHomeworld": "Galaxy-wide"
+  },
+  {
+    "name": "Togruta",
+    "size": "Medium",
+    "speed": "30 ft.",
+    "asi": "Your Wisdom score increases by 2, and your Strength or Dexterity score increases by 1.",
+    "vision": "Normal",
+    "languages": "You can speak, read, and write Galactic Basic and Togruti.",
+    "traits": [
+      "Medium: Speed.",
+      "Mask of the Wild: You can attempt to hide even when you are only lightly obscured by foliage, heavy rain, falling snow, mist, and other natural phenomena.",
+      "Montral Reception: You have tremorsense out to 30 feet.",
+      "Wild Hunters: You have proficiency in the Survival skill."
+    ],
+    "typicalHomeworld": "Galaxy-wide"
+  },
+  {
+    "name": "Trandoshan",
+    "size": "Medium",
+    "speed": "30 ft.",
+    "asi": "Your Strength score increases by 2, and your Wisdom score increases by 1.",
+    "vision": "Darkvision 60 ft.",
+    "languages": "You can speak, read, and write Galactic Basic and Dosh.",
+    "traits": [
+      "Medium: Speed.",
+      "Claws: Your claws are natural weapons, which you can use to make unarmed strikes.",
+      "Darkvision: Your vision can easily cut through darkness.",
+      "Hide: You have a thick hide.",
+      "Dexterity modifier: Regenerative.",
+      "Saving Face: Trandoshans are careful not to show weakness in front of their allies, for fear of losing status."
+    ],
+    "typicalHomeworld": "Galaxy-wide"
+  },
+  {
+    "name": "Tusken",
+    "size": "Medium",
+    "speed": "30 ft.",
+    "asi": "Your Constitution score increases by 2, and your Strength or Charisma score increases by 1.",
+    "vision": "Normal",
+    "languages": "You can speak Tusken, and speak, read, and write Galactic Basic.",
+    "traits": [
+      "Medium: Speed.",
+      "Aggressive: As a bonus action, you can move up to your speed toward an enemy of your choice that you can see or hear.",
+      "Animal Handler: You have proficiency in the Animal Handling skill.",
+      "Desert Protection: You have advantage on saving throws against being blinded.",
+      "Fearsome Roar: Once per day, you can cast the fear force power.",
+      "Survivors of the Sands: You have proficiency in the Survival skill."
+    ],
+    "typicalHomeworld": "Galaxy-wide"
+  },
+  {
+    "name": "Twi'Lek",
+    "size": "Medium",
+    "speed": "30 ft.",
+    "asi": "Your Charisma score increases by 2, and your Dexterity score increases by 1.",
+    "vision": "Darkvision 60 ft.",
+    "languages": "You can speak, read, and write Galactic Basic and Twi'leki.",
+    "traits": [
+      "Medium: Speed.",
+      "Charismatic: You have proficiency with Deception or Persuasion (your choice).",
+      "Darkvision: Your vision can easily cut through darkness.",
+      "Elegant Dancers: You have proficiency in the Performance skill.",
+      "Natural Antitoxins: You have advantage on saving throws against poison and disease, and you have resistance against poison damage (explained in Chapter 9).",
+      "Unarmed Combatant: Your unarmed strikes deal 1d4 kinetic damage and have the finesse property."
+    ],
+    "typicalHomeworld": "Galaxy-wide"
+  },
+  {
+    "name": "Weequay",
+    "size": "Medium",
+    "speed": "30 ft.",
+    "asi": "Your Constitution score increases by 2, and your Wisdom or Charisma score increases by 1.",
+    "vision": "Normal",
+    "languages": "You can speak, read, and write Galactic Basic and Sriluurian.",
+    "traits": [
+      "Medium: Speed.",
+      "Keen Smell: You have advantage on Wisdom (Perception) checks that rely on smell.",
+      "Savage Attacks: When you score a critical hit with a melee weapon attack, you can roll one of the weapon's damage dice one additional time and add it to the extra damage of the critical hit.",
+      "Tanned: You have tough, leathery skin.",
+      "Dexterity modifier: Additionally, You have advantage on Constitution saving throws made to avoid exhaustion due to extreme heat.",
+      "Weapon Training: You have proficiency in two vibroweapons or blasters of your choice."
+    ],
+    "typicalHomeworld": "Galaxy-wide"
+  },
+  {
+    "name": "Wookiee",
+    "size": "Medium",
+    "speed": "30 ft.",
+    "asi": "Your Strength score increases by 2, and your Constitution score increases by 1.",
+    "vision": "Darkvision 60 ft.",
+    "languages": "You can speak, read, and write Shyriiwook.",
+    "traits": [
+      "Medium: Speed.",
+      "Claws: Your claws are natural weapons, which you can use to make unarmed strikes.",
+      "Darkvision: Your vision can easily cut through darkness.",
+      "Hide: You have a thick hide.",
+      "Dexterity modifier: Additionally, you have advantage on Constitution saving throws made to avoid exhaustion due to extreme cold.",
+      "Menacing: You have proficiency in the Intimidation skill."
+    ],
+    "typicalHomeworld": "Galaxy-wide"
+  },
+  {
+    "name": "Zabrak",
+    "size": "Medium",
+    "speed": "30 ft.",
+    "asi": "Your Constitution score increases by 2, and your Strength or Dexterity score increases by 1.",
+    "vision": "Normal",
+    "languages": "You can speak, read, and write Galactic Basic and Zabraki.",
+    "traits": [
+      "Medium: Speed.",
+      "Coercive: You have proficiency with Persuasion or Intimidation (your choice).",
+      "Crafters: You have proficiency with one set of artisan's implements of your choice.",
+      "Second Heart: When you are reduced to 0 hit points but not killed outright, you can drop to 1 hit point instead.",
+      "Toughness: Your hit point maximum increases by 1, and it increases by 1 every time you gain a level.",
+      "Unarmed Combatant: Your unarmed strikes deal 1d4 kinetic damage and have the finesse property."
+    ],
+    "typicalHomeworld": "Galaxy-wide"
+  }
+]

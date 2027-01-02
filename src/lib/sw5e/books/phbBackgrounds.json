@@ -1,0 +1,122 @@
+[
+  {
+    "name": "Agent",
+    "skills": "Choose two from Deception, Investigation, Lore, and Persuasion",
+    "toolsOrLanguages": "Two of your choice",
+    "feature": "SAFE: HAVEN As a faction agent, you have access to a secret network of supporters and operatives who can provide assistance on your adventures."
+  },
+  {
+    "name": "Bounty Hunter",
+    "skills": "Choose two from Deception, Insight, Persuasion, and Stealth",
+    "toolsOrLanguages": "Your choice of demolitions kit, security kit, or slicer's kit",
+    "feature": "EAR: TO THE GROUND You are in frequent contact with people in the segment of society that your chosen quarries move through."
+  },
+  {
+    "name": "Criminal",
+    "skills": "Choose two from Deception, Intimidation, Sleight of Hand, and Stealth",
+    "toolsOrLanguages": "One type of gaming set, your choice of demolitions kit, security kit, or slicer's kit",
+    "feature": "CRIMINAL: CONTACT You have a reliable and trustworthy contact who acts as your liaison to a network of other criminals."
+  },
+  {
+    "name": "Entertainer",
+    "skills": "Choose two from Acrobatics, Insight, Performance, and Sleight of Hand",
+    "toolsOrLanguages": "Disguise kit, one type of musical instrument",
+    "feature": "BY: POPULAR DEMAND You can always find a place to perform, usually in an inn or cantina but possibly with a circus, at a theater, or even in a noble's court."
+  },
+  {
+    "name": "Force Adept",
+    "skills": "Choose two from Deception, Insight, Perception, and Persuasion",
+    "toolsOrLanguages": "Two of your choice of artisan's 7 implements, gaming sets, or musical instruments",
+    "feature": "GUIDED: BY THE FORCE When you attempt to learn a piece of knowledge, you 1 often instinctively know where or from whom you can obtain it."
+  },
+  {
+    "name": "Gambler",
+    "skills": "Choose two from Deception, Insight, Intimidation, and Sleight of Hand",
+    "toolsOrLanguages": "Two types of gaming sets",
+    "feature": "LET'S: MAKE IT INTERESTING You can convince nearly anyone to put up something they aren't normally willing to part with (property or information) in a game of chance."
+  },
+  {
+    "name": "Investigator",
+    "skills": "Choose two from Insight, Investigation, Perception, and Survival",
+    "toolsOrLanguages": "Two of your choice",
+    "feature": "WATCHER'S: EYE Your experience in enforcing the law, and dealing with lawbreakers, gives you a feel for local laws and criminals."
+  },
+  {
+    "name": "Jedi",
+    "skills": "Choose two from Insight, Investigation, Lore, and Persuasion",
+    "toolsOrLanguages": "Artificer's tools",
+    "feature": "SHELTER: OF THE FAITHFUL As a Jedi, you command the respect of those who are loyal to the Jedi Order."
+  },
+  {
+    "name": "Mandalorian",
+    "skills": "Choose two from Athletics, Intimidation, Piloting, and Survival",
+    "toolsOrLanguages": "One set of artisan's implements",
+    "feature": "CHILD: OF MANDALORE Other Mandalorians know, and will look out for you."
+  },
+  {
+    "name": "Mercenary",
+    "skills": "Choose two from Athletics, Investigation, Persuasion, and Piloting",
+    "toolsOrLanguages": "One type of gaming set",
+    "feature": "MERCENARY: LIFE You know the mercenary life as only someone who has experienced it can."
+  },
+  {
+    "name": "Noble",
+    "skills": "Choose two from Deception, Insight, Lore, and Persuasion",
+    "toolsOrLanguages": "One type of gaming set",
+    "feature": "POSITION: OF PRIVILEGE Thanks to your noble birth, people are inclined to think the best of you."
+  },
+  {
+    "name": "Nomad",
+    "skills": "Choose two from Animal Handling, Athletics, Medicine, and Survival",
+    "toolsOrLanguages": "One type of musical instrument",
+    "feature": "WANDERER: You have an excellent memory for maps and geography, and you can always recall the general layout of terrain, settlements, and other features around you."
+  },
+  {
+    "name": "Outlaw",
+    "skills": "Choose two from Acrobatics, Athletics, Insight, and Survival",
+    "toolsOrLanguages": "Disguise kit",
+    "feature": "NOTORIOUS: Since you come from the ranks of the common folk, you fit among them with ease."
+  },
+  {
+    "name": "Pirate",
+    "skills": "Choose two from Athletics, Deception, Intimidation, and Piloting",
+    "toolsOrLanguages": "One type of gaming set, your choice of demolitions kit, security kit, or slicer's kit",
+    "feature": "GALACTIC: SCOURGE You've been from one end of the galaxy to the other."
+  },
+  {
+    "name": "Scientist",
+    "skills": "Choose two from Lore, Medicine, Nature, and Technology",
+    "toolsOrLanguages": "One of your choice",
+    "feature": "SCIENTIFIC: METHOD You are well acquainted with your field of research from having read numerous journals or having attended scientific conferences."
+  },
+  {
+    "name": "Scoundrel",
+    "skills": "Choose two from Deception, Insight, Performance, and Sleight of Hand",
+    "toolsOrLanguages": "Disguise Kit, Forgery Kit",
+    "feature": "FALSE: IDENTITY You have created a second identity that includes documentation, established acquaintances, and disguises that allow you to assume that persona."
+  },
+  {
+    "name": "Sith",
+    "skills": "Choose two from Deception, Insight, Intimidation, and Lore",
+    "toolsOrLanguages": "Artificer's tools",
+    "feature": "FEARED: As a Sith, you instill fear in those who are aware of your standing."
+  },
+  {
+    "name": "Smuggler",
+    "skills": "Choose two from Deception, Piloting, Sleight of Hand, and Stealth",
+    "toolsOrLanguages": "One type of gaming set and your choice of demolitions kit, security kit, or slicer's kit",
+    "feature": "CAREFUL: SELECTION Some close brushes with the law have taught you that not every city guard can be bribed, and some people are simply too keen to miss minute discrepancies."
+  },
+  {
+    "name": "Soldier",
+    "skills": "Choose two from Athletics, Intimidation, Persuasion, and Piloting",
+    "toolsOrLanguages": "One type of gaming set",
+    "feature": "MILITARY: RANK You have a military rank from your career as a soldier."
+  },
+  {
+    "name": "Spacer",
+    "skills": "Choose two from Insight, Investigation, Piloting, and Technology",
+    "toolsOrLanguages": "Your choice of chef's kit, mechanic's kit, or one type of gaming set",
+    "feature": "WELL-TRAVELED: As a spacer, you've been from one end of the galaxy to the other."
+  }
+]

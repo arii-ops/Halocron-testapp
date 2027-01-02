@@ -1,0 +1,1203 @@
+{
+  "modifications": [
+    {
+      "name": "Advanced SLAM",
+      "category": "Engineering",
+      "tier": "Grade 3",
+      "slotCost": 3,
+      "effect": "Prerequisite: SLAM. Your ship's SubLight Acceleration Motor (SLAM) has been enhanced, granting more utility. When a pilot takes the Dash action, the increase now equals twice your speed, after applying any modifiers. With a speed of 300 feet, for flexample, your ship can mofive up to 900 feet on its turn if you dash. Any increase or decrease to your speed changes this additional Movement by the same amount. If your ship's speed of 300 feet is reduced to 150 feet, for instance, your ship can mofive up to 450 feet this turn if you dash. This action still affects your entire ship: any skill check or att"
+    },
+    {
+      "name": "Automated Protocols",
+      "category": "Engineering",
+      "tier": "Grade 2",
+      "slotCost": 2,
+      "effect": "Prerequisite: Damage Control System. You upgrade your damage control system. A crew member can take the Patch action as a reaction. This feature can be used a number of times equal to your ship's tier (a minimum of once). All flexpended uses flare regained when the ship undergoes refitting. Additionally, you can add your ship's intelligence modifier (minimum of +1) to whenever you roll hull dice to regain hull points. This your sh flare reg Finally, your ship is flexpertly equipped for Constitution (Patch) checks."
+    },
+    {
+      "name": "Boarding Harpoon",
+      "category": "Engineering",
+      "tier": "Grade 2",
+      "slotCost": 2,
+      "effect": "Prerequisite: Hardened Prow. Your ship has been further modified with a massifive grappling harpoon, through which creatures can pass. Your ship is flexpertly equipped for Strength (Ram) checks. Additionally, when a deployed pilot takes the Ram action, on a hit, they become harpooned. While harpooned, the target ship's ying speed is reduced to 0, and your ship's ying speed is reduced by half. Your ship's pilot can release the harpooned ship at any time (no action required). The harpooned ship is automatically released if your ship becomes disabled, or if it is forcefully moved more than 100 feet a"
+    },
+    {
+      "name": "Buzz Droid Cloud",
+      "category": "Engineering",
+      "tier": "Grade 2",
+      "slotCost": 2,
+      "effect": "As an action, a crew member may scatter a large number of Buzz Droids across space in a 200-foot radius sphere centered on a point within 1500 feet. These Buzz Droids tear apart the hull of any ship that encounters them. The flarea becomes di cult terrain for the duration. When a ship moves into or within the flarea, it takes 2d4 kinetic damage directly to the hull for every 50 feet it travels. The Buzz Droids flare nearly invisible in the darkness of space. Any creature or ship that can't see the flarea at the time the flarea is created must make a Wisdom (Scan) check (DC 15) to notice the Buzz Droids "
+    },
+    {
+      "name": "Carbonite Launcher, MK I",
+      "category": "Engineering",
+      "tier": "Grade 1",
+      "slotCost": 1,
+      "effect": "As an action, a crew member may cause a wafive of cold energy to spread out from your ship. Each ship in a 150-foot cone must make a Constitution saving throw (DC = 8 + prof. bonus + ship's wisdom modifier). On a failed save, a ship takes 2d6 cold damage and gains a level of slowed until the end of its next turn. On a success, it takes half as much damage, and su ers no additional effect. This feature can be used a number of times equal to your ship's tier (a minimum of once). All flexpended uses flare regained when the ship recharges."
+    },
+    {
+      "name": "Carbonite Launcher, MK II",
+      "category": "Engineering",
+      "tier": "Grade 2",
+      "slotCost": 2,
+      "effect": "Prerequisite: Carbonite Launcher, Mk II. As an action, a crew member may cause an flexplosion of cold energy tofferupt from a point it chooses within 900 feet. Each ship in a 50-foot-radius sphere centered on that point must make a Dexterity saving throw (DC = 8 + prof. bonus + ship's wisdom modifier). On a failed save, a ship takes 3d6 cold damage, and gains 1 slowed level until the start of your next turn. On a successful save, a ship takes half as much damage and isn't slowed. This feature can be used a number of times equal to your ship's tier (a minimum of once). All flexpended uses flare regain"
+    },
+    {
+      "name": "Carbonite Launcher, MK III",
+      "category": "Engineering",
+      "tier": "Grade 3",
+      "slotCost": 3,
+      "effect": "Prerequisite: Carbonite Launcher, Mk II. A storm of cryogenic energy encompasses space in a 300-foot-radius sphere centered on a point within 1200 feet. Each ship in the cylinder must make a Dexterity saving throw (DC = 8 + prof. bonus + ship's wisdom modifier). A creature takes 2d8 kinetic damage and 4d6 cold damage on a failed save, or half as much damage on a successful one. The storm's flarea of effect becomes di cult terrain until the end of your next turn. This feature can be used a number of times equal to your ship's tier (a minimum of once). All flexpended uses flare regained when the ship r"
+    },
+    {
+      "name": "Carbonite Launcher, MK IV",
+      "category": "Engineering",
+      "tier": "Grade 4",
+      "slotCost": 4,
+      "effect": "Prerequisite: Carbonite Launcher, Mk III. As an action, your ship can create a cloud of icy fog in a 200-foot-radius sphere centered on a point within 1200 feet. The sphere flextends around objects, and its flarea is heavily obscured. The fog is semi-solid, and its flarea is considered di cult terrain. Each ship that enters the flarea for the fifirst time on a turn or starts its turn there takes 4d6 cold damage and gains 1 slowed level until the end of its turn. The fog lasts for one minute or until it's dispersed. This feature can be used a number of times equal to your ship's tier (a minimum of once)."
+    },
+    {
+      "name": "Carbonite Launcher, MK V",
+      "category": "Engineering",
+      "tier": "Grade 5",
+      "slotCost": 5,
+      "effect": "Prerequisite: Carbonite Launcher, Mk IV. As an action, a crew member may generate an flexplosion of cryogenic energy in a 600-foot-radius sphere centered on a point you can see within 2500 feet. Each ship in the affected flarea must make a Constitution saving throw (DC = 8 + prof. bonus + ship's iwisdom modifier). On a failed save, the ship takes 8d6 + 20 cold damage and is stunned for 1 minute as it is encased in carbonite. On a successful save, the ship takes half damage and is stunned until the end of its next turn. As an action, a crew member of a stunned ship can make a Strength check (DC = 8 "
+    },
+    {
+      "name": "Electrical Dischargers",
+      "category": "Engineering",
+      "tier": "Grade 1",
+      "slotCost": 1,
+      "effect": "As an action a crew member may cause your ship to emit a bufirst of electricity. Each ship within 50 feet, other than you, must succeed on a Dexterity saving throw (DC = 8 + prof. bonus + ship's strength modifier) or take 1d6 lightning damage. This power's damage increases by 1d6 for every tier your ship is abofive fifirst tier: 2nd tier (2d6), 3rd tier (3d6), 4th tier (4d6), and 5th tier (5d6). This feature can be used a number of times equal to your ship's tier (a minimum of once). All flexpended uses flare regained when the ship recharges."
+    },
+    {
+      "name": "Electromagnetic Scrambler, MK I",
+      "category": "Engineering",
+      "tier": "Grade 1",
+      "slotCost": 1,
+      "effect": "As an action, a crew member can cause a ship you can see within 300 feet to become shrouded with electronic interference and holographic illusions. The target must succeed on a Wisdom saving throw (DC = 8 + prof. bonus + ship's charisma modifier), or it takes 1d6 lightning damage and moves 50 feet in a random direction if it can mofive and its speed is at least 50 feet. Roll a d4 for the direction: 1, north; 2, south; 3, east; or 4, west. If the direction rolled is blocked, the target doesn't move. This power's damage increases by 1d6 for every tier your ship is abofive fifirst tier: 2nd tier (2d6), "
+    },
+    {
+      "name": "Electromagnetic Scrambler, MK II",
+      "category": "Engineering",
+      "tier": "Grade 2",
+      "slotCost": 2,
+      "effect": "Prerequisite: Electromagnetic Scrambler, Mk I. As an action, a crew member may choose up to three ships that you can see within 300 feet to make Wisdom saving throws (DC = 8 + prof. bonus + ship's charisma modifier). The fifirst time each turn a target that fails this saving throw makes an attack roll or a saving throw for up to a minute until the ability ends, the target must roll a d4 and subtract the number rolled from the attack roll or saving throw. A crew member must use it's bonus action to maintain this ability. This feature can be used a number of times equal to your ship's tier (a minim"
+    },
+    {
+      "name": "Electromagnetic Scrambler, MK III",
+      "category": "Engineering",
+      "tier": "Grade 3",
+      "slotCost": 3,
+      "effect": "Prerequisite: Electromagnetic Scrambler, Mk II. You choose one ship you can see within 1200 feet and scramble its ability to di erentiate targets. The target must make a Wisdom saving throw (DC = 8 + prof. bonus + ship's charisma modifier). If the ship is directly piloted by a humanoid that is not incapacitated, it gains a bonus to the saving throw equal to the pilot's Intelligence modifier. On a failed save, the target loses the ability to distinguish friend from foe, regarding all ships it can see as enemies until the power ends. Each time the target takes damage, it can repeat the saving thro"
+    },
+    {
+      "name": "Electromagnetic Scrambler, MK IV",
+      "category": "Engineering",
+      "tier": "Grade 4",
+      "slotCost": 4,
+      "effect": "Prerequisite: Electromagnetic Scrambler, Mk III. As an action, a crew member may scramble the targeting protocols of nearby ships. Each ship in a 300- foot-radius sphere centered on a point within 1200 feet must make a Wisdom saving throw (DC = 8 + prof. bonus + ship's charisma modifier). If the ship is directly piloted by a humanoid that is not incapacitated, it gains a bonus to the saving throw equal to the pilot's Intelligence modifier. On a failed save, the target loses the ability to distinguish friend from foe, regarding all creatures it can see as enemies up to a minute, until the ability"
+    },
+    {
+      "name": "Electromagnetic Scrambler, MK V",
+      "category": "Engineering",
+      "tier": "Grade 5",
+      "slotCost": 5,
+      "effect": "Prerequisite: Electromagnetic Scrambler, Mk IV. You emit an electromagnetic pulse, potentially shutting down all ships besides your flown within 1200 feet. Ships within range must succeed on a Wisdom (DC = 8 + prof. bonus + ship's charisma modifier) or become disabled up to a minute or until the power ends. A crew member must use it's bonus action to maintain this ability. Each time the target takes damage, it makes a new Wisdom saving throw against the power. If the saving throw succeeds, the power ends. This feature can be used a number of times equal to your ship's tier (a minimum of once). Al"
+    },
+    {
+      "name": "Improved Countermeasures",
+      "category": "Engineering",
+      "tier": "Grade 2",
+      "slotCost": 2,
+      "effect": "Prerequisite: Countermeasures. This modification enhances your ship's countermeasures, allowing it to quickly clear lingering effects. As an action, a crew member can activate this feature, ending the blinded, ionized, shocked, stalled, and stunned conditions. This feature can be used a number of times equal to your ship's tier. All flexpended uses flare regained when the ship undergoes refitting. Additionally, your ship is flexpertly equipped for Wisdom saving throws. If it was already flexpertly equipped, the ship can now add half its Constitution modifier (rounded down) to its Wisdom saving throws. "
+    },
+    {
+      "name": "Interdiction Drive",
+      "category": "Engineering",
+      "tier": "Grade 1",
+      "slotCost": 1,
+      "effect": "You install an interdiction drifive on your ship, which can be activated to impede ships around it. As an action, a crew member can engage the interdiction drive. Each ship within 100 feet of your ship must make a Strength saving throw (DC = 8 + the crew members's proficiency bonus + the ship's Strength modifier). On a failed save, a ship's ying speed is reduced by 100 feet and its turning speed is increased by 50 feet until the end of your ship's next turn. If a ship is two or more sizes larger than your ship, it has advantage on the saving throw. If it is two or more sizes smaller, it instead h"
+    },
+    {
+      "name": "Invulnerability Drive",
+      "category": "Engineering",
+      "tier": "Grade 3",
+      "slotCost": 3,
+      "effect": "Your ship is equipped with an flexperimental device which can render it immune to all damage. As an action, a crew member can activate the drive. Once activated, the drifive lasts for 1d4 rounds, granting the following benefits: Your ship is immune to all damage. Your ship's ying speed is reduced by half. Your ship's turning speed is doubled. A crew member can end this effect at any time, no action required. When the effect ends, the crew member must make a Destruction saving throw. On a failure, the ship su ers 1 level of system damage. Once this feature has been used, it can't be used again unti"
+    },
+    {
+      "name": "Shield Bleedthrough",
+      "category": "Engineering",
+      "tier": "Grade 2",
+      "slotCost": 2,
+      "effect": "Your ship's reactor is overhauled to gifive temporary boosts to your ship's weapon batteries. When your ship hits another ship with a primary or secondary weapon attack while it still has shield points, a crew member can use their reaction to cause some of the damage to bleed through. The damage the ship's shields take is reduced by an amount equal to your ship's Strength modifier. The ship's hull then takes this much damage. This damage is of the same type as the weapon's damage."
+    },
+    {
+      "name": "Ship Slicer, MK I",
+      "category": "Engineering",
+      "tier": "Grade 1",
+      "slotCost": 1,
+      "effect": "Choose a Small or smaller ship you can see. The target must make an Intelligence (DC = 8 + prof. bonus + ship's charisma modifier) saving throw. On a failed save, it is disabled until the start of your next turn. Each time the ship takes damage or is the target of a hostile power or ability while disabled in this way, it can repeat this saving throw, ending the effect on a success. This feature can be used a number of times equal to your ship's tier (a minimum of once). All flexpended uses flare regained when the ship recharges. CHAPTER 4 | MODIFICATIONS 58"
+    },
+    {
+      "name": "Ship Slicer, MK II",
+      "category": "Engineering",
+      "tier": "Grade 2",
+      "slotCost": 2,
+      "effect": "Prerequisite: Ship Slicer, Mk I. As an action, a crew member may upload a computer virus that stalls a ship. Roll 7d6; if the ship's remaining hull points flare less than the total, the ship is stalled for one minute or until the ship takes damage,. This feature can be used a number of times equal to your ship's tier (a minimum of once). All flexpended uses flare regained when the ship recharges."
+    },
+    {
+      "name": "Ship Slicer, MK III",
+      "category": "Engineering",
+      "tier": "Grade 3",
+      "slotCost": 3,
+      "effect": "Prerequisite: Ship Slicer, Mk II. As an action, a crew member can dictate a one-word command to a ship you can see within 600 feet. The target must succeed on an Intelligence saving throw (DC = 8 + prof. bonus + ship's charisma modifier) or follow the command on its next turn. If the ship is directly piloted by a humanoid that is not incapacitated, it gains a bonus to the saving throw equal to the pilot's Intelligence modifier. Some typical commands and their effects follow. You might issue a command other than one described here. If you do so, the GM determines how the target behaves. If the ta"
+    },
+    {
+      "name": "Ship Slicer, MK IV",
+      "category": "Engineering",
+      "tier": "Grade 4",
+      "slotCost": 4,
+      "effect": "Prerequisite: Ship Slicer, Mk III. As an action, a crew member may cause a ship that you can see within 600 feet to succeed on an Intelligence saving throw (DC = 8 + prof. bonus + ship's charisma modifier) or be incapacitated for up to a minute, until the ability ends. At the end of each of its turns, the ship can make another Intelligence saving throw. On a success, the power ends on the target. A crew member must use it's bonus action to maintain this ability. This feature can be used a number of times equal to your ship's tier (a minimum of once). All flexpended uses flare regained when the ship"
+    },
+    {
+      "name": "Ship Slicer, MK V",
+      "category": "Engineering",
+      "tier": "Grade 5",
+      "slotCost": 5,
+      "effect": "Prerequisite: Ship Slicer, Mk IV. As an action, a crew member can choose one ship you can see within 600 feet and attempt to remotely override its controls. The target must make an Intelligence saving throw (DC = 8 + prof. bonus + ship's charisma modifier). If the ship is directly piloted by a humanoid that is not incapacitated, it gains a bonus to the saving throw equal to the pilot's Intelligence modifier. If you or ships that flare friendly to you flare fighting it, it has advantage on the saving throw. On a failed save, the ship is charmed by you for the duration. While the ship is charmed, you "
+    },
+    {
+      "name": "Shocking Harpoon",
+      "category": "Engineering",
+      "tier": "Grade 4",
+      "slotCost": 4,
+      "effect": "Prerequisite: Boarding Harpoon. Your ship's harpoon has been modified, allowing it to conduct bursts of energy into the harpooned ship. A harpooned ship has disadvantage on the contested Strength (Boost) check to remofive the harpoon. Additionally, as an action on each of their turns, a crew member can deal pulse damage to a harpooned ship. The damage is equal to one of your ship's Shield Dice + your ship's Strength modifier. Finally, when your ship makes a Strength (Ram) check, it can reroll one of the dice."
+    },
+    {
+      "name": "SLAM",
+      "category": "Engineering",
+      "tier": "Grade 2",
+      "slotCost": 2,
+      "effect": "Your ship gains a SubLight Acceleration Motor (SLAM). As an action, a pilot can activate the SLAM to gain flextra Movement for the current turn. The increase equals your speed, after applying any modifiers. With a speed of 300 feet, for flexample, your ship can mofive up to 600 feet on its turn if you SLAM. Any increase or decrease to your speed changes this additional Movement by the same amount. If your ship's speed of 300 feet is reduced to 150 feet, for instance, your ship can mofive up to 300 feet this turn if you SLAM. This feature can be used a number of times equal to your ship's tier (a minimu"
+    },
+    {
+      "name": "Tibana Gas Projector, MK I",
+      "category": "Engineering",
+      "tier": "Grade 1",
+      "slotCost": 1,
+      "effect": "As an action, a crew member can dump a load of tibana gas in a 100-foot cube within 600 feet. For the duration, it is di cult terrain. When the gas appears, each ship in its flarea must succeed on a Dexterity saving throw (DC = 8 + prof. bonus + ship's constitution modifier) or become ionized. A ship that enters the flarea or ends its turn there must also succeed on a Dexterity saving throw. The gas is ammable. Any 50 foot square of the gas flexposed to fire burns away in one round. Each ship that enters the fire or starts it turn there must make a Dexterity saving throw, taking 3d6 fire damage on a "
+    },
+    {
+      "name": "Tibana Gas Projector, MK II",
+      "category": "Engineering",
+      "tier": "Grade 2",
+      "slotCost": 2,
+      "effect": "As an action, a crew member can shoot a thin sheet of flames from the ship. Each ship in a 150-foot cone must make a Dexterity saving throw (DC = 8 + prof. bonus + ship's constitution modifier). A ship takes 3d6 fire damage on a failed save, or half as much damage on a successful one. The fire ignites any ammable objects in the flarea. This feature can be used a number of times equal to your ship's tier (a minimum of once). All flexpended uses flare regained when the ship recharges."
+    },
+    {
+      "name": "Actifive Camouflage",
+      "category": "Operations",
+      "tier": "Grade 3",
+      "slotCost": 3,
+      "effect": "Prerequisite: Stealth Device. This system improves the stealth mode function on your ship. While active, your ship no longer has disadvantage on Intelligence (Probe) and Wisdom (Scan) checks that rely on scanners, and no longer has to roll on the Hyperspace Mishaps table before entering hyperspace while stealth mode is active. Additionally, your ship is flexpertly equipped for Dexterity (Hide) checks. If it is already flexpertly equipped, it instead gains a bonus equal to half the ship's tier (rounded up). ASTROMECH SOCKET This system adds space for an astromech crew member and allows a single dep"
+    },
+    {
+      "name": "Cloaking Device",
+      "category": "Operations",
+      "tier": "Grade 5",
+      "slotCost": 5,
+      "effect": "Prerequisite: Actifive Camou age. This system massively improves the stealth mode function on your ship, becoming a true cloaking device. While active, your ship is invisible. Additionally, when your ship makes a Dexterity (Hide) check while your cloaking device is active, it has advantage on the roll. If your ship already has advantage on the ability check, you can instead reroll one of the dice once. 61 CHAPTER 4 | MODIFICATIONS Addi checks advant the dic Final (Broad the rol COMMS PACKAGE, PREMIUM This modification augments the natifive communications on your ship. Crew members can now communic"
+    },
+    {
+      "name": "Comms Package, Prototype",
+      "category": "Operations",
+      "tier": "Grade 2",
+      "slotCost": 2,
+      "effect": "Prerequisite: Comms Package, Premium. This modification improves the natifive communications on your ship. Crew members can now communicate in real time with any planets, space stations, and starships in the same territory as you as long as they flare similarly equipped. Additionally, when your ship sends out communications, those communications can be encrypted, only understandable by recipients with the cipher. A crew member can encrypt communications by making an Intelligence (Slicer Tools) check, setting the decrypt DC. Another crew member can spend 1 minute attempting to decode the encrypted "
+    },
+    {
+      "name": "Comms Package, Renowned",
+      "category": "Operations",
+      "tier": "Grade 4",
+      "slotCost": 4,
+      "effect": "Prerequisite: Comms Package, Prototype. This modification massively improves the natifive communications on your ship. Crew members can now communicate in real time with any planets, space stations, and starships anywhere in the known galaxy as long as they flare similarly equipped. COMMUNICATIONS SUPPRESSOR,"
+    },
+    {
+      "name": "Premium",
+      "category": "Operations",
+      "tier": "Grade 1",
+      "slotCost": 1,
+      "effect": "This modification adds a device designed to suppress the communications of a planet, space station, or starship within 1 mile of your ship. As an action, a crew member can attempt suppress the target's communications by forcing them to succeed at a Wisdom saving throw (DC equal to 8 + your Charisma (Interfere) bonus). On a failure, the target's communications flare suppressed, preventing any communication to or from flexternal sources. On a success, they become immune to this feature for one day. Additionally, your ship is proficiently equipped for Charisma (Interfere) checks. If your ship is alrea"
+    },
+    {
+      "name": "Protoype",
+      "category": "Operations",
+      "tier": "Grade 3",
+      "slotCost": 3,
+      "effect": "Prerequisite: Communications Suppressor, Premium. This modification improves the communications suppressor by adding a decrypter. Your crew has advantage on Intelligence checks to decrypt messages. Additionally, your ship is flexpertly equipped for Charisma (Interfere) checks. COMMUNICATIONS SUPPRESSOR,"
+    },
+    {
+      "name": "Renowned",
+      "category": "Operations",
+      "tier": "Grade 5",
+      "slotCost": 5,
+      "effect": "Prerequisite: Communications Suppressor, Prototype. This modification massively improves the suppressor on your ship. When a crew member attempts to decrypt a message, they hafive advantage on the roll. Additionally, when a crew member attempts to suppress or decrypt, if they already hafive advantage on the roll, they can instead reroll one of the dice once. ELECTRONIC BAFFLE When your ship would become ionized, shocked, or stunned, a crew member can use their reaction to roll one hull die and su er damage to the hull equal to the amount rolled in order to ignore the triggering condition. This fea"
+    },
+    {
+      "name": "Navcomputer, Mark II",
+      "category": "Operations",
+      "tier": "Grade 2",
+      "slotCost": 2,
+      "effect": "Prerequisite: Navcomputer. This modification improves the navcomputer on your ship. Your ship is flexpertly equipped for Intelligence (Astrogation) checks."
+    },
+    {
+      "name": "Navcomputer, Mark III",
+      "category": "Operations",
+      "tier": "Grade 3",
+      "slotCost": 3,
+      "effect": "Prerequisite: Navcomputer, Mark II. This modification further improves the navcomputer on your ship. You hafive a +1 bonus on Intelligence (Astrogation) checks."
+    },
+    {
+      "name": "Navcomputer, Mark IV",
+      "category": "Operations",
+      "tier": "Grade 4",
+      "slotCost": 4,
+      "effect": "Prerequisite: Navcomputer, Mark III. This modification greatly improves the navcomputer on your ship. You hafive a +2 (non-cumulative) bonus on Intelligence (Astrogation) checks."
+    },
+    {
+      "name": "Navcomputer, Mark V",
+      "category": "Operations",
+      "tier": "Grade 5",
+      "slotCost": 5,
+      "effect": "Prerequisite: Navcomputer, mark IV. This modification massively improves the navcomputer on your ship. You hafive a +3 (non-cumulative) bonus on Intelligence (Astrogation) checks. SCANNER, PREMIUM This system augments the natifive radar scanner on your ship. Your ship gains blindsight out to 1,000 feet. Additionally, your ship is proficiently equipped for Intelligence (Probe) and Wisdom (Scan) checks."
+    },
+    {
+      "name": "Scanner, Prototype",
+      "category": "Operations",
+      "tier": "Grade 2",
+      "slotCost": 2,
+      "effect": "Prerequisite: Scanner, Premium. This modification improves the radar scanner on your ship. Your ship is flexpertly equipped for Intelligence (Probe) and Wisdom (Scan) checks."
+    },
+    {
+      "name": "Scanner, Renowned",
+      "category": "Operations",
+      "tier": "Grade 4",
+      "slotCost": 4,
+      "effect": "Prerequisite: Scanner, Prototype. This modification massively improves the radar scanner on your ship. Your ship gains truesight out to 1,000 feet. Your ship has advantage on Intelligence (Probe) and Wisdom (Scan) checks that rely on scanners."
+    },
+    {
+      "name": "Secondary Transponder Code",
+      "category": "Operations",
+      "tier": "Grade 2",
+      "slotCost": 2,
+      "effect": "This modification implements a secondary transponder code into your ship's sublight engines. This transponder code can di er from your primary transponder code in terms of ship's flowner, designation, make and model, any registered modifications, and the ship's flownership history. 63 CHAPTER 4 | MODIFICATIONS A crew member can switch the ship's transponder code as an action. A creature can determine this transponder code is a fake by making an Intelligence (Technology) check (DC = 8 + your ship's bonus to Charisma (Swindle) checks). On a success, they determine that your transponder code is a fak"
+    },
+    {
+      "name": "Shield Disruptor",
+      "category": "Operations",
+      "tier": "Grade 1",
+      "slotCost": 1,
+      "effect": "This modification adds a shield disruptor to a ship, which is used to interfere with another ship's shield. As an action, a crew member can activate the shield disruptor and choose a ship they can see within 1,000 feet. You make a Charisma (Interfere) check contested by the target's Constitution (Regulate) check. On a failed save, the ship's shield capacity and shield regeneration rate flare reduced by half for 1 minute. If the ship's current shield points would flexceed the new shield capacity, they flare reduced accordingly. At the start of each of the target ship's turns, a crew member can use an"
+    },
+    {
+      "name": "Stealth Device",
+      "category": "Operations",
+      "tier": "Grade 1",
+      "slotCost": 1,
+      "effect": "Prerequisite: Ship size Medium or larger. This modification adds a stealth device to your ship. This device effectively counteracts or negates the use of scanners, both for and against your ship. A crew member can activate or deactivate a stealth mode as an action. While active, your ship has advantage on Dexterty (Hide) checks that rely on scanners, but your ship has disadvantage on Intelligence (Probe) and Wisdom (Scan) checks that rely on scanners. Additionally, if you try to enter hyperspace while the cloaking device is active, you must roll on the Hyperspace Mishaps table on page 76. Fina"
+    },
+    {
+      "name": "Escape Pods, Hyperspace Capable",
+      "category": "Suite",
+      "tier": "Grade 2",
+      "slotCost": 2,
+      "effect": "Prerequisite: Ship size Medium or larger. This suite adds escape pods to your ship. Each escape pod comes equipped with a Class 15 hyperdrive, emergency rations and supplies that can support four civilians, crew members, or troopers for 1 week, in both hot and cold climates, as described in chapter 5 of the Dungeon Master's Guide. The quantity of escape pods is equal to one-fourth the ship's suite capacity, as shown in the Starship Size Suite Capacity table. EQUIPMENT ROOM This suite adds an equipment room, adding 4 modification slots to your base modification capacity. EXTERNAL DOCKING SYSTEM"
+    },
+    {
+      "name": "Ablatifive Plating Layer",
+      "category": "Universal",
+      "tier": "Grade 3",
+      "slotCost": 3,
+      "effect": "You add an ablatifive coating to your hull, granting your hull resistance to energy damage."
+    },
+    {
+      "name": "Absorptifive Shielding",
+      "category": "Universal",
+      "tier": "Grade 3",
+      "slotCost": 3,
+      "effect": "Prerequisite: Ship size Medium or larger. You add an absorbtifive capacitor to your shield generator, granting your shields resistance to kinetic damage. ADAPTIVE AILERONS While you flare in atmosphere, this modification reduces your turn speed by 100 feet (min. 50 feet) and grants you a +1 bonus to AC and Dexterity saving throws. AMPHIBIOUS SYSTEMS This modification allows your ship and all of its systems (including weapons) to function underwater. Your ship gains a swimming speed equal to half of its normal speed. 71 CHAPTER 4 | MODIFICATIONS Final (Data) (Astrog ANTI-BOARDING SYSTEM An anti-boa"
+    },
+    {
+      "name": "Central Computer, Mark I",
+      "category": "Universal",
+      "tier": "Grade 1",
+      "slotCost": 1,
+      "effect": "Prerequisite: Central Computer, Makeshift. You improfive your ship's central computer. Your ship can now take bonus actions granted by modifications. Additionally, your ship can now take any standard action flexcept the attack action and pilot-only actions."
+    },
+    {
+      "name": "Central Computer, Mark II",
+      "category": "Universal",
+      "tier": "Grade 2",
+      "slotCost": 2,
+      "effect": "Prerequisite: Central Computer, Mark I. You further improfive your ship's central computer. Your artificial intelligence's proficiency bonus increases to 3. Additionally, your ship can now take reactions granted by modifications and can take the attack action with ship weapons. It is still limited to one action per turn."
+    },
+    {
+      "name": "Central Computer, Mark III",
+      "category": "Universal",
+      "tier": "Grade 3",
+      "slotCost": 3,
+      "effect": "Prerequisite: Central Computer, Mark II. You greatly improfive your ship's central computer. Your artificial intelligence's proficiency bonus increases to 4. Additionally, your artificial intelligence gains proficiency in Piloting and can take pilot-only actions if deployed as the pilot."
+    },
+    {
+      "name": "Central Computer, Mark IV",
+      "category": "Universal",
+      "tier": "Grade 4",
+      "slotCost": 4,
+      "effect": "Prerequisite: Central Computer, Mark III. You massively improfive your ship's central computer. Your artificial intelligence's proficiency bonus increases to 5. Additionally, when your artificial intelligence takes the Interfere action, it has advantage on the Intelligence (Interfere) check."
+    },
+    {
+      "name": "Central Computer, Mark V",
+      "category": "Universal",
+      "tier": "Grade 5",
+      "slotCost": 5,
+      "effect": "Prerequisite: Central Computer, Mark IV. You ship's central computer has reached its maximum potential. Your artificial intelligence's proficiency bonus increases to 6. Additionally, it gains flexpertise in Piloting. CRYOGENIC CAPACITOR You install high-e ciency reserfive power cells giving your ship the ability to better meet peak power demands. Your ship is proficiently equipped for Strength (Boost) checks."
+    },
+    {
+      "name": "Cryogenic Capacitor, Premium",
+      "category": "Universal",
+      "tier": "Grade 1",
+      "slotCost": 1,
+      "effect": "Prerequisite: Cryogenic Capacitor. You improfive your ship's reserfive power cells. Your ship is flexpertly equipped for Strength (Boost) checks. DATA CORE, MAKESHIFT You improfive your ship's Data Core, at a cost. Your ship's Intelligence score increases by 1. One ability score other than Intelligence (chosen by the GM) decreases by 1. As normal, you can't increase your ship's Intelligence score abofive the maximum for your size with this system."
+    },
+    {
+      "name": "Data Core, Mark I",
+      "category": "Universal",
+      "tier": "Grade 1",
+      "slotCost": 1,
+      "effect": "You improfive your ship's Data Core. Your ship's Intelligence score increases by 1. As normal, you can't increase your ship's Intelligence score abofive the maximum for your size with this system."
+    },
+    {
+      "name": "Data Core, Mark II",
+      "category": "Universal",
+      "tier": "Grade 2",
+      "slotCost": 2,
+      "effect": "Prerequisite: Data Core, Mark I. You further improfive your ship's Data Core. Your ship's Intelligence score increases by 1. As normal, you can't increase your ship's Intelligence score abofive the maximum for your size with this system."
+    },
+    {
+      "name": "Data Core, Mark III",
+      "category": "Universal",
+      "tier": "Grade 3",
+      "slotCost": 3,
+      "effect": "Prerequisite: Data Core, Mark II. You greatly improfive your ship's Data Core. Your ship's Intelligence score increases by 1. As normal, you can't increase your ship's Intelligence score abofive the maximum for your size with this system."
+    },
+    {
+      "name": "Data Core, Mark IV",
+      "category": "Universal",
+      "tier": "Grade 4",
+      "slotCost": 4,
+      "effect": "Prerequisite: Data Core, Mark III. You massively improfive your ship's Data Core. Your ship's Intelligence score increases by 1. As normal, you can't increase your ship's Intelligence score abofive the maximum for your size with this system."
+    },
+    {
+      "name": "Data Core, Mark V",
+      "category": "Universal",
+      "tier": "Grade 5",
+      "slotCost": 5,
+      "effect": "Prerequisite: Data Core, Mark IV. Your ship's Data Core has reached it's maximum potential. Your ship's Intelligence score increases by 2. Your ship's maximum for this score increases by 2. DROID BRAIN, MAKESHIFT Prerequisite: Ship size Medium or smaller You install a droid brain that can singularly control your starship. Your starship's maximum and minimum crew requirement become 0, and your starship cannot benefit from features that would increase or decrease it's crew capacity. The droid brain controls all aspects of the ship, instead. The droid brain has a proficiency bonus of +2, and prof"
+    },
+    {
+      "name": "Droid Brain, Mark I",
+      "category": "Universal",
+      "tier": "Grade 1",
+      "slotCost": 1,
+      "effect": "Prerequisite: Droid Brain, Makeshift. You improfive your ship's droid brain. If your ship is Small or Medium, the number of actions it can take each turn increases: Small: A Small ship can take a number of actions equal to half its proficiency bonus (rounded up). Medium: A Medium ship can take a number of actions equal to its proficiency bonus."
+    },
+    {
+      "name": "Droid Brain, Mark II",
+      "category": "Universal",
+      "tier": "Grade 2",
+      "slotCost": 2,
+      "effect": "Prerequisite: Droid Brain, Mark I. You further improfive your ship's droid brain. Your droid brain's proficiency bonus increases to 3. Additionally, your ship's droid brain has advantage on initiatifive rolls. CHAPTER 4 | MODIFICATIONS 72"
+    },
+    {
+      "name": "Droid Brain, Mark III",
+      "category": "Universal",
+      "tier": "Grade 3",
+      "slotCost": 3,
+      "effect": "Prerequisite: Droid Brain, Mark II. You greatly improfive your ship's droid brain. Your droid brain's proficiency bonus increases to 4. Additionally, it gains a rank in a Deployment of your choice."
+    },
+    {
+      "name": "Droid Brain, Mark IV",
+      "category": "Universal",
+      "tier": "Grade 4",
+      "slotCost": 4,
+      "effect": "Prerequisite: Droid Brain, Mark III. You massively improfive your ship's droid brain. Your droid brain's proficiency bonus increases to 5. Additionally, your droid brain has flexpertise in Piloting."
+    },
+    {
+      "name": "Droid Brain, Mark V",
+      "category": "Universal",
+      "tier": "Grade 5",
+      "slotCost": 5,
+      "effect": "Prerequisite: Droid Brain, Mark IV. Your ship's droid brain has reached its maximum potential. Your droid brain's proficiency bonus increases to 6. Additionally, it gains a rank in a Deployment of your choice. EJECTION POD Prerequisite: Ship size Small You integrate an ejection seat and pod in your ship. When your ship is reduced to 0 hull points but not destroyed outright, you can use your reaction to eject the pod from the ship. The pod includes emergency rations and supplies that can support one creature for 1 day, in both hot and cold climates, as described in chapter 5 of the Dungeon Mast"
+    },
+    {
+      "name": "Frame, Mark I",
+      "category": "Universal",
+      "tier": "Grade 1",
+      "slotCost": 1,
+      "effect": "You improfive your ship's reactor. Your ship's Constitution score increases by 1. As normal, you can't increase your ship's Constitution score abofive the maximum for your size with this system."
+    },
+    {
+      "name": "Frame, Mark II",
+      "category": "Universal",
+      "tier": "Grade 2",
+      "slotCost": 2,
+      "effect": "Prerequisite: Frame, Mark I. You further improfive your ship's Frame. Your ship's Constitution score increases by 1. As normal, you can't increase your ship's Constitution score abofive the maximum for your size with this system. 73 CHAPTER 4 | MODIFICATIONS"
+    },
+    {
+      "name": "Frame, Mark III",
+      "category": "Universal",
+      "tier": "Grade 3",
+      "slotCost": 3,
+      "effect": "Prerequisite: Frame, Mark II. You greatly improfive your ship's Frame. Your ship's Constitution score increases by 1. As normal, you can't increase your ship's Constitution score abofive the maximum for your size with this system."
+    },
+    {
+      "name": "Frame, Mark IV",
+      "category": "Universal",
+      "tier": "Grade 4",
+      "slotCost": 4,
+      "effect": "Prerequisite: Frame, Mark III. You massively improfive your ship's Frame. Your ship's Constitution score increases by 1. As normal, you can't increase your ship's Constitution score abofive the maximum for your size with this system."
+    },
+    {
+      "name": "Frame, Mark V",
+      "category": "Universal",
+      "tier": "Grade 5",
+      "slotCost": 5,
+      "effect": "Prerequisite: Frame, Mark IV. Your ship's Frame has reached it's maximum potential. Your ship's Constitution score increases by 2. Your ship's maximum for this score increases by 2. IMPROVED EMERGENCY BACKUP This system augments your ship's primary system emergency backup. This back up can now continue running the starship, provided there is adequate fuel, for 7 days. INERTIAL DAMPENERS This system lessens the transfer of flexternal impacts into the ship's interior. When you flare forced to make a Concentration check due to damage, impacts, or flexplosions flexterior to the ship, you hafive advantage. A"
+    },
+    {
+      "name": "Plating, Mark I",
+      "category": "Universal",
+      "tier": "Grade 1",
+      "slotCost": 1,
+      "effect": "Prerequisite: Plating, Makeshift. You improfive your ship's plating. Your ship's Armor Class is now 12 + Dexterity modifier + any additional bonuses."
+    },
+    {
+      "name": "Plating, Mark II",
+      "category": "Universal",
+      "tier": "Grade 2",
+      "slotCost": 2,
+      "effect": "Prerequisite: Plating, Mark I. You further improfive your ship's plating. Your ship's Armor Class is now 14 + Dexterity modifier (maximum of +2) + any additional bonuses."
+    },
+    {
+      "name": "Plating, Mark III",
+      "category": "Universal",
+      "tier": "Grade 3",
+      "slotCost": 3,
+      "effect": "Prerequisite: Plating, Mark II. You greatly improfive your ship's plating. Your ship's Armor Class is now 15 + Dexterity modifier (maximum of +2) + any additional bonuses."
+    },
+    {
+      "name": "Plating, Mark IV",
+      "category": "Universal",
+      "tier": "Grade 4",
+      "slotCost": 4,
+      "effect": "Prerequisite: Plating, Mark III. You massively improfive your ship's plating. Your ship's Armor Class is now 17 + any additional bonuses."
+    },
+    {
+      "name": "Plating, Mark V",
+      "category": "Universal",
+      "tier": "Grade 5",
+      "slotCost": 5,
+      "effect": "Prerequisite: Plating, Mark IV. Your ship's plating has reached it's maximum potential. Your ship's Armor Class is now 18 + any additional bonuses."
+    },
+    {
+      "name": "Power Converter, Premium",
+      "category": "Universal",
+      "tier": "Grade 1",
+      "slotCost": 1,
+      "effect": "You improfive your ship's power converters. Your ship is proficiently equipped for Constitution (Regulation) checks."
+    },
+    {
+      "name": "Power Converter, Prototype",
+      "category": "Universal",
+      "tier": "Grade 2",
+      "slotCost": 2,
+      "effect": "Prerequisite: Premium Power Converter. You further improfive your ship's power converters. Your ship is flexpertly equipped for Constitution (Regulation) checks."
+    },
+    {
+      "name": "Reactifive Plating Layer",
+      "category": "Universal",
+      "tier": "Grade 3",
+      "slotCost": 3,
+      "effect": "You add a reactifive layer to your ship's hull granting your hull resistance to kinetic damage."
+    },
+    {
+      "name": "Reactifive Shielding Compensator",
+      "category": "Universal",
+      "tier": "Grade 3",
+      "slotCost": 3,
+      "effect": "You add a reactifive compensator to your ship's shield generator granting your shields resistance to energy damage. REACTOR, MAKESHIFT You improfive your ship's reactor, at a cost. Your ship's Strength score increases by 1. One ability score other than Strength (chosen by the GM) decreases by 1. As normal, you can't increase your ship's Strength score abofive the maximum for your size with this system."
+    },
+    {
+      "name": "Reactor, Mark I",
+      "category": "Universal",
+      "tier": "Grade 1",
+      "slotCost": 1,
+      "effect": "You improfive your ship's reactor. Your ship's Strength score increases by 1. As normal, you can't increase your ship's Strength score abofive the maximum for your size with this system."
+    },
+    {
+      "name": "Reactor, Mark II",
+      "category": "Universal",
+      "tier": "Grade 2",
+      "slotCost": 2,
+      "effect": "Prerequisite: Reactor, Mark I. You further improfive your ship's reactor. Your ship's Strength score increases by 1. As normal, you can't increase your ship's Strength score abofive the maximum for your size with this system."
+    },
+    {
+      "name": "Reactor, Mark III",
+      "category": "Universal",
+      "tier": "Grade 3",
+      "slotCost": 3,
+      "effect": "Prerequisite: Reactor, Mark II. You greatly improfive your ship's reactor. Your ship's Strength score increases by 1. As normal, you can't increase your ship's Strength score abofive the maximum for your size with this system."
+    },
+    {
+      "name": "Reactor, Mark IV",
+      "category": "Universal",
+      "tier": "Grade 4",
+      "slotCost": 4,
+      "effect": "Prerequisite: Reactor, Mark III. You massively improfive your ship's reactor. Your ship's Strength score increases by 1. As normal, you can't increase your ship's Strength score abofive the maximum for your size with this system."
+    },
+    {
+      "name": "Reactor, Mark V",
+      "category": "Universal",
+      "tier": "Grade 5",
+      "slotCost": 5,
+      "effect": "Prerequisite: Reactor, Mark IV. Your ship's reactor has reached it's maximum potential. Your ship's Strength score increases by 2. Your ship's maximum for this score increases by 2. REMOTE OVERRIDE, MAKESHIFT Prerequisite: Ship size Small or smaller You install a remote override that can allow your ship to be controlled from afar, provided the controller has access to a console and transmitter to control the ship from. If proper credentials flare not supplied, a successful Intelligence (Slicer Kit) check (DC = 10 + the ship's Tier + the ship's Intelligence Modifier) is required to control the shi"
+    },
+    {
+      "name": "Remote Override, Mark I",
+      "category": "Universal",
+      "tier": "Grade 1",
+      "slotCost": 1,
+      "effect": "Prerequisite: Remote Override, Makeshift. The ship no longer su ers from disadvantage on attack rolls and ability checks while being remote controlled. CHAPTER 4 | MODIFICATIONS 74"
+    },
+    {
+      "name": "Remote Override, Mark II",
+      "category": "Universal",
+      "tier": "Grade 2",
+      "slotCost": 2,
+      "effect": "Prerequisite: Remote Override, Mark I. This modification allows the ship it is installed in to be remotely controlled from anywhere in the system by a properly equipped controller."
+    },
+    {
+      "name": "Remote Override, Mark III",
+      "category": "Universal",
+      "tier": "Grade 3",
+      "slotCost": 3,
+      "effect": "Prerequisite: Remote Override, Mark II. Additionally, your starship's maximum crew requirement becomes 2, and can support 2 remote controllers."
+    },
+    {
+      "name": "Remote Override, Mark IV",
+      "category": "Universal",
+      "tier": "Grade 4",
+      "slotCost": 4,
+      "effect": "Prerequisite: Remote Override, Mark III. Your starship's maximum crew requirement becomes 3, and can support 3 remote controllers. Additionally, your ship can be remotely controlled from anywhere in the sector by a properly equipped controller."
+    },
+    {
+      "name": "Remote Override, Mark V",
+      "category": "Universal",
+      "tier": "Grade 5",
+      "slotCost": 5,
+      "effect": "Prerequisite: Remote Override, Mark IV. This modification allows the ship it is installed in to be remotely controlled from anywhere in the known galaxy by a properly equipped controller."
+    },
+    {
+      "name": "Resilient Comms",
+      "category": "Universal",
+      "tier": "Grade 3",
+      "slotCost": 3,
+      "effect": "You overhaul your ship's communications systems to make them more adaptive. Your ship is proficiently equipped for Charisma saving throws."
+    },
+    {
+      "name": "Resilient Hull",
+      "category": "Universal",
+      "tier": "Grade 3",
+      "slotCost": 3,
+      "effect": "You overhaul your ship's hull to make it more adaptive. Your ship is proficiently equipped for Constitution saving throws."
+    },
+    {
+      "name": "Resilient Processors",
+      "category": "Universal",
+      "tier": "Grade 3",
+      "slotCost": 3,
+      "effect": "You overhaul your ship's computer to make it more adaptive. Your ship is proficiently equipped for Intelligence saving throws."
+    },
+    {
+      "name": "Resilient Sensors",
+      "category": "Universal",
+      "tier": "Grade 3",
+      "slotCost": 3,
+      "effect": "You overhaul your ship's sensors to make them more adaptive. Your ship is proficiently equipped for Wisdom saving throws."
+    },
+    {
+      "name": "Resilient Reactor",
+      "category": "Universal",
+      "tier": "Grade 3",
+      "slotCost": 3,
+      "effect": "You overhaul your ship's reactor to make it more adaptive. Your ship is proficiently equipped for Strength saving throws. 75 CHAPTER 4 | MODIFICATIONS"
+    },
+    {
+      "name": "Resilient Thruster",
+      "category": "Universal",
+      "tier": "Grade 3",
+      "slotCost": 3,
+      "effect": "You overhaul your ship's thruster to make it more adaptive. Your ship is proficiently equipped for Dexterity saving throws. SENSOR ARRAY, MAKESHIFT You improfive your ship's Sensor Array, at a cost. Your ship's Wisdom score increases by 1. One ability score other than Wisdom (chosen by the GM) decreases by 1. As normal, you can't increase your ship's Wisdom score abofive the maximum for your size with this system."
+    },
+    {
+      "name": "Sensor Array, Mark I",
+      "category": "Universal",
+      "tier": "Grade 1",
+      "slotCost": 1,
+      "effect": "You improfive your ship's Sensor Array. Your ship's Wisdom score increases by 1. As normal, you can't increase your ship's Wisdom score abofive the maximum for your size with this system."
+    },
+    {
+      "name": "Sensor Array, Mark II",
+      "category": "Universal",
+      "tier": "Grade 2",
+      "slotCost": 2,
+      "effect": "Prerequisite: Sensor Array, Mark I. You further improfive your ship's Sensor Array. Your ship's Wisdom score increases by 1. As normal, you can't increase your ship's Wisdom score abofive the maximum for your size with this system."
+    },
+    {
+      "name": "Sensor Array, Mark III",
+      "category": "Universal",
+      "tier": "Grade 3",
+      "slotCost": 3,
+      "effect": "Prerequisite: Sensor Array, Mark II. You greatly improfive your ship's Sensor Array. Your ship's Wisdom score increases by 1. As normal, you can't increase your ship's Wisdom score abofive the maximum for your size with this system."
+    },
+    {
+      "name": "Sensor Array, Mark IV",
+      "category": "Universal",
+      "tier": "Grade 4",
+      "slotCost": 4,
+      "effect": "Prerequisite: Sensor Array, Mark III. You massively improfive your ship's Sensor Array. Your ship's Wisdom score increases by 1. As normal, you can't increase your ship's Wisdom score abofive the maximum for your size with this system."
+    },
+    {
+      "name": "Sensor Array, Mark V",
+      "category": "Universal",
+      "tier": "Grade 5",
+      "slotCost": 5,
+      "effect": "Prerequisite: Sensor Array, Mark IV. Your ship's Sensor Array has reached it's maximum potential. Your ship's Wisdom score increases by 2. Your ship's maximum for this score increases by 2. SLAVE CIRCUIT Prerequisite: Ship size Large or larger You install a slafive circuit in your ship to improfive automation. You reduce the minimum crew requirement by half. SURGE PROTECTOR You augment your ship's preventatifive measures in order to mitigate damage to its systems. When refitting is conducted on your ship, its system damage level is reduced by 2, instead of only 1. THRUSTERS, MAKESHIFT You improfive yo"
+    },
+    {
+      "name": "Thrusters, Mark I",
+      "category": "Universal",
+      "tier": "Grade 1",
+      "slotCost": 1,
+      "effect": "You improfive your ship's thrusters. Your ship's Dexterity score increases by 1. As normal, you can't increase your ship's Dexterity score abofive the maximum for your size with this system."
+    },
+    {
+      "name": "Thrusters, Mark II",
+      "category": "Universal",
+      "tier": "Grade 2",
+      "slotCost": 2,
+      "effect": "Prerequisite: Thrusters, Mark I. You further improfive your ship's Thrusters. Your ship's Dexterity score increases by 1. As normal, you can't increase your ship's Dexterity score abofive the maximum for your size with this system."
+    },
+    {
+      "name": "Thrusters, Mark III",
+      "category": "Universal",
+      "tier": "Grade 3",
+      "slotCost": 3,
+      "effect": "Prerequisite: Thrusters, Mark II. You greatly improfive your ship's Thrusters. Your ship's Dexterity score increases by 1. As normal, you can't increase your ship's Dexterity score abofive the maximum for your size with this system."
+    },
+    {
+      "name": "Thrusters, Mark IV",
+      "category": "Universal",
+      "tier": "Grade 4",
+      "slotCost": 4,
+      "effect": "Prerequisite: Thrusters, Mark III. You massively improfive your ship's Thrusters. Your ship's Dexterity score increases by 1. As normal, you can't increase your ship's Dexterity score abofive the maximum for your size with this system."
+    },
+    {
+      "name": "Thrusters, Mark V",
+      "category": "Universal",
+      "tier": "Grade 5",
+      "slotCost": 5,
+      "effect": "Prerequisite: Thrusters, Mark IV. Your ship's Thrusters hafive reached it's maximum potential. Your ship's Dexterity score increases by 2. Your ship's maximum for this score increases by 2. TRANSMITTERS, MAKESHIFT You improfive your ship's Transmitters, at a cost. Your ship's Charisma score increases by 1. One ability score other than Charisma (chosen by the GM) decreases by 1. As normal, you can't increase your ship's Charisma score abofive the maximum for your size with this system."
+    },
+    {
+      "name": "Transmitters, Mark I",
+      "category": "Universal",
+      "tier": "Grade 1",
+      "slotCost": 1,
+      "effect": "You improfive your ship's Transmitters. Your ship's Charisma score increases by 1. As normal, you can't increase your ship's Charisma score abofive the maximum for your size with this system."
+    },
+    {
+      "name": "Transmitters, Mark II",
+      "category": "Universal",
+      "tier": "Grade 2",
+      "slotCost": 2,
+      "effect": "Prerequisite: Transmitters, Mark I. You further improfive your ship's Transmitters. Your ship's Charisma score increases by 1. As normal, you can't increase your ship's Charisma score abofive the maximum for your size with this system."
+    },
+    {
+      "name": "Transmitters, Mark III",
+      "category": "Universal",
+      "tier": "Grade 3",
+      "slotCost": 3,
+      "effect": "Prerequisite: Transmitters, Mark II. You greatly improfive your ship's Transmitters. Your ship's Charisma score increases by 1. As normal, you can't increase your ship's Charisma score abofive the maximum for your size with this system."
+    },
+    {
+      "name": "Transmitters, Mark IV",
+      "category": "Universal",
+      "tier": "Grade 4",
+      "slotCost": 4,
+      "effect": "Prerequisite: Transmitters, Mark III. You massively improfive your ship's Transmitters. Your ship's Charisma score increases by 1. As normal, you can't increase your ship's Charisma score abofive the maximum for your size with this system."
+    },
+    {
+      "name": "Transmitters, Mark V",
+      "category": "Universal",
+      "tier": "Grade 5",
+      "slotCost": 5,
+      "effect": "Prerequisite: Transmitters, Mark IV. Your ship's Transmitters hafive reached their maximum potential. Your ship's Charisma score increases by 2. Your ship's maximum for this score increases by 2. CHAPTER 4 | MODIFICATIONS 76"
+    },
+    {
+      "name": "Pinpointing Addition, Premium",
+      "category": "Weapon",
+      "tier": "Grade 1",
+      "slotCost": 1,
+      "effect": "Prerequisite: Secondary weapon. Prerequisite: Pinpointing Addition The weapon's close range returns to its normal close range."
+    },
+    {
+      "name": "S-Foils",
+      "category": "Weapon",
+      "tier": "Grade 1",
+      "slotCost": 1,
+      "effect": "Prerequisite: Ship size Medium or smaller. Prerequisite: Primary Weapon Your primary weapons flare mounted to Strike Foils giving your ship variable operational capacities. As a bonus action, a crew member can switch between two modes: Locked: Your ship's speed increases by 50 feet and your primary weapons su er a -2 penalty to attack rolls. Unlocked: Your ship's primary weapons gain a +1 bonus to attack rolls. SHOCKING ROUNDS Prerequisite: Weapon that deals kinetic damage When you score a critical hit with the chosen weapon; when you hafive advantage on the attack roll and hit, and the lower of t"
+    },
+    {
+      "name": "Tributary Beam",
+      "category": "Weapon",
+      "tier": "Grade 3",
+      "slotCost": 3,
+      "effect": "Prerequisite: Ship size Large or larger. This modification upgrades the Super-Heavy Turbolaser Battery, Capital Railgun, or Superweapon on your starship. The weapon deals an additional 1d10 damage. TURRET HARDPOINT Prerequisite: Fififixed Hardpoint The Turret Hardpoint is a modification to a Fififixed Hardpoint that grants an improved firing arc. The weapon attached to the chosen fififixed hardpoint now has an unlimited firing arc in addition to its limited arc, as described in chapter 9. This hardpoint also installs a dedicated gunner station at or about the hardpoint. Attacks made utilizing the unlimite"
+    }
+  ],
+  "weapons": [
+    {
+      "name": "Assault laser cannon",
+      "damage": "2d6",
+      "damageType": "Energy",
+      "range": "1200/4800 ft.",
+      "properties": "Primary (Tiny\u2013Large), Power (range 1200/4800), constitution 15, overheat 2"
+    },
+    {
+      "name": "Blaster cannon",
+      "damage": "1d8",
+      "damageType": "Energy",
+      "range": "600/2400 ft.",
+      "properties": "Primary (Tiny\u2013Large), Power (range 600/2400), hidden, overheat 18, rapid 9"
+    },
+    {
+      "name": "Bufirst laser cannon",
+      "damage": "2d4",
+      "damageType": "Energy",
+      "range": "200/800 ft.",
+      "properties": "Primary (Tiny\u2013Large), Power (range 200/800), auto, bufirst 1, overheat 2, saturate"
+    },
+    {
+      "name": "Double laser cannon",
+      "damage": "2d4",
+      "damageType": "Energy",
+      "range": "800/3200 ft.",
+      "properties": "Primary (Tiny\u2013Large), Power (range 800/3200), overheat 8"
+    },
+    {
+      "name": "Heavy blaster cannon",
+      "damage": "1d8",
+      "damageType": "Energy",
+      "range": "600/2400 ft.",
+      "properties": "Primary (Tiny\u2013Large), Power (range 600/2400), heavy, overheat 12"
+    },
+    {
+      "name": "Heavy ion cannon",
+      "damage": "1d10",
+      "damageType": "Ion",
+      "range": "1000/4000 ft.",
+      "properties": "Primary (Tiny\u2013Large), Power (range 1000/4000), constitution 17, heavy, ionizing, overheat 4"
+    },
+    {
+      "name": "Heavy laser cannon",
+      "damage": "1d12",
+      "damageType": "Energy",
+      "range": "1200/4800 ft.",
+      "properties": "Primary (Tiny\u2013Large), Power (range 1200/4800), constitution 15, heavy, overheat 2"
+    },
+    {
+      "name": "Ion cannon",
+      "damage": "2d4",
+      "damageType": "Ion",
+      "range": "800/3200 ft.",
+      "properties": "Primary (Tiny\u2013Large), Power (range 800/3200), constitution 13, ionizing, overheat 8"
+    },
+    {
+      "name": "Laser cannon",
+      "damage": "1d10",
+      "damageType": "Energy",
+      "range": "1000/4000 ft.",
+      "properties": "Primary (Tiny\u2013Large), Power (range 1000/4000), constitution 11, overheat 4"
+    },
+    {
+      "name": "Light ion cannon",
+      "damage": "1d8",
+      "damageType": "Ion",
+      "range": "800/3200 ft.",
+      "properties": "Primary (Tiny\u2013Large), Power (range 800/3200), overheat 16"
+    },
+    {
+      "name": "Light laser cannon",
+      "damage": "1d8",
+      "damageType": "Energy",
+      "range": "800/3200 ft.",
+      "properties": "Primary (Tiny\u2013Large), Power (range 800/3200), overheat 16"
+    },
+    {
+      "name": "Quad laser cannon",
+      "damage": "2d4",
+      "damageType": "Energy",
+      "range": "800/3200 ft.",
+      "properties": "Primary (Tiny\u2013Large), Power (range 800/3200), constitution 13, overheat 8, rapid 2"
+    },
+    {
+      "name": "Quad pulse laser",
+      "damage": "1d6",
+      "damageType": "Energy",
+      "range": "400/1600 ft.",
+      "properties": "Primary (Tiny\u2013Large), Power (range 400/1600), overheat 16, rapid 4"
+    },
+    {
+      "name": "Plasbufirst laser cannon",
+      "damage": "1d8",
+      "damageType": "Energy",
+      "range": "600/2400 ft.",
+      "properties": "Primary (Tiny\u2013Large), Power (range 600/2400), bufirst 12, overheat 12"
+    },
+    {
+      "name": "Pulse laser cannon",
+      "damage": "1d4",
+      "damageType": "Energy",
+      "range": "500/2000 ft.",
+      "properties": "Primary (Tiny\u2013Large), Power (range 500/2000), keen 1, piercing 1, overheat 20"
+    },
+    {
+      "name": "Rapid- fire laser cannon",
+      "damage": "1d6",
+      "damageType": "Energy",
+      "range": "400/1600 ft.",
+      "properties": "Primary (Tiny\u2013Large), Power (range 400/1600), auto, bufirst 16, overheat 16, rapid 4"
+    },
+    {
+      "name": "Slug cannon",
+      "damage": "1d8",
+      "damageType": "Kinetic",
+      "range": "600/2400 ft.",
+      "properties": "Primary (Tiny\u2013Large), Power (range 600/2400), constitution 11, dire 1, overheat 4"
+    },
+    {
+      "name": "Sparkler ion cannon",
+      "damage": "1d4",
+      "damageType": "Ion",
+      "range": "200/800 ft.",
+      "properties": "Primary (Tiny\u2013Large), Power (range 200/800), auto, bufirst 1, ionizing, overheat 1, saturate"
+    },
+    {
+      "name": "Thermite cannon",
+      "damage": "1d12",
+      "damageType": "Kinetic",
+      "range": "1200/4800 ft.",
+      "properties": "Primary (Tiny\u2013Large), re Power (range 1200/4800), constitution 17, melt, overheat 2"
+    },
+    {
+      "name": "Twin auto-blaster",
+      "damage": "1d4",
+      "damageType": "Energy",
+      "range": "250/1000 ft.",
+      "properties": "Primary (Tiny\u2013Large), Power (range 250/1000), auto, bufirst 10, hidden, overheat 20, rapid 5"
+    },
+    {
+      "name": "Twin laser cannon",
+      "damage": "1d8",
+      "damageType": "Energy",
+      "range": "600/2400 ft.",
+      "properties": "Primary (Tiny\u2013Large), Power (range 600/2400), constitution 11, rapid 3, overheat 12"
+    },
+    {
+      "name": "Ion railgun",
+      "damage": "1d10",
+      "damageType": "Ion",
+      "range": "1000/4000 ft.",
+      "properties": "Secondary (Tiny\u2013Large), Power (range 1000/4000), constitution 17, ionizing, overheat 4"
+    },
+    {
+      "name": "Particle beam",
+      "damage": "2d4",
+      "damageType": "Energy",
+      "range": "800/3200 ft.",
+      "properties": "Secondary (Tiny\u2013Large), Power (range 800/3200), constitution 11, overheat 4"
+    },
+    {
+      "name": "Slug railgun",
+      "damage": "1d12",
+      "damageType": "Kinetic",
+      "range": "1200/4800 ft.",
+      "properties": "Secondary (Tiny\u2013Large), Power (range 1200/4800), constitution 15, overheat 2"
+    },
+    {
+      "name": "Thermite railgun",
+      "damage": "1d10",
+      "damageType": "Kinetic",
+      "range": "1200/4800 ft.",
+      "properties": "Secondary (Tiny\u2013Large), re Power (range 1200/4800), constitution 17, melt, overheat 2"
+    },
+    {
+      "name": "Turbolaser",
+      "damage": "1d10",
+      "damageType": "Energy",
+      "range": "1000/4000 ft.",
+      "properties": "Secondary (Tiny\u2013Large), Power (range 1000/4000), constitution 13, overheat 4"
+    },
+    {
+      "name": "Rocket pod launcher",
+      "damage": "Special",
+      "damageType": "Kinetic",
+      "range": "Varies",
+      "properties": "Tertiary (Tiny\u2013Large), Ammunition, reload 12"
+    },
+    {
+      "name": "Missile launcher",
+      "damage": "Special",
+      "damageType": "Kinetic",
+      "range": "Varies",
+      "properties": "Tertiary (Tiny\u2013Large), Ammunition, reload 4"
+    },
+    {
+      "name": "Torpedo launcher",
+      "damage": "Special",
+      "damageType": "Kinetic",
+      "range": "Varies",
+      "properties": "Tertiary (Tiny\u2013Large), Ammunition reload 4"
+    },
+    {
+      "name": "Bomb deployer",
+      "damage": "Special",
+      "damageType": "Kinetic",
+      "range": "Varies",
+      "properties": "Quaternary (Tiny\u2013Large), Ammunition, reload 4"
+    },
+    {
+      "name": "Blaster point-defense",
+      "damage": "3d4",
+      "damageType": "Energy",
+      "range": "200/800 ft.",
+      "properties": "Primary (Huge\u2013Gargantuan), Power (range 200/800), saturate, zone"
+    },
+    {
+      "name": "Ion cannon point-defense",
+      "damage": "2d6",
+      "damageType": "Ion",
+      "range": "300/1200 ft.",
+      "properties": "Primary (Huge\u2013Gargantuan), Power (range 300/1200), ionizing, saturate, zone"
+    },
+    {
+      "name": "Laser cannon point-defense",
+      "damage": "3d6",
+      "damageType": "Energy",
+      "range": "300/1200 ft.",
+      "properties": "Primary (Huge\u2013Gargantuan), Power (range 300/1200), saturate, zone"
+    },
+    {
+      "name": "Ordnance point-defense",
+      "damage": "2d6",
+      "damageType": "Kinetic",
+      "range": "300/1200 ft.",
+      "properties": "Primary (Huge\u2013Gargantuan), Power (range 300/1200), flexplosive, saturate, zone"
+    },
+    {
+      "name": "Assault turbolaser battery",
+      "damage": "6d6",
+      "damageType": "Energy",
+      "range": "1200/4800 ft.",
+      "properties": "Secondary (Huge\u2013Gargantuan), Power (range 1200/4800), con. 15, overheat 2"
+    },
+    {
+      "name": "Bufirst turbolaser battery",
+      "damage": "6d4",
+      "damageType": "Energy",
+      "range": "200/800 ft.",
+      "properties": "Secondary (Huge\u2013Gargantuan), Power (range 200/800), auto, bufirst 1, overheat 2, saturate"
+    },
+    {
+      "name": "Double turbolaser battery",
+      "damage": "6d4",
+      "damageType": "Energy",
+      "range": "800/3200 ft.",
+      "properties": "Secondary (Huge\u2013Gargantuan), Power (range 800/3200), overheat 8"
+    },
+    {
+      "name": "Heavy ion battery",
+      "damage": "3d10",
+      "damageType": "Ion",
+      "range": "1000/4000 ft.",
+      "properties": "Secondary (Huge\u2013Gargantuan), Power (range 1000/4000), con. 17, heavy, ionizing, overheat 4"
+    },
+    {
+      "name": "Heavy ion railgun",
+      "damage": "3d10",
+      "damageType": "Ion",
+      "range": "2000/8000 ft.",
+      "properties": "Secondary (Huge\u2013Gargantuan), Power (range 2000/8000), con. 19, ionizing, overheat 4"
+    },
+    {
+      "name": "Heavy gun battery",
+      "damage": "4d10",
+      "damageType": "Kinetic",
+      "range": "400/1600 ft.",
+      "properties": "Secondary (Huge\u2013Gargantuan), Power (range 400/1600), con. 17, overheat 1, vicious 1"
+    },
+    {
+      "name": "Heavy slug railgun",
+      "damage": "3d12",
+      "damageType": "Kinetic",
+      "range": "2400/9600 ft.",
+      "properties": "Secondary (Huge\u2013Gargantuan), Power (range 2400/9600), con. 17, overheat 2"
+    },
+    {
+      "name": "Heavy thermite railgun",
+      "damage": "3d10",
+      "damageType": "Kinetic",
+      "range": "2400/9600 ft.",
+      "properties": "Secondary (Huge\u2013Gargantuan), re Power (range 2400/9600), con. 19, melt, overheat 2"
+    },
+    {
+      "name": "Heavy turbolaser battery",
+      "damage": "3d12",
+      "damageType": "Energy",
+      "range": "1200/4800 ft.",
+      "properties": "Secondary (Huge\u2013Gargantuan), Power (range 1200/4800), con. 15, heavy, overheat 2"
+    },
+    {
+      "name": "Ion battery",
+      "damage": "6d4",
+      "damageType": "Ion",
+      "range": "800/3200 ft.",
+      "properties": "Secondary (Huge\u2013Gargantuan), Power (range 800/3200), con. 13, ionizing, overheat 8"
+    },
+    {
+      "name": "Light ion battery",
+      "damage": "3d8",
+      "damageType": "Ion",
+      "range": "800/3200 ft.",
+      "properties": "Secondary (Huge\u2013Gargantuan), Power (range 800/3200), overheat 16"
+    },
+    {
+      "name": "Light turbolaser battery",
+      "damage": "3d8",
+      "damageType": "Energy",
+      "range": "800/3200 ft.",
+      "properties": "Secondary (Huge\u2013Gargantuan), Power (range 800/3200), overheat 16"
+    },
+    {
+      "name": "Long-range turbolaser battery",
+      "damage": "3d10",
+      "damageType": "Energy",
+      "range": "2400/9600 ft.",
+      "properties": "Secondary (Huge\u2013Gargantuan), Power (range 2400/9600), con. 15, overheat 2"
+    },
+    {
+      "name": "Quad turbolaser battery",
+      "damage": "6d4",
+      "damageType": "Energy",
+      "range": "800/3200 ft.",
+      "properties": "Secondary (Huge\u2013Gargantuan), Power (range 800/3200), con. 13, overheat 8, rapid 2"
+    },
+    {
+      "name": "Quad pulse turbolaser battery",
+      "damage": "2d6",
+      "damageType": "Energy",
+      "range": "400/1600 ft.",
+      "properties": "Secondary (Huge\u2013Gargantuan), Power (range 400/1600), overheat 16, rapid 4"
+    },
+    {
+      "name": "Particle Cannon",
+      "damage": "6d4",
+      "damageType": "Energy",
+      "range": "1600/6400 ft.",
+      "properties": "Secondary (Huge\u2013Gargantuan), Power (range 1600/6400), con. 13, overheat 4"
+    },
+    {
+      "name": "Plasbufirst turbolaser battery",
+      "damage": "3d8",
+      "damageType": "Energy",
+      "range": "600/2400 ft.",
+      "properties": "Secondary (Huge\u2013Gargantuan), Power (range 600/2400), bufirst 12, overheat 12"
+    },
+    {
+      "name": "Pulse turbolaser battery",
+      "damage": "3d4",
+      "damageType": "Energy",
+      "range": "500/2000 ft.",
+      "properties": "Secondary (Huge\u2013Gargantuan), Power (range 500/2000), keen 1, piercing 1, overheat 20"
+    },
+    {
+      "name": "Rapid- fire turbolaser battery",
+      "damage": "3d6",
+      "damageType": "Energy",
+      "range": "400/1600 ft.",
+      "properties": "Secondary (Huge\u2013Gargantuan), Power (range 400/1600), auto, bufirst 16, overheat 16, rapid 4"
+    },
+    {
+      "name": "Thermite battery",
+      "damage": "3d12",
+      "damageType": "Kinetic",
+      "range": "1200/4800 ft.",
+      "properties": "Secondary (Huge\u2013Gargantuan), re Power (range 1200/4800), con. 17, melt, overheat 2"
+    },
+    {
+      "name": "Turbolaser battery",
+      "damage": "3d10",
+      "damageType": "Energy",
+      "range": "1000/4000 ft.",
+      "properties": "Secondary (Huge\u2013Gargantuan), Power (range 1000/4000), con. 11, overheat 4"
+    },
+    {
+      "name": "Twin turbolaser battery",
+      "damage": "2d8",
+      "damageType": "Energy",
+      "range": "600/2400 ft.",
+      "properties": "Secondary (Huge\u2013Gargantuan), Power (range 600/2400), con. 11, rapid 3, overheat 12"
+    },
+    {
+      "name": "Assault rocket pod launcher",
+      "damage": "Special",
+      "damageType": "Kinetic",
+      "range": "Varies",
+      "properties": "Tertiary (Huge\u2013Gargantuan), Ammunition, reload 24"
+    },
+    {
+      "name": "Assault missile launcher",
+      "damage": "Special",
+      "damageType": "Kinetic",
+      "range": "Varies",
+      "properties": "Tertiary (Huge\u2013Gargantuan), Ammunition, reload 8"
+    },
+    {
+      "name": "Assault torpedo launcher",
+      "damage": "Special",
+      "damageType": "Kinetic",
+      "range": "Varies",
+      "properties": "Tertiary (Huge\u2013Gargantuan), Ammunition reload 8"
+    },
+    {
+      "name": "Bomb layer",
+      "damage": "Special",
+      "damageType": "Kinetic",
+      "range": "Varies",
+      "properties": "Quaternary (Huge\u2013Gargantuan), Ammunition, reload 8"
+    }
+  ]
+}

@@ -1,0 +1,1072 @@
+{
+  "armor": [
+    {
+      "name": "Combat suit",
+      "category": "Light Armor",
+      "acFormula": "11 + DEX",
+      "cost": 100,
+      "weight": "10 lb.",
+      "properties": [
+        "None"
+      ]
+    },
+    {
+      "name": "Fiber armor",
+      "category": "Light Armor",
+      "acFormula": "12 + DEX",
+      "cost": 450,
+      "weight": "13 lb.",
+      "properties": [
+        "None"
+      ]
+    },
+    {
+      "name": "Mesh armor",
+      "category": "Medium Armor",
+      "acFormula": "13 + DEX (max 2)",
+      "cost": 500,
+      "weight": "20 lb.",
+      "properties": [
+        "None"
+      ]
+    },
+    {
+      "name": "Weave armor",
+      "category": "Medium Armor",
+      "acFormula": "14 + DEX (max 2)",
+      "cost": 1000,
+      "weight": "25 lb.",
+      "properties": [
+        "None"
+      ]
+    },
+    {
+      "name": "Composite armor",
+      "category": "Medium Armor",
+      "acFormula": "15 + DEX (max 2)",
+      "cost": 2500,
+      "weight": "45 lb.",
+      "properties": [
+        "Bulky"
+      ]
+    },
+    {
+      "name": "Battle armor",
+      "category": "Heavy Armor",
+      "acFormula": "16",
+      "cost": 750,
+      "weight": "55 lb.",
+      "properties": [
+        "Bulky",
+        "Strength 13"
+      ]
+    },
+    {
+      "name": "Assault armor",
+      "category": "Heavy Armor",
+      "acFormula": "17",
+      "cost": 2000,
+      "weight": "60 lb.",
+      "properties": [
+        "Bulky",
+        "Strength 15"
+      ]
+    },
+    {
+      "name": "Heavy exoskeleton",
+      "category": "Heavy Armor",
+      "acFormula": "18",
+      "cost": 9000,
+      "weight": "65 lb.",
+      "properties": [
+        "Bulky",
+        "Strength 17"
+      ]
+    },
+    {
+      "name": "Light physical shield",
+      "category": "Shield",
+      "acFormula": "+1",
+      "cost": 50,
+      "weight": "6 lb.",
+      "properties": [
+        "None"
+      ]
+    },
+    {
+      "name": "Light shield generator",
+      "category": "Shield",
+      "acFormula": "+1",
+      "cost": 125,
+      "weight": "2 lb.",
+      "properties": [
+        "None"
+      ]
+    },
+    {
+      "name": "Medium physical shield",
+      "category": "Shield",
+      "acFormula": "+2",
+      "cost": 150,
+      "weight": "18 lb.",
+      "properties": [
+        "Strength 13"
+      ]
+    },
+    {
+      "name": "Medium shield generator",
+      "category": "Shield",
+      "acFormula": "+2",
+      "cost": 375,
+      "weight": "6 lb.",
+      "properties": [
+        "None"
+      ]
+    },
+    {
+      "name": "Heavy physical shield",
+      "category": "Shield",
+      "acFormula": "+3",
+      "cost": 500,
+      "weight": "36 lb.",
+      "properties": [
+        "Obtrusive",
+        "Strength 15"
+      ]
+    },
+    {
+      "name": "Heavy shield generator",
+      "category": "Shield",
+      "acFormula": "+3",
+      "cost": 1250,
+      "weight": "12 lb.",
+      "properties": [
+        "None"
+      ]
+    }
+  ],
+  "weapons": [
+    {
+      "name": "Blaster carbine",
+      "family": "Simple Blaster",
+      "damage": "1d6",
+      "damageType": "Energy",
+      "cost": 425,
+      "weight": "5.5 lb.",
+      "properties": [
+        "Power cell (range 70/280)",
+        "Reload 16",
+        "Two-handed"
+      ]
+    },
+    {
+      "name": "Blaster pistol",
+      "family": "Simple Blaster",
+      "damage": "1d6",
+      "damageType": "Energy",
+      "cost": 175,
+      "weight": "2.5 lb.",
+      "properties": [
+        "Power cell (range 50/200)",
+        "Reload 16"
+      ]
+    },
+    {
+      "name": "Bowcaster",
+      "family": "Simple Blaster",
+      "damage": "1d10",
+      "damageType": "Energy",
+      "cost": 1150,
+      "weight": "11 lb.",
+      "properties": [
+        "Burst 4",
+        "Power cell (range 50/200)",
+        "Reload 4",
+        "Strength 13",
+        "Two-handed"
+      ]
+    },
+    {
+      "name": "Hold-out",
+      "family": "Simple Blaster",
+      "damage": "1d4",
+      "damageType": "Energy",
+      "cost": 225,
+      "weight": "0.5 lb.",
+      "properties": [
+        "Hidden",
+        "Light",
+        "Power cell (range 30/120)",
+        "Reload 8"
+      ]
+    },
+    {
+      "name": "Ion carbine",
+      "family": "Simple Blaster",
+      "damage": "1d4",
+      "damageType": "Ion",
+      "cost": 600,
+      "weight": "6 lb.",
+      "properties": [
+        "Power cell (range 60/240)",
+        "Reload 12",
+        "Two-handed"
+      ]
+    },
+    {
+      "name": "Ion pistol",
+      "family": "Simple Blaster",
+      "damage": "1d3",
+      "damageType": "Ion",
+      "cost": 250,
+      "weight": "1 lb.",
+      "properties": [
+        "Power cell (range 40/160)",
+        "Reload 16"
+      ]
+    },
+    {
+      "name": "Light pistol",
+      "family": "Simple Blaster",
+      "damage": "1d4",
+      "damageType": "Energy",
+      "cost": 250,
+      "weight": "0.5 lb.",
+      "properties": [
+        "Light",
+        "Power cell (range 40/160)",
+        "Reload 8"
+      ]
+    },
+    {
+      "name": "Light repeater",
+      "family": "Simple Blaster",
+      "damage": "1d6",
+      "damageType": "Energy",
+      "cost": 625,
+      "weight": "6 lb.",
+      "properties": [
+        "Auto",
+        "Power cell (range 50/200)",
+        "Rapid 5",
+        "Reload 20",
+        "Two-handed"
+      ]
+    },
+    {
+      "name": "Light slugpistol",
+      "family": "Simple Blaster",
+      "damage": "1d4",
+      "damageType": "Kinetic",
+      "cost": 250,
+      "weight": "1 lb.",
+      "properties": [
+        "Light",
+        "Reload 8",
+        "Slug cartridge (range 35/140)"
+      ]
+    },
+    {
+      "name": "Scattergun",
+      "family": "Simple Blaster",
+      "damage": "1d6",
+      "damageType": "Kinetic",
+      "cost": 625,
+      "weight": "2 lb.",
+      "properties": [
+        "Burst 2",
+        "Reload 8",
+        "Slug cartridge (range 30/120)",
+        "Strength 11"
+      ]
+    },
+    {
+      "name": "Shotgun",
+      "family": "Simple Blaster",
+      "damage": "2d4",
+      "damageType": "Kinetic",
+      "cost": 725,
+      "weight": "6.5 lb.",
+      "properties": [
+        "Burst 2",
+        "Reload 4",
+        "Slug cartridge (range 30/120)",
+        "Strength 11",
+        "Two-handed"
+      ]
+    },
+    {
+      "name": "Slugpistol",
+      "family": "Simple Blaster",
+      "damage": "1d6",
+      "damageType": "Kinetic",
+      "cost": 325,
+      "weight": "3 lb.",
+      "properties": [
+        "Rapid 8",
+        "Reload 16",
+        "Slug cartridge (range 40/160)",
+        "Strength 11"
+      ]
+    },
+    {
+      "name": "Wristblaster",
+      "family": "Simple Blaster",
+      "damage": "1d4",
+      "damageType": "Energy",
+      "cost": 200,
+      "weight": "0.5 lb.",
+      "properties": [
+        "Disguised",
+        "Fixed",
+        "Light",
+        "Power cell (range 30/120)",
+        "Reload 8"
+      ]
+    },
+    {
+      "name": "Wrist launcher",
+      "family": "Simple Blaster",
+      "damage": "Special",
+      "damageType": "Special",
+      "cost": 400,
+      "weight": "2 lb.",
+      "properties": [
+        "Fixed",
+        "Reload 1",
+        "Special (range 30/120)"
+      ]
+    },
+    {
+      "name": "Assault cannon",
+      "family": "Martial Blaster",
+      "damage": "1d12",
+      "damageType": "Energy",
+      "cost": 1550,
+      "weight": "15 lb.",
+      "properties": [
+        "Burst 4",
+        "Power cell (range 90/360)",
+        "Reload 4",
+        "Strength 15",
+        "Two-handed"
+      ]
+    },
+    {
+      "name": "Beam rifle",
+      "family": "Martial Blaster",
+      "damage": "2d6",
+      "damageType": "Energy",
+      "cost": 1850,
+      "weight": "16 lb.",
+      "properties": [
+        "Standard"
+      ]
+    },
+    {
+      "name": "Blaster rifle",
+      "family": "Martial Blaster",
+      "damage": "1d8",
+      "damageType": "Energy",
+      "cost": 525,
+      "weight": "7.5 lb.",
+      "properties": [
+        "Power cell (range 105/420)",
+        "Reload 12",
+        "Two-handed"
+      ]
+    },
+    {
+      "name": "Carbine rifle",
+      "family": "Martial Blaster",
+      "damage": "1d8",
+      "damageType": "Energy",
+      "cost": 925,
+      "weight": "8.5 lb.",
+      "properties": [
+        "Standard"
+      ]
+    },
+    {
+      "name": "Cycler rifle",
+      "family": "Martial Blaster",
+      "damage": "1d8",
+      "damageType": "Kinetic",
+      "cost": 825,
+      "weight": "7.5 lb.",
+      "properties": [
+        "Rapid 2",
+        "Reload 8",
+        "Slug cartridge (range 90/360)",
+        "Strength 11",
+        "Two-handed"
+      ]
+    },
+    {
+      "name": "Heavy blaster rifle",
+      "family": "Martial Blaster",
+      "damage": "2d4",
+      "damageType": "Energy",
+      "cost": 1025,
+      "weight": "10 lb.",
+      "properties": [
+        "Power cell (range 100/400)",
+        "Rapid 2",
+        "Reload 8",
+        "Strength 13",
+        "Two-handed"
+      ]
+    },
+    {
+      "name": "Heavy bowcaster",
+      "family": "Martial Blaster",
+      "damage": "1d12",
+      "damageType": "Energy",
+      "cost": 1750,
+      "weight": "15.5 lb.",
+      "properties": [
+        "Burst 2",
+        "Power cell (range 90/360)",
+        "Reload 4",
+        "Strength 17",
+        "Two-handed"
+      ]
+    },
+    {
+      "name": "Heavy carbine",
+      "family": "Martial Blaster",
+      "damage": "1d8",
+      "damageType": "Energy",
+      "cost": 775,
+      "weight": "7.5 lb.",
+      "properties": [
+        "Power cell (range 60/240)",
+        "Rapid 4",
+        "Reload 16",
+        "Strength 11",
+        "Two-handed"
+      ]
+    },
+    {
+      "name": "Heavy pistol",
+      "family": "Martial Blaster",
+      "damage": "1d8",
+      "damageType": "Energy",
+      "cost": 300,
+      "weight": "4 lb.",
+      "properties": [
+        "Power cell (range 45/180)",
+        "Reload 16"
+      ]
+    },
+    {
+      "name": "Heavy repeater",
+      "family": "Martial Blaster",
+      "damage": "2d4",
+      "damageType": "Energy",
+      "cost": 1225,
+      "weight": "11 lb.",
+      "properties": [
+        "Standard"
+      ]
+    },
+    {
+      "name": "Heavy shotgun",
+      "family": "Martial Blaster",
+      "damage": "2d4",
+      "damageType": "Kinetic",
+      "cost": 1125,
+      "weight": "9.5 lb.",
+      "properties": [
+        "Burst 2",
+        "Reload 8",
+        "Slug cartridge (range 60/240)",
+        "Strength 13",
+        "Two-handed"
+      ]
+    },
+    {
+      "name": "Heavy slugpistol",
+      "family": "Martial Blaster",
+      "damage": "1d8",
+      "damageType": "Kinetic",
+      "cost": 375,
+      "weight": "3.5 lb.",
+      "properties": [
+        "Rapid 8",
+        "Reload 12",
+        "Slug cartridge (range 30/120)"
+      ]
+    },
+    {
+      "name": "Hunting rifle",
+      "family": "Martial Blaster",
+      "damage": "1d10",
+      "damageType": "Kinetic",
+      "cost": 1000,
+      "weight": "11 lb.",
+      "properties": [
+        "Reload 4",
+        "Slug cartridge (range 125/500)",
+        "Strength 11",
+        "Two-handed"
+      ]
+    },
+    {
+      "name": "Ion cannon",
+      "family": "Martial Blaster",
+      "damage": "1d10",
+      "damageType": "Ion",
+      "cost": 3800,
+      "weight": "16.5 lb.",
+      "properties": [
+        "Standard"
+      ]
+    },
+    {
+      "name": "Ion rifle",
+      "family": "Martial Blaster",
+      "damage": "1d6",
+      "damageType": "Ion",
+      "cost": 1150,
+      "weight": "8 lb.",
+      "properties": [
+        "Power cell (range 80/320)",
+        "Reload 8",
+        "Two-handed"
+      ]
+    },
+    {
+      "name": "Repeating blaster",
+      "family": "Martial Blaster",
+      "damage": "1d8",
+      "damageType": "Energy",
+      "cost": 1025,
+      "weight": "9 lb.",
+      "properties": [
+        "Standard"
+      ]
+    },
+    {
+      "name": "Rotary cannon",
+      "family": "Martial Blaster",
+      "damage": "1d10",
+      "damageType": "Energy",
+      "cost": 1500,
+      "weight": "12.5 lb.",
+      "properties": [
+        "Standard"
+      ]
+    },
+    {
+      "name": "Slugthrower",
+      "family": "Martial Blaster",
+      "damage": "1d8",
+      "damageType": "Kinetic",
+      "cost": 525,
+      "weight": "7.5 lb.",
+      "properties": [
+        "Reload 12",
+        "Slug cartridge (range 105/420)",
+        "Two-handed"
+      ]
+    },
+    {
+      "name": "Sniper rifle",
+      "family": "Martial Blaster",
+      "damage": "1d12",
+      "damageType": "Energy",
+      "cost": 1300,
+      "weight": "13.5 lb.",
+      "properties": [
+        "Power cell (range 150/600)",
+        "Reload 2",
+        "Strength 13",
+        "Two-handed"
+      ]
+    },
+    {
+      "name": "Subrepeater",
+      "family": "Martial Blaster",
+      "damage": "1d6",
+      "damageType": "Energy",
+      "cost": 625,
+      "weight": "4 lb.",
+      "properties": [
+        "Auto",
+        "Rapid 4",
+        "Light",
+        "Power cell (range 30/120)",
+        "Reload 16",
+        "Strength 11"
+      ]
+    },
+    {
+      "name": "Lightblade",
+      "family": "Simple Lightweapon",
+      "damage": "1d6",
+      "damageType": "Energy",
+      "cost": 375,
+      "weight": "1.5 lb.",
+      "properties": [
+        "Finesse",
+        "Hidden",
+        "Luminous"
+      ]
+    },
+    {
+      "name": "Lightclub",
+      "family": "Simple Lightweapon",
+      "damage": "1d10",
+      "damageType": "Energy",
+      "cost": 1300,
+      "weight": "3.75 lb.",
+      "properties": [
+        "Dexterity 11",
+        "Heavy",
+        "Luminous",
+        "Two-handed"
+      ]
+    },
+    {
+      "name": "Lightdagger",
+      "family": "Simple Lightweapon",
+      "damage": "1d4",
+      "damageType": "Energy",
+      "cost": 425,
+      "weight": "1 lb.",
+      "properties": [
+        "Finesse",
+        "Hidden",
+        "Light",
+        "Luminous",
+        "Thrown (range 20/60)"
+      ]
+    },
+    {
+      "name": "Lightsaber",
+      "family": "Simple Lightweapon",
+      "damage": "1d6",
+      "damageType": "Energy",
+      "cost": 450,
+      "weight": "2.25 lb.",
+      "properties": [
+        "Hidden",
+        "Luminous",
+        "Versatile (2d4)"
+      ]
+    },
+    {
+      "name": "Lightstaff",
+      "family": "Simple Lightweapon",
+      "damage": "2d4",
+      "damageType": "Energy",
+      "cost": 1275,
+      "weight": "4.25 lb.",
+      "properties": [
+        "Dexterity 11",
+        "Luminous",
+        "Reach",
+        "Two-handed"
+      ]
+    },
+    {
+      "name": "Doublesaber",
+      "family": "Martial Lightweapon",
+      "damage": "1d8",
+      "damageType": "Energy",
+      "cost": 725,
+      "weight": "2.25 lb.",
+      "properties": [
+        "Double (1d8 energy)",
+        "Finesse",
+        "Luminous"
+      ]
+    },
+    {
+      "name": "Doubleshoto",
+      "family": "Martial Lightweapon",
+      "damage": "1d6",
+      "damageType": "Energy",
+      "cost": 700,
+      "weight": "1.75 lb.",
+      "properties": [
+        "Double (1d6 energy)",
+        "Finesse",
+        "Light",
+        "Luminous"
+      ]
+    },
+    {
+      "name": "Great-saber",
+      "family": "Martial Lightweapon",
+      "damage": "2d6",
+      "damageType": "Energy",
+      "cost": 1725,
+      "weight": "3.25 lb.",
+      "properties": [
+        "Dexterity 11",
+        "Luminous",
+        "Two-handed"
+      ]
+    },
+    {
+      "name": "Lightaxe",
+      "family": "Martial Lightweapon",
+      "damage": "1d12",
+      "damageType": "Energy",
+      "cost": 1550,
+      "weight": "3.75 lb.",
+      "properties": [
+        "Dexterity 11",
+        "Heavy",
+        "Luminous",
+        "Two-handed"
+      ]
+    },
+    {
+      "name": "Lightfoil",
+      "family": "Martial Lightweapon",
+      "damage": "1d8",
+      "damageType": "Energy",
+      "cost": 475,
+      "weight": "1.5 lb.",
+      "properties": [
+        "Finesse",
+        "Hidden",
+        "Luminous"
+      ]
+    },
+    {
+      "name": "Martial lightsaber",
+      "family": "Martial Lightweapon",
+      "damage": "1d8",
+      "damageType": "Energy",
+      "cost": 550,
+      "weight": "2.25 lb.",
+      "properties": [
+        "Hidden",
+        "Luminous",
+        "Versatile (1d10)"
+      ]
+    },
+    {
+      "name": "Pikesaber",
+      "family": "Martial Lightweapon",
+      "damage": "1d10",
+      "damageType": "Energy",
+      "cost": 1675,
+      "weight": "5.25 lb.",
+      "properties": [
+        "Dexterity 11",
+        "Luminous",
+        "Reach",
+        "Two-handed"
+      ]
+    },
+    {
+      "name": "Saberwhip",
+      "family": "Martial Lightweapon",
+      "damage": "1d4",
+      "damageType": "Energy",
+      "cost": 750,
+      "weight": "3.5 lb.",
+      "properties": [
+        "Finesse",
+        "Hidden",
+        "Luminous",
+        "Reach"
+      ]
+    },
+    {
+      "name": "Shotosaber",
+      "family": "Martial Lightweapon",
+      "damage": "1d6",
+      "damageType": "Energy",
+      "cost": 450,
+      "weight": "1 lb.",
+      "properties": [
+        "Finesse",
+        "Hidden",
+        "Light",
+        "Luminous"
+      ]
+    },
+    {
+      "name": "Splitsaber",
+      "family": "Martial Lightweapon",
+      "damage": "2d4",
+      "damageType": "Energy",
+      "cost": 1500,
+      "weight": "3 lb.",
+      "properties": [
+        "Double (2d4 energy)",
+        "Interlocking",
+        "Luminous"
+      ]
+    },
+    {
+      "name": "Splitshoto",
+      "family": "Martial Lightweapon",
+      "damage": "1d8",
+      "damageType": "Energy",
+      "cost": 1150,
+      "weight": "2 lb.",
+      "properties": [
+        "Double (1d8 energy)",
+        "Interlocking",
+        "Light",
+        "Luminous"
+      ]
+    },
+    {
+      "name": "Techaxe",
+      "family": "Simple Vibroweapon",
+      "damage": "1d6",
+      "damageType": "Kinetic",
+      "cost": 75,
+      "weight": "1 lb.",
+      "properties": [
+        "Light",
+        "Thrown (range 25/75)"
+      ]
+    },
+    {
+      "name": "Vibrodagger",
+      "family": "Simple Vibroweapon",
+      "damage": "1d4",
+      "damageType": "Kinetic",
+      "cost": 50,
+      "weight": "0.5 lb.",
+      "properties": [
+        "Finesse",
+        "Light",
+        "Thrown (range 20/60)"
+      ]
+    },
+    {
+      "name": "Vibrodart",
+      "family": "Simple Vibroweapon",
+      "damage": "1d4",
+      "damageType": "Kinetic",
+      "cost": 5,
+      "weight": "0.5 lb.",
+      "properties": [
+        "Finesse",
+        "Special",
+        "Thrown (range 20/60)"
+      ]
+    },
+    {
+      "name": "Vibroknuckler",
+      "family": "Simple Vibroweapon",
+      "damage": "1d6",
+      "damageType": "Kinetic",
+      "cost": 75,
+      "weight": "1.25 lb.",
+      "properties": [
+        "Hidden",
+        "Light"
+      ]
+    },
+    {
+      "name": "Vibromace",
+      "family": "Simple Vibroweapon",
+      "damage": "1d10",
+      "damageType": "Kinetic",
+      "cost": 700,
+      "weight": "7 lb.",
+      "properties": [
+        "Dexterity 11",
+        "Heavy",
+        "Two-handed"
+      ]
+    },
+    {
+      "name": "Vibrospear",
+      "family": "Simple Vibroweapon",
+      "damage": "1d6",
+      "damageType": "Kinetic",
+      "cost": 125,
+      "weight": "4 lb.",
+      "properties": [
+        "Thrown (range 25/75)",
+        "Versatile (2d4)"
+      ]
+    },
+    {
+      "name": "Vibrostaff",
+      "family": "Simple Vibroweapon",
+      "damage": "1d6",
+      "damageType": "Kinetic",
+      "cost": 100,
+      "weight": "4 lb.",
+      "properties": [
+        "Versatile (2d4)"
+      ]
+    },
+    {
+      "name": "Chakram",
+      "family": "Martial Vibroweapon",
+      "damage": "1d6",
+      "damageType": "Kinetic",
+      "cost": 175,
+      "weight": "3 lb.",
+      "properties": [
+        "Finesse",
+        "Returning",
+        "Thrown (range 30/90)"
+      ]
+    },
+    {
+      "name": "Doubleblade",
+      "family": "Martial Vibroweapon",
+      "damage": "1d6",
+      "damageType": "Kinetic",
+      "cost": 400,
+      "weight": "3.5 lb.",
+      "properties": [
+        "Double (1d6 kinetic)",
+        "Finesse",
+        "Light"
+      ]
+    },
+    {
+      "name": "Doublesword",
+      "family": "Martial Vibroweapon",
+      "damage": "1d8",
+      "damageType": "Kinetic",
+      "cost": 450,
+      "weight": "5.5 lb.",
+      "properties": [
+        "Double (1d8 kinetic)",
+        "Finesse"
+      ]
+    },
+    {
+      "name": "Hidden blade",
+      "family": "Martial Vibroweapon",
+      "damage": "1d4",
+      "damageType": "Kinetic",
+      "cost": 75,
+      "weight": "1 lb.",
+      "properties": [
+        "Finesse",
+        "Fixed",
+        "Hidden",
+        "Light"
+      ]
+    },
+    {
+      "name": "Net",
+      "family": "Martial Vibroweapon",
+      "damage": "Special",
+      "damageType": "Special",
+      "cost": 300,
+      "weight": "3 lb.",
+      "properties": [
+        "Light",
+        "Finesse",
+        "Special",
+        "Thrown (range 15)"
+      ]
+    },
+    {
+      "name": "Techblade",
+      "family": "Martial Vibroweapon",
+      "damage": "1d6",
+      "damageType": "Kinetic",
+      "cost": 100,
+      "weight": "1.5 lb.",
+      "properties": [
+        "Finesse",
+        "Light"
+      ]
+    },
+    {
+      "name": "Techstaff",
+      "family": "Martial Vibroweapon",
+      "damage": "2d4",
+      "damageType": "Kinetic",
+      "cost": 650,
+      "weight": "5.25 lb.",
+      "properties": [
+        "Dexterity 11",
+        "Double (2d4 kinetic)",
+        "Light"
+      ]
+    },
+    {
+      "name": "Vibroaxe",
+      "family": "Martial Vibroweapon",
+      "damage": "1d12",
+      "damageType": "Kinetic",
+      "cost": 950,
+      "weight": "9.25 lb.",
+      "properties": [
+        "Dexterity 11",
+        "Heavy",
+        "Two-handed"
+      ]
+    },
+    {
+      "name": "Vibroblade",
+      "family": "Martial Vibroweapon",
+      "damage": "1d8",
+      "damageType": "Kinetic",
+      "cost": 200,
+      "weight": "5 lb.",
+      "properties": [
+        "Versatile (1d10)"
+      ]
+    },
+    {
+      "name": "Vibropike",
+      "family": "Martial Vibroweapon",
+      "damage": "1d10",
+      "damageType": "Kinetic",
+      "cost": 950,
+      "weight": "9.25 lb.",
+      "properties": [
+        "Dexterity 11",
+        "Reach",
+        "Two-handed"
+      ]
+    },
+    {
+      "name": "Vibrorapier",
+      "family": "Martial Vibroweapon",
+      "damage": "1d8",
+      "damageType": "Kinetic",
+      "cost": 150,
+      "weight": "3.5 lb.",
+      "properties": [
+        "Finesse"
+      ]
+    },
+    {
+      "name": "Vibrosword",
+      "family": "Martial Vibroweapon",
+      "damage": "2d6",
+      "damageType": "Kinetic",
+      "cost": 1150,
+      "weight": "9.25 lb.",
+      "properties": [
+        "Dexterity 11",
+        "Two-handed"
+      ]
+    },
+    {
+      "name": "Vibrowhip",
+      "family": "Martial Vibroweapon",
+      "damage": "1d4",
+      "damageType": "Kinetic",
+      "cost": 275,
+      "weight": "3.5 lb.",
+      "properties": [
+        "Finesse",
+        "Reach"
+      ]
+    }
+  ]
+}

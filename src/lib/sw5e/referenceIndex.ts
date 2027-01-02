@@ -24,6 +24,27 @@ import {
   ENHANCED_RARITIES,
   WEAPON_PROPERTY_DEFS,
 } from './wretchedData';
+import { SW5E_VARIANT_RULES } from './variantRulesData';
+import {
+  BOOK_PHB_ARMOR,
+  BOOK_PHB_BACKGROUNDS,
+  BOOK_PHB_CONDITIONS,
+  BOOK_PHB_FEATS,
+  BOOK_PHB_LIGHTSABER_FORMS,
+  BOOK_PHB_MANEUVERS,
+  BOOK_PHB_MASTERIES,
+  BOOK_PHB_POWERS,
+  BOOK_PHB_SPECIES,
+  BOOK_PHB_STYLES,
+  BOOK_PHB_VARIANTS,
+  BOOK_PHB_WEAPONS,
+  BOOK_SNV_CREATURES,
+  BOOK_SOTG_EXTRAS,
+  BOOK_SOTG_MODS,
+  BOOK_SOTG_WEAPONS,
+  BOOK_WH_ENHANCED_ITEMS,
+  BOOK_WH_EXTRAS,
+} from './books';
 
 export type ReferenceCategory =
   | 'all'
@@ -63,11 +84,50 @@ export interface ReferenceEntry {
   markdown: string;
 }
 
+function normKey(s: string): string {
+  return s.toLowerCase().replace(/[^a-z0-9]+/g, '').trim();
+}
+
+function slug(s: string): string {
+  return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'entry';
+}
+
+function mergeByKey<T>(primary: T[], extras: T[], getKey: (item: T) => string): T[] {
+  const seen = new Set<string>();
+  const out: T[] = [];
+  for (const item of primary) {
+    const k = normKey(getKey(item));
+    if (seen.has(k)) continue;
+    seen.add(k);
+    out.push(item);
+  }
+  for (const item of extras) {
+    const k = normKey(getKey(item));
+    if (seen.has(k)) continue;
+    seen.add(k);
+    out.push(item);
+  }
+  return out;
+}
+
 function buildEntries(): ReferenceEntry[] {
   const list: ReferenceEntry[] = [];
+  const usedIds = new Set<string>();
 
-  // Species (PHB)
-  for (const sp of SW5E_SPECIES) {
+  const pushUnique = (entry: ReferenceEntry) => {
+    let finalId = entry.id;
+    let n = 2;
+    while (usedIds.has(finalId)) {
+      finalId = `${entry.id}-${n}`;
+      n += 1;
+    }
+    usedIds.add(finalId);
+    list.push(finalId === entry.id ? entry : { ...entry, id: finalId });
+  };
+
+  // Merge PHB Species (verbatim book entries first, keep any extra hand-added species)
+  const mergedSpecies = mergeByKey(BOOK_PHB_SPECIES, SW5E_SPECIES, (s) => s.name);
+  for (const sp of mergedSpecies) {
     const md = [
       `### ${sp.name}`,
       `*Species · Player's Handbook*`,
@@ -78,14 +138,14 @@ function buildEntries(): ReferenceEntry[] {
       ...sp.traits.map((t) => `- ${t}`),
     ].join('\n');
 
-    list.push({
-      id: `sp-${sp.name.toLowerCase().replace(/\W+/g, '-')}`,
+    pushUnique({
+      id: `sp-${slug(sp.name)}`,
       category: 'species',
       saveCategory: 'npc',
       sourceBook: "Player's Handbook",
       title: sp.name,
       subtitle: `${sp.size} Species · ${sp.typicalHomeworld}`,
-      summary: `ASI: ${sp.asi}. ${sp.traits[0]}`,
+      summary: `ASI: ${sp.asi}. ${sp.traits[0] ?? ''}`,
       searchText: `${sp.name} ${sp.typicalHomeworld} ${sp.languages} ${sp.traits.join(' ')} ${sp.asi}`.toLowerCase(),
       meta: [sp.size, sp.speed, sp.vision],
       stats: [
@@ -116,8 +176,8 @@ function buildEntries(): ReferenceEntry[] {
       `- **Archetypes:** ${cls.archetypes.join(', ')}`,
     ].join('\n');
 
-    list.push({
-      id: `cls-${cls.name.toLowerCase()}`,
+    pushUnique({
+      id: `cls-${slug(cls.name)}`,
       category: 'classes',
       saveCategory: 'npc',
       sourceBook: "Player's Handbook",
@@ -138,10 +198,32 @@ function buildEntries(): ReferenceEntry[] {
     });
   }
 
-  // Backgrounds (PHB)
-  for (const bg of SW5E_BACKGROUNDS) {
-    list.push({
-      id: `bg-${bg.name.toLowerCase().replace(/\W+/g, '-')}`,
+  // Backgrounds (PHB verbatim merged with extras)
+  const bgMap = new Map(SW5E_BACKGROUNDS.map((b) => [normKey(b.name), b]));
+  const mergedBgs = mergeByKey(
+    BOOK_PHB_BACKGROUNDS.map((b) => {
+      const existing = bgMap.get(normKey(b.name));
+      return {
+        name: b.name,
+        skills: b.skills,
+        toolsOrLanguages: b.toolsOrLanguages,
+        feature: b.feature,
+        trait: existing?.trait ?? '',
+        ideal: existing?.ideal ?? '',
+        flaw: existing?.flaw ?? '',
+      };
+    }),
+    SW5E_BACKGROUNDS,
+    (b) => b.name
+  );
+  for (const bg of mergedBgs) {
+    const roleplayRows = [
+      ...(bg.trait ? [{ label: 'Trait', value: bg.trait }] : []),
+      ...(bg.ideal ? [{ label: 'Ideal', value: bg.ideal }] : []),
+      ...(bg.flaw ? [{ label: 'Flaw', value: bg.flaw }] : []),
+    ];
+    pushUnique({
+      id: `bg-${slug(bg.name)}`,
       category: 'backgrounds',
       saveCategory: 'npc',
       sourceBook: "Player's Handbook",
@@ -154,7 +236,7 @@ function buildEntries(): ReferenceEntry[] {
         { label: 'Skills', value: bg.skills.split(',')[0] },
         { label: 'Source', value: 'PHB' },
         { label: 'Feature', value: 'Included' },
-        { label: 'Bond Hook', value: 'Yes' },
+        { label: 'Bond Hook', value: roleplayRows.length > 0 ? 'Yes' : 'PHB' },
       ],
       traitRows: [
         { label: 'Skill Proficiencies', value: bg.skills },
@@ -162,25 +244,26 @@ function buildEntries(): ReferenceEntry[] {
       ],
       sections: [
         { heading: 'Feature', body: bg.feature },
-        { heading: 'Roleplay Prompts', table: [{ label: 'Trait', value: bg.trait }, { label: 'Ideal', value: bg.ideal }, { label: 'Flaw', value: bg.flaw }] },
+        ...(roleplayRows.length > 0 ? [{ heading: 'Roleplay Prompts', table: roleplayRows }] : []),
       ],
       markdown: `### ${bg.name}\n*Background · Player's Handbook*\n\n- **Skills:** ${bg.skills}\n- **Tools/Languages:** ${bg.toolsOrLanguages}\n- **Feature:** ${bg.feature}`,
     });
   }
 
-  // Force & Tech Powers (PHB)
-  for (const p of SW5E_POWERS) {
+  // Force & Tech Powers (ALL 400 verbatim PHB powers + any extras)
+  const mergedPowers = mergeByKey(BOOK_PHB_POWERS, SW5E_POWERS, (p) => `${p.tradition}:${p.name}`);
+  for (const p of mergedPowers) {
     const lvlLabel = p.level === 0 ? 'At-Will' : `Level ${p.level}`;
     const pts = p.level === 0 ? '0 pts' : `${p.level + 1} pts`;
-    list.push({
-      id: `pwr-${p.tradition.toLowerCase()}-${p.name.toLowerCase().replace(/\W+/g, '-')}`,
+    pushUnique({
+      id: `pwr-${p.tradition.toLowerCase()}-${slug(p.name)}`,
       category: p.tradition === 'Force' ? 'force' : 'tech',
       saveCategory: 'power',
       sourceBook: "Player's Handbook",
       title: p.name,
       subtitle: `${lvlLabel} ${p.tradition} Power · ${p.alignment}`,
       summary: p.summary,
-      searchText: `${p.name} ${p.tradition} ${p.alignment} ${lvlLabel} ${p.damageType ?? ''} ${p.summary}`.toLowerCase(),
+      searchText: `${p.name} ${p.tradition} ${p.alignment} ${lvlLabel} ${p.damageType ?? ''} ${p.prerequisite ?? ''} ${p.summary}`.toLowerCase(),
       alignment: p.alignment,
       powerLevel: p.level,
       damageType: p.damageType,
@@ -190,23 +273,25 @@ function buildEntries(): ReferenceEntry[] {
         { label: 'Level', value: lvlLabel },
         { label: 'Cost', value: pts },
         { label: 'Range', value: p.range.split(' (')[0] },
-        { label: 'Period', value: p.castingPeriod.replace('1 ', '') },
+        { label: 'Period', value: p.castingPeriod.split(',')[0].replace('1 ', '') },
       ],
       traitRows: [
+        ...(p.prerequisite ? [{ label: 'Prerequisite', value: p.prerequisite }] : []),
         { label: 'Casting Period', value: p.castingPeriod },
         { label: 'Range', value: p.range },
         { label: 'Duration', value: `${p.duration}${p.concentration ? ' (Concentration)' : ''}` },
         ...(p.damageType ? [{ label: 'Damage Type', value: p.damageType }] : []),
       ],
-      sections: [{ heading: 'Effect Summary', body: p.summary }],
-      markdown: `### ${p.name}\n*${lvlLabel} ${p.tradition} Power · ${p.alignment}*\n\n- **Casting:** ${p.castingPeriod} | **Range:** ${p.range} | **Duration:** ${p.duration}${p.concentration ? ' (C)' : ''}\n- **Cost:** ${pts}${p.damageType ? ` | **Damage:** ${p.damageType}` : ''}\n- ${p.summary}`,
+      sections: [{ heading: 'Effect', body: p.summary }],
+      markdown: `### ${p.name}\n*${lvlLabel} ${p.tradition} Power · ${p.alignment}*\n\n${p.prerequisite ? `- **Prerequisite:** ${p.prerequisite}\n` : ''}- **Casting:** ${p.castingPeriod} | **Range:** ${p.range} | **Duration:** ${p.duration}${p.concentration ? ' (C)' : ''}\n- **Cost:** ${pts}${p.damageType ? ` | **Damage:** ${p.damageType}` : ''}\n- ${p.summary}`,
     });
   }
 
-  // Core Weapons (PHB)
-  for (const w of SW5E_WEAPONS) {
-    list.push({
-      id: `wpn-${w.name.toLowerCase().replace(/\W+/g, '-')}`,
+  // Core Weapons (ALL 70 verbatim PHB weapons + any extras)
+  const mergedWeapons = mergeByKey(BOOK_PHB_WEAPONS, SW5E_WEAPONS, (w) => w.name);
+  for (const w of mergedWeapons) {
+    pushUnique({
+      id: `wpn-${slug(w.name)}`,
       category: 'equipment',
       saveCategory: 'loot',
       sourceBook: "Player's Handbook",
@@ -229,10 +314,11 @@ function buildEntries(): ReferenceEntry[] {
     });
   }
 
-  // Core Armor & Shields (PHB)
-  for (const a of SW5E_ARMOR) {
-    list.push({
-      id: `arm-${a.name.toLowerCase().replace(/\W+/g, '-')}`,
+  // Core Armor & Shields (ALL 14 verbatim PHB armor/shields + any extras)
+  const mergedArmor = mergeByKey(BOOK_PHB_ARMOR, SW5E_ARMOR, (a) => a.name);
+  for (const a of mergedArmor) {
+    pushUnique({
+      id: `arm-${slug(a.name)}`,
       category: 'equipment',
       saveCategory: 'loot',
       sourceBook: "Player's Handbook",
@@ -254,10 +340,44 @@ function buildEntries(): ReferenceEntry[] {
     });
   }
 
-  // Enhanced Mods & Cybernetics & Armor Materials (Wretched Hives)
+  // Wretched Hives Appendix A Enhanced Items (1,495 verbatim items across ALL categories!)
+  const whSeen = new Set<string>();
+  for (const item of BOOK_WH_ENHANCED_ITEMS) {
+    whSeen.add(normKey(item.name));
+    const install = ENHANCED_RARITIES.find((r) => r.rarity === item.rarity)?.installTime ?? '1 day';
+    pushUnique({
+      id: `wh-${slug(item.kind)}-${slug(item.name)}`,
+      category: 'enhanced',
+      saveCategory: 'loot',
+      sourceBook: 'Wretched Hives',
+      title: item.name,
+      subtitle: `${item.rarity} · ${item.slot}${item.attunement ? ' (Attunement)' : ''}`,
+      summary: item.effect,
+      searchText: `${item.name} ${item.kind} ${item.slot} ${item.rarity} ${item.effect}`.toLowerCase(),
+      rarity: item.rarity,
+      meta: [item.rarity, item.kind, item.slot],
+      stats: [
+        { label: 'Rarity', value: item.rarity },
+        { label: 'Type', value: item.kind.split(' ')[0] },
+        { label: 'Attunement', value: item.attunement ? 'Yes' : 'No' },
+        { label: 'Install', value: item.kind === 'Cybernetic' || item.kind === 'Modification' ? install : 'Ready' },
+      ],
+      traitRows: [
+        { label: 'Category / Slot', value: item.slot },
+        ...(item.kind === 'Cybernetic'
+          ? [{ label: 'Requirements', value: 'Biotech’s Tools proficiency; max implants = CON modifier (min 1)' }]
+          : []),
+      ],
+      sections: [{ heading: 'Effect', body: item.effect }],
+      markdown: `### ${item.name}\n*${item.rarity} ${item.slot}${item.attunement ? ' (requires attunement)' : ''} · Wretched Hives*\n\n${item.effect}`,
+    });
+  }
+
+  // Keep any extra hand-crafted Wretched Hives mods/cybernetics not in Appendix A
   for (const mod of ENHANCED_MODS) {
-    list.push({
-      id: `emod-${mod.name.toLowerCase().replace(/\W+/g, '-')}`,
+    if (whSeen.has(normKey(mod.name))) continue;
+    pushUnique({
+      id: `emod-${slug(mod.name)}`,
       category: 'enhanced',
       saveCategory: 'loot',
       sourceBook: 'Wretched Hives',
@@ -279,8 +399,9 @@ function buildEntries(): ReferenceEntry[] {
   }
 
   for (const cyb of CYBERNETIC_AUGMENTATIONS) {
-    list.push({
-      id: `cyb-${cyb.name.toLowerCase().replace(/\W+/g, '-')}`,
+    if (whSeen.has(normKey(cyb.name))) continue;
+    pushUnique({
+      id: `cyb-${slug(cyb.name)}`,
       category: 'enhanced',
       saveCategory: 'loot',
       sourceBook: 'Wretched Hives',
@@ -306,8 +427,8 @@ function buildEntries(): ReferenceEntry[] {
   }
 
   for (const mat of ARMOR_MATERIALS) {
-    list.push({
-      id: `mat-${mat.name.toLowerCase().replace(/\W+/g, '-')}`,
+    pushUnique({
+      id: `mat-${slug(mat.name)}`,
       category: 'enhanced',
       saveCategory: 'loot',
       sourceBook: 'Wretched Hives',
@@ -328,9 +449,9 @@ function buildEntries(): ReferenceEntry[] {
     });
   }
 
-  // Starships of the Galaxy
+  // Starships of the Galaxy (ALL verbatim modifications & weapons merged with extras)
   for (const sz of SHIP_SIZE_RULES) {
-    list.push({
+    pushUnique({
       id: `shipsize-${sz.size.toLowerCase()}`,
       category: 'starships',
       saveCategory: 'starship',
@@ -357,9 +478,10 @@ function buildEntries(): ReferenceEntry[] {
     });
   }
 
-  for (const mod of SHIP_MODIFICATIONS) {
-    list.push({
-      id: `smod-${mod.name.toLowerCase().replace(/\W+/g, '-')}`,
+  const mergedShipMods = mergeByKey(BOOK_SOTG_MODS, SHIP_MODIFICATIONS, (m) => m.name);
+  for (const mod of mergedShipMods) {
+    pushUnique({
+      id: `smod-${slug(mod.name)}`,
       category: 'starships',
       saveCategory: 'starship',
       sourceBook: 'Starships of the Galaxy',
@@ -380,8 +502,8 @@ function buildEntries(): ReferenceEntry[] {
   }
 
   for (const sh of SHIELD_PROFILES) {
-    list.push({
-      id: `shield-${sh.name.toLowerCase().replace(/\W+/g, '-')}`,
+    pushUnique({
+      id: `shield-${slug(sh.name)}`,
       category: 'starships',
       saveCategory: 'starship',
       sourceBook: 'Starships of the Galaxy',
@@ -402,8 +524,8 @@ function buildEntries(): ReferenceEntry[] {
   }
 
   for (const role of SHIP_DEPLOYMENTS) {
-    list.push({
-      id: `dep-${role.name.toLowerCase()}`,
+    pushUnique({
+      id: `dep-${slug(role.name)}`,
       category: 'starships',
       saveCategory: 'starship',
       sourceBook: 'Starships of the Galaxy',
@@ -424,9 +546,10 @@ function buildEntries(): ReferenceEntry[] {
     });
   }
 
-  for (const sw of STARSHIP_WEAPONS) {
-    list.push({
-      id: `swpn-${sw.name.toLowerCase().replace(/\W+/g, '-')}`,
+  const mergedShipWeapons = mergeByKey(BOOK_SOTG_WEAPONS, STARSHIP_WEAPONS, (w) => w.name);
+  for (const sw of mergedShipWeapons) {
+    pushUnique({
+      id: `swpn-${slug(sw.name)}`,
       category: 'starships',
       saveCategory: 'starship',
       sourceBook: 'Starships of the Galaxy',
@@ -448,8 +571,9 @@ function buildEntries(): ReferenceEntry[] {
     });
   }
 
-  // Scum & Villainy Creatures
-  for (const m of SCUM_STAT_BLOCKS) {
+  // Scum & Villainy Creatures (ALL 240 verbatim book creatures merged with extras)
+  const mergedCreatures = mergeByKey(BOOK_SNV_CREATURES, SCUM_STAT_BLOCKS, (m) => m.name);
+  for (const m of mergedCreatures) {
     const crBand = m.crNum <= 1 ? 'low' : m.crNum <= 3 ? 'mid' : 'high';
     const traitRows = [
       ...(m.saves ? [{ label: 'Saving Throws', value: m.saves }] : []),
@@ -461,8 +585,8 @@ function buildEntries(): ReferenceEntry[] {
       { label: 'Languages', value: m.languages },
     ];
 
-    list.push({
-      id: `mob-${m.name.toLowerCase().replace(/\W+/g, '-')}`,
+    pushUnique({
+      id: `mob-${slug(m.name)}`,
       category: 'creatures',
       saveCategory: 'npc',
       sourceBook: 'Scum & Villainy',
@@ -490,8 +614,8 @@ function buildEntries(): ReferenceEntry[] {
 
   // Wretched Hives Downtime Activities
   for (const dt of DOWNTIME_ACTIVITIES) {
-    list.push({
-      id: `dt-${dt.name.toLowerCase().replace(/\W+/g, '-')}`,
+    pushUnique({
+      id: `dt-${slug(dt.name)}`,
       category: 'downtime',
       saveCategory: 'downtime',
       sourceBook: 'Wretched Hives',
@@ -514,10 +638,46 @@ function buildEntries(): ReferenceEntry[] {
     });
   }
 
+  // PHB Feats, Fighting Styles, Fighting Masteries, Lightsaber Forms, Maneuvers, Conditions
+  const catalogGroups = [
+    { prefix: 'feat', label: 'Feat', section: 'Ch. 6', items: BOOK_PHB_FEATS },
+    { prefix: 'style', label: 'Fighting Style', section: 'Ch. 6', items: BOOK_PHB_STYLES },
+    { prefix: 'mastery', label: 'Fighting Mastery', section: 'Ch. 6', items: BOOK_PHB_MASTERIES },
+    { prefix: 'form', label: 'Lightsaber Form', section: 'Ch. 6', items: BOOK_PHB_LIGHTSABER_FORMS },
+    { prefix: 'man', label: 'Maneuver', section: 'Ch. 13', items: BOOK_PHB_MANEUVERS },
+    { prefix: 'cond', label: 'Condition', section: 'App. A', items: BOOK_PHB_CONDITIONS },
+  ];
+
+  for (const grp of catalogGroups) {
+    for (const item of grp.items) {
+      const subLabel = item.subtype ? `${item.subtype} · Player's Handbook` : `${grp.label} · Player's Handbook`;
+      pushUnique({
+        id: `rule-${grp.prefix}-${slug(item.name)}`,
+        category: 'rules',
+        saveCategory: 'loot',
+        sourceBook: "Player's Handbook",
+        title: item.name,
+        subtitle: subLabel,
+        summary: item.summary,
+        searchText: `${item.name} ${grp.label} ${item.subtype ?? ''} ${item.prerequisite ?? ''} ${item.summary}`.toLowerCase(),
+        meta: [grp.label, `PHB ${grp.section}`, ...(item.prerequisite ? [`Req: ${item.prerequisite.slice(0, 28)}`] : [])],
+        stats: [
+          { label: 'Type', value: grp.label.split(' ')[0] },
+          { label: 'Section', value: grp.section },
+          { label: 'Book', value: 'PHB' },
+          { label: 'Prereq', value: item.prerequisite ? 'Yes' : 'None' },
+        ],
+        ...(item.prerequisite ? { traitRows: [{ label: 'Prerequisite', value: item.prerequisite }] } : {}),
+        sections: [{ heading: `${grp.label} Rules`, body: item.summary }],
+        markdown: `### ${item.name}\n*${subLabel}*\n\n${item.prerequisite ? `- **Prerequisite:** ${item.prerequisite}\n\n` : ''}${item.summary}`,
+      });
+    }
+  }
+
   // Rules Quick-Reference: Damage Types, Rarities, Properties
   for (const dmg of SW5E_DAMAGE_TYPES) {
-    list.push({
-      id: `rule-dmg-${dmg.name.toLowerCase()}`,
+    pushUnique({
+      id: `rule-dmg-${slug(dmg.name)}`,
       category: 'rules',
       saveCategory: 'loot',
       sourceBook: "Player's Handbook",
@@ -539,8 +699,8 @@ function buildEntries(): ReferenceEntry[] {
   }
 
   for (const prop of WEAPON_PROPERTY_DEFS) {
-    list.push({
-      id: `rule-prop-${prop.name.toLowerCase().replace(/\W+/g, '-')}`,
+    pushUnique({
+      id: `rule-prop-${slug(prop.name)}`,
       category: 'rules',
       saveCategory: 'loot',
       sourceBook: 'Wretched Hives',
@@ -561,8 +721,8 @@ function buildEntries(): ReferenceEntry[] {
   }
 
   for (const r of ENHANCED_RARITIES) {
-    list.push({
-      id: `rule-rar-${r.rarity.toLowerCase()}`,
+    pushUnique({
+      id: `rule-rar-${slug(r.rarity)}`,
       category: 'rules',
       saveCategory: 'loot',
       sourceBook: 'Wretched Hives',
@@ -581,6 +741,410 @@ function buildEntries(): ReferenceEntry[] {
       sections: [{ heading: 'Pricing Guide', body: `Typical market range: ${r.baseCostRange}. Cybernetic installation requires Biotech’s Tools proficiency.` }],
       markdown: `### ${r.rarity} Rarity Tier\n*Wretched Hives*\n\n- **Min Level:** ${r.minLevel}+ | **Augment Slots:** ${r.augmentSlots} | **Install Time:** ${r.installTime}\n- **Market Range:** ${r.baseCostRange}`,
     });
+  }
+
+  // Variant Rules (sw5e.com/rules/variantRules + ALL 9 PHB Appendix B)
+  const mergedVariants = mergeByKey(SW5E_VARIANT_RULES, BOOK_PHB_VARIANTS, (v) => v.name);
+  for (const vr of mergedVariants) {
+    pushUnique({
+      id: `var-${slug(vr.name)}`,
+      category: 'rules',
+      saveCategory: 'loot',
+      sourceBook: 'Variant Rules',
+      title: vr.name,
+      subtitle: `Variant Rule · ${vr.section}`,
+      summary: vr.summary,
+      searchText: `${vr.name} variant rule ${vr.section} ${vr.summary} ${vr.mechanics.join(' ')}`.toLowerCase(),
+      meta: ['Variant Rule', vr.section],
+      stats: [
+        { label: 'Rule Type', value: 'Optional' },
+        { label: 'Section', value: vr.section === 'PHB Appendix B' ? 'App. B' : 'Online' },
+        { label: 'Points', value: String(vr.mechanics.length) },
+        { label: 'Source', value: 'SW5E' },
+      ],
+      sections: [
+        { heading: 'Mechanics', items: vr.mechanics },
+        ...(vr.table ? [{ heading: 'Quick Reference', table: vr.table }] : []),
+      ],
+      markdown: `### ${vr.name}\n*Variant Rule · ${vr.section}*\n\n${vr.summary}\n\n${vr.mechanics.map((m) => `- ${m}`).join('\n')}`,
+    });
+  }
+
+  // Wretched Hives Ch. 5: Additional Weapons (63), Armor & Shields (12), Tools (30), Trade Goods (21), Substances (16)
+  for (const w of BOOK_WH_EXTRAS.weapons) {
+    pushUnique({
+      id: `wh-wpn-${slug(w.name)}`,
+      category: 'equipment',
+      saveCategory: 'loot',
+      sourceBook: 'Wretched Hives',
+      title: w.name,
+      subtitle: `${w.family} · ${w.damage} ${w.damageType}`,
+      summary: `Wretched Hives weapon priced at ${w.cost.toLocaleString()} credits (${w.weight}).`,
+      searchText: `${w.name} ${w.family} ${w.damage} ${w.damageType} ${w.properties.join(' ')} wretched hives`.toLowerCase(),
+      damageType: w.damageType,
+      meta: [w.family, `${w.cost.toLocaleString()} cr`, w.weight],
+      propertyTags: w.properties,
+      stats: [
+        { label: 'Damage', value: w.damage },
+        { label: 'Type', value: w.damageType },
+        { label: 'Cost', value: `${w.cost.toLocaleString()} cr` },
+        { label: 'Weight', value: w.weight },
+      ],
+      traitRows: [{ label: 'Properties', value: w.properties.join(', ') }],
+      sections: [{ heading: 'Category', body: `${w.family} from Wretched Hives Ch. 5.` }],
+      markdown: `### ${w.name}\n*${w.family} · Wretched Hives*\n\n- **Damage:** ${w.damage} ${w.damageType} | **Cost:** ${w.cost} cr | **Weight:** ${w.weight}\n- **Properties:** ${w.properties.join(', ')}`,
+    });
+  }
+
+  for (const a of BOOK_WH_EXTRAS.armor) {
+    pushUnique({
+      id: `wh-arm-${slug(a.name)}`,
+      category: 'equipment',
+      saveCategory: 'loot',
+      sourceBook: 'Wretched Hives',
+      title: a.name,
+      subtitle: `${a.category} · ${a.acFormula}`,
+      summary: `Wretched Hives alloy armor/shield priced at ${a.cost.toLocaleString()} credits (${a.weight}).`,
+      searchText: `${a.name} ${a.category} ${a.acFormula} ${a.properties.join(' ')} wretched hives`.toLowerCase(),
+      meta: [a.category, `${a.cost.toLocaleString()} cr`, a.weight],
+      propertyTags: a.properties,
+      stats: [
+        { label: 'AC', value: a.acFormula },
+        { label: 'Cost', value: `${a.cost.toLocaleString()} cr` },
+        { label: 'Weight', value: a.weight },
+        { label: 'Class', value: a.category.split(' ')[0] },
+      ],
+      traitRows: [{ label: 'Properties', value: a.properties.join(', ') }],
+      sections: [{ heading: 'Source', body: 'Wretched Hives Ch. 5 exotic alloy armor & shields.' }],
+      markdown: `### ${a.name}\n*${a.category} · Wretched Hives*\n\n- **AC:** ${a.acFormula} | **Cost:** ${a.cost} cr | **Weight:** ${a.weight}\n- **Properties:** ${a.properties.join(', ')}`,
+    });
+  }
+
+  for (const t of BOOK_WH_EXTRAS.tools) {
+    pushUnique({
+      id: `wh-tool-${slug(t.name)}`,
+      category: 'equipment',
+      saveCategory: 'loot',
+      sourceBook: 'Wretched Hives',
+      title: t.name,
+      subtitle: `${t.group} · ${t.cost}`,
+      summary: t.summary,
+      searchText: `${t.name} ${t.group} tool kit implements ${t.summary}`.toLowerCase(),
+      meta: [t.group, t.cost, t.weight],
+      stats: [
+        { label: 'Cost', value: t.cost },
+        { label: 'Weight', value: t.weight },
+        { label: 'Group', value: t.group.split(' ')[0] },
+        { label: 'Source', value: 'WH Ch. 5' },
+      ],
+      sections: [{ heading: 'Tool Use', body: t.summary }],
+      markdown: `### ${t.name}\n*${t.group} · Wretched Hives*\n\n- **Cost:** ${t.cost} | **Weight:** ${t.weight}\n- ${t.summary}`,
+    });
+  }
+
+  for (const g of BOOK_WH_EXTRAS.tradeGoods) {
+    pushUnique({
+      id: `wh-good-${slug(g.name)}`,
+      category: 'equipment',
+      saveCategory: 'loot',
+      sourceBook: 'Wretched Hives',
+      title: g.name,
+      subtitle: `Trade Good · ${g.cost}`,
+      summary: `Standard galactic trade commodity valued at ${g.cost} in Wretched Hives Ch. 5.`,
+      searchText: `${g.name} trade good commodity cargo ${g.cost}`.toLowerCase(),
+      meta: ['Trade Good', g.cost],
+      stats: [
+        { label: 'Cost', value: g.cost },
+        { label: 'Type', value: 'Cargo' },
+        { label: 'Book', value: 'WH' },
+        { label: 'Section', value: 'Ch. 5' },
+      ],
+      sections: [{ heading: 'Commodity Value', body: `Standard wholesale price: ${g.cost}.` }],
+      markdown: `### ${g.name}\n*Trade Good · Wretched Hives*\n\n- **Cost:** ${g.cost}`,
+    });
+  }
+
+  for (const s of BOOK_WH_EXTRAS.substances) {
+    pushUnique({
+      id: `wh-sub-${slug(s.name)}`,
+      category: 'equipment',
+      saveCategory: 'loot',
+      sourceBook: 'Wretched Hives',
+      title: s.name,
+      subtitle: 'Substance · Wretched Hives',
+      summary: s.summary,
+      searchText: `${s.name} substance spice alcohol beverage addiction ${s.summary}`.toLowerCase(),
+      meta: ['Substance', 'WH Ch. 5'],
+      stats: [
+        { label: 'Type', value: 'Substance' },
+        { label: 'Rules', value: 'High/Low' },
+        { label: 'Book', value: 'WH' },
+        { label: 'Section', value: 'Ch. 5' },
+      ],
+      sections: [{ heading: 'Effects', body: s.summary }],
+      markdown: `### ${s.name}\n*Substance · Wretched Hives*\n\n${s.summary}`,
+    });
+  }
+
+  // Wretched Hives Ch. 5 & 6: Armor/Weapon/Casting Properties, WH Feats, Weapon Focuses, Weapon Supremacies
+  const whRuleGroups: { prefix: string; label: string; section: string; items: { name: string; summary: string; prerequisite?: string }[] }[] = [
+    { prefix: 'wh-aprop', label: 'Armor Property', section: 'Ch. 5', items: BOOK_WH_EXTRAS.armorProperties.map((p) => ({ name: p.name, summary: p.rule })) },
+    { prefix: 'wh-wprop', label: 'Weapon Property', section: 'Ch. 5', items: BOOK_WH_EXTRAS.weaponProperties.map((p) => ({ name: p.name, summary: p.rule })) },
+    { prefix: 'wh-cprop', label: 'Casting Property', section: 'Ch. 5', items: BOOK_WH_EXTRAS.castingProperties.map((p) => ({ name: p.name, summary: p.rule })) },
+    { prefix: 'wh-feat', label: 'Feat', section: 'Ch. 6', items: BOOK_WH_EXTRAS.feats },
+    { prefix: 'wh-wfocus', label: 'Weapon Focus', section: 'Ch. 6', items: BOOK_WH_EXTRAS.weaponFocuses },
+    { prefix: 'wh-wsup', label: 'Weapon Supremacy', section: 'Ch. 6', items: BOOK_WH_EXTRAS.weaponSupremacies },
+  ];
+  for (const grp of whRuleGroups) {
+    for (const item of grp.items) {
+      pushUnique({
+        id: `rule-${grp.prefix}-${slug(item.name)}`,
+        category: 'rules',
+        saveCategory: 'loot',
+        sourceBook: 'Wretched Hives',
+        title: item.name,
+        subtitle: `${grp.label} · Wretched Hives`,
+        summary: item.summary,
+        searchText: `${item.name} ${grp.label} ${item.prerequisite ?? ''} ${item.summary} wretched hives`.toLowerCase(),
+        meta: [grp.label, `WH ${grp.section}`],
+        stats: [
+          { label: 'Type', value: grp.label.split(' ')[0] },
+          { label: 'Section', value: grp.section },
+          { label: 'Book', value: 'WH' },
+          { label: 'Prereq', value: item.prerequisite ? 'Yes' : 'None' },
+        ],
+        ...(item.prerequisite ? { traitRows: [{ label: 'Prerequisite', value: item.prerequisite }] } : {}),
+        sections: [{ heading: `${grp.label} Rules`, body: item.summary }],
+        markdown: `### ${item.name}\n*${grp.label} · Wretched Hives*\n\n${item.prerequisite ? `- **Prerequisite:** ${item.prerequisite}\n\n` : ''}${item.summary}`,
+      });
+    }
+  }
+
+  // Wretched Hives Ch. 2: Missing standalone Downtime Activities
+  for (const dt of BOOK_WH_EXTRAS.downtimeActivities) {
+    pushUnique({
+      id: `wh-dt-${slug(dt.name)}`,
+      category: 'downtime',
+      saveCategory: 'downtime',
+      sourceBook: 'Wretched Hives',
+      title: `${dt.name} (WH Full Rule)`,
+      subtitle: `Downtime Activity · ${dt.timeRequired}`,
+      summary: dt.summary,
+      searchText: `${dt.name} downtime ${dt.primaryCheck} ${dt.summary}`.toLowerCase(),
+      meta: [dt.timeRequired, dt.creditCost],
+      stats: [
+        { label: 'Time', value: dt.timeRequired.split(' (')[0] },
+        { label: 'Check', value: dt.primaryCheck.split('/')[0].trim() },
+        { label: 'Cost', value: dt.creditCost.split(' (')[0] },
+        { label: 'Source', value: 'WH Ch. 2' },
+      ],
+      sections: [{ heading: 'Overview', body: dt.summary }],
+      markdown: `### ${dt.name}\n*Downtime Activity · Wretched Hives*\n\n- **Time:** ${dt.timeRequired} | **Cost:** ${dt.creditCost} | **Check:** ${dt.primaryCheck}\n\n${dt.summary}`,
+    });
+  }
+
+  // Starships of the Galaxy Extras: Gargantuan Class, Ship Roles, Space Stations, Deployments, Ventures, Gunning, Reactors, Hyperdrives, Ordnance, Weapon Properties, Conditions
+  const g = BOOK_SOTG_EXTRAS.gargantuanClass;
+  const gRole = BOOK_SOTG_EXTRAS.shipRoles.find((r) => r.size === 'Gargantuan')?.roles ?? g.role;
+  pushUnique({
+    id: 'shipsize-gargantuan',
+    category: 'starships',
+    saveCategory: 'starship',
+    sourceBook: 'Starships of the Galaxy',
+    title: 'Gargantuan Starship Class',
+    subtitle: gRole,
+    summary: `Starts with ${g.hullDice} Hull Dice, ${g.shieldDice} Shield Dice, and ${g.modSlots} base modification slots.`,
+    searchText: `gargantuan starship class dreadnought warship flagship ${g.hullDice} ${g.modSlots} ${gRole}`.toLowerCase(),
+    meta: ['Gargantuan', `${g.modSlots} mod slots`, `Min crew: ${g.minCrew}`],
+    stats: [
+      { label: 'Hull Dice', value: g.hullDice },
+      { label: 'Shield Dice', value: g.shieldDice },
+      { label: 'Mod Slots', value: String(g.modSlots) },
+      { label: 'Base AC', value: String(g.baseAc) },
+    ],
+    traitRows: [
+      { label: 'Minimum Crew', value: g.minCrew },
+      { label: 'Cargo Baseline', value: g.cargoBase },
+      { label: 'Flying / Turn Speed', value: `${g.flyingSpeed} / ${g.turnSpeed}` },
+      { label: 'Fuel Capacity', value: g.fuelCapacity },
+      { label: 'Roles', value: gRole },
+    ],
+    sections: [{ heading: 'Overview', body: `Capital-scale Gargantuan frame for ${gRole.toLowerCase()} designs in Starships of the Galaxy.` }],
+    markdown: `### Gargantuan Starship Class\n*${gRole} · Starships of the Galaxy*\n\n- **Hull Dice:** ${g.hullDice} | **Shield Dice:** ${g.shieldDice} | **Mod Slots:** ${g.modSlots}\n- **Crew:** ${g.minCrew} | **Cargo:** ${g.cargoBase} | **Turn Speed:** ${g.turnSpeed}`,
+  });
+
+  if (BOOK_SOTG_EXTRAS.spaceStationVariant) {
+    pushUnique({
+      id: 'sotg-space-stations',
+      category: 'starships',
+      saveCategory: 'starship',
+      sourceBook: 'Starships of the Galaxy',
+      title: 'Space Stations (Variant)',
+      subtitle: 'Orbital Structure Rules · SotG Ch. 3',
+      summary: BOOK_SOTG_EXTRAS.spaceStationVariant,
+      searchText: `space station orbital variant starship ${BOOK_SOTG_EXTRAS.spaceStationVariant}`.toLowerCase(),
+      meta: ['Variant', 'SotG Ch. 3'],
+      stats: [
+        { label: 'Type', value: 'Station' },
+        { label: 'Section', value: 'Ch. 3' },
+        { label: 'Book', value: 'SotG' },
+        { label: 'Rule', value: 'Variant' },
+      ],
+      sections: [{ heading: 'Variant Rule', body: BOOK_SOTG_EXTRAS.spaceStationVariant }],
+      markdown: `### Space Stations (Variant)\n*Starships of the Galaxy Ch. 3*\n\n${BOOK_SOTG_EXTRAS.spaceStationVariant}`,
+    });
+  }
+
+  for (const sr of BOOK_SOTG_EXTRAS.shipRoles) {
+    pushUnique({
+      id: `sotg-roles-${slug(sr.size)}`,
+      category: 'starships',
+      saveCategory: 'starship',
+      sourceBook: 'Starships of the Galaxy',
+      title: `${sr.size} Ship Roles`,
+      subtitle: 'Starship Role Archetypes · SotG Ch. 3',
+      summary: `Standard ${sr.size} ship roles: ${sr.roles}.`,
+      searchText: `${sr.size} ship roles ${sr.roles} starship`.toLowerCase(),
+      meta: [sr.size, 'Roles', 'SotG Ch. 3'],
+      stats: [
+        { label: 'Size', value: sr.size },
+        { label: 'Count', value: String(sr.roles.split(',').length) },
+        { label: 'Book', value: 'SotG' },
+        { label: 'Section', value: 'Ch. 3' },
+      ],
+      sections: [{ heading: 'Archetype Roles', items: sr.roles.split(',').map((x) => x.trim()) }],
+      markdown: `### ${sr.size} Ship Roles\n*Starships of the Galaxy*\n\n${sr.roles}`,
+    });
+  }
+
+  for (const dep of BOOK_SOTG_EXTRAS.deploymentAbilities) {
+    pushUnique({
+      id: `sotg-dep-${slug(dep.role)}-${slug(dep.name)}`,
+      category: 'starships',
+      saveCategory: 'starship',
+      sourceBook: 'Starships of the Galaxy',
+      title: dep.name,
+      subtitle: `${dep.role} ${dep.kind} · SotG Ch. 2`,
+      summary: dep.summary,
+      searchText: `${dep.name} ${dep.role} ${dep.kind} deployment power die ${dep.summary}`.toLowerCase(),
+      meta: [dep.role, dep.kind, 'SotG Ch. 2'],
+      stats: [
+        { label: 'Role', value: dep.role },
+        { label: 'Type', value: dep.kind },
+        { label: 'Book', value: 'SotG' },
+        { label: 'Cost', value: 'Power Die' },
+      ],
+      sections: [{ heading: `${dep.kind} Effect`, body: dep.summary }],
+      markdown: `### ${dep.name}\n*${dep.role} ${dep.kind} · Starships of the Galaxy*\n\n${dep.summary}`,
+    });
+  }
+
+  for (const rc of BOOK_SOTG_EXTRAS.reactorsAndCouplings) {
+    pushUnique({
+      id: `sotg-pow-${slug(rc.name)}`,
+      category: 'starships',
+      saveCategory: 'starship',
+      sourceBook: 'Starships of the Galaxy',
+      title: rc.name,
+      subtitle: `${rc.kind} · ${rc.cost}`,
+      summary: rc.summary,
+      searchText: `${rc.name} ${rc.kind} reactor power coupling ${rc.summary}`.toLowerCase(),
+      meta: [rc.kind, rc.cost],
+      stats: [
+        { label: 'Cost', value: rc.cost },
+        { label: 'Type', value: rc.kind.split(' ')[0] },
+        { label: 'Fuel Mod', value: rc.fuelMod.split(' ')[0] },
+        { label: 'Recovery', value: rc.recovery === '—' ? rc.central : rc.recovery.split(' ')[0] },
+      ],
+      traitRows: [
+        { label: 'Fuel Cost Modifier', value: rc.fuelMod },
+        { label: 'Power Die Recovery', value: rc.recovery },
+        { label: 'Central Storage', value: rc.central },
+        { label: 'System Storage', value: rc.system },
+      ],
+      sections: [{ heading: 'System Profile', body: rc.summary }],
+      markdown: `### ${rc.name}\n*${rc.kind} · Starships of the Galaxy*\n\n- **Cost:** ${rc.cost} | **Fuel Mod:** ${rc.fuelMod} | **Recovery:** ${rc.recovery}\n- ${rc.summary}`,
+    });
+  }
+
+  for (const hd of BOOK_SOTG_EXTRAS.hyperdrives) {
+    pushUnique({
+      id: `sotg-hd-${slug(hd.name)}`,
+      category: 'starships',
+      saveCategory: 'starship',
+      sourceBook: 'Starships of the Galaxy',
+      title: hd.name,
+      subtitle: `Propulsion System · ${hd.cost}`,
+      summary: hd.summary,
+      searchText: `${hd.name} hyperdrive class ${hd.classRating} ${hd.cost} hyperspace`.toLowerCase(),
+      meta: [`Class ${hd.classRating}`, hd.cost],
+      stats: [
+        { label: 'Class', value: String(hd.classRating) },
+        { label: 'Multiplier', value: `×${hd.classRating}` },
+        { label: 'Cost', value: hd.cost },
+        { label: 'Boot Time', value: '1 min' },
+      ],
+      sections: [{ heading: 'Hyperspace Jump Rules', body: hd.summary }],
+      markdown: `### ${hd.name}\n*Starships of the Galaxy Ch. 5*\n\n- **Cost:** ${hd.cost} | **Travel Multiplier:** ×${hd.classRating}\n- ${hd.summary}`,
+    });
+  }
+
+  for (const am of BOOK_SOTG_EXTRAS.ordnanceAmmo) {
+    pushUnique({
+      id: `sotg-ammo-${slug(am.name)}`,
+      category: 'starships',
+      saveCategory: 'starship',
+      sourceBook: 'Starships of the Galaxy',
+      title: am.name,
+      subtitle: `${am.tier} Ordnance · ${am.damage}`,
+      summary: am.summary,
+      searchText: `${am.name} ${am.tier} ${am.launcher} ammunition torpedo missile bomb mine ${am.properties} ${am.summary}`.toLowerCase(),
+      meta: [am.tier, am.cost, am.weight],
+      stats: [
+        { label: 'Damage', value: am.damage.split(' ')[0] },
+        { label: 'Cost', value: am.cost },
+        { label: 'Weight', value: am.weight.split(' ')[0] + ' lb' },
+        { label: 'Tier', value: am.tier },
+      ],
+      traitRows: [
+        { label: 'Launcher', value: am.launcher },
+        { label: 'Properties', value: am.properties },
+      ],
+      sections: [{ heading: 'Effect', body: am.summary }],
+      markdown: `### ${am.name}\n*${am.tier} Ordnance · Starships of the Galaxy*\n\n- **Launcher:** ${am.launcher} | **Cost:** ${am.cost} | **Damage:** ${am.damage} | **Weight:** ${am.weight}\n- **Properties:** ${am.properties}\n- ${am.summary}`,
+    });
+  }
+
+  const sotgRuleGroups: { prefix: string; label: string; section: string; items: { name: string; summary: string; prerequisite?: string }[] }[] = [
+    { prefix: 'sotg-ven', label: 'Venture', section: 'Ch. 6', items: BOOK_SOTG_EXTRAS.ventures },
+    { prefix: 'sotg-gstyle', label: 'Gunning Style', section: 'Ch. 6', items: BOOK_SOTG_EXTRAS.gunningStyles },
+    { prefix: 'sotg-gmastery', label: 'Gunning Mastery', section: 'Ch. 6', items: BOOK_SOTG_EXTRAS.gunningMasteries },
+    { prefix: 'sotg-wprop', label: 'Ship Weapon Property', section: 'Ch. 5', items: BOOK_SOTG_EXTRAS.weaponProperties.map((p) => ({ name: p.name, summary: p.rule })) },
+    { prefix: 'sotg-cond', label: 'Starship Condition', section: 'App. A', items: BOOK_SOTG_EXTRAS.conditions },
+  ];
+  for (const grp of sotgRuleGroups) {
+    for (const item of grp.items) {
+      pushUnique({
+        id: `rule-${grp.prefix}-${slug(item.name)}`,
+        category: 'rules',
+        saveCategory: 'starship',
+        sourceBook: 'Starships of the Galaxy',
+        title: item.name,
+        subtitle: `${grp.label} · Starships of the Galaxy`,
+        summary: item.summary,
+        searchText: `${item.name} ${grp.label} ${item.prerequisite ?? ''} ${item.summary} starship`.toLowerCase(),
+        meta: [grp.label, `SotG ${grp.section}`],
+        stats: [
+          { label: 'Type', value: grp.label.split(' ')[0] },
+          { label: 'Section', value: grp.section },
+          { label: 'Book', value: 'SotG' },
+          { label: 'Prereq', value: item.prerequisite ? 'Yes' : 'None' },
+        ],
+        ...(item.prerequisite ? { traitRows: [{ label: 'Prerequisite', value: item.prerequisite }] } : {}),
+        sections: [{ heading: `${grp.label} Rules`, body: item.summary }],
+        markdown: `### ${item.name}\n*${grp.label} · Starships of the Galaxy*\n\n${item.prerequisite ? `- **Prerequisite:** ${item.prerequisite}\n\n` : ''}${item.summary}`,
+      });
+    }
   }
 
   return list;

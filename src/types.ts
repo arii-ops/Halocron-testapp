@@ -14,7 +14,8 @@ export type Sw5eSourceBook =
   | "Player's Handbook"
   | 'Scum & Villainy'
   | 'Starships of the Galaxy'
-  | 'Wretched Hives';
+  | 'Wretched Hives'
+  | 'Variant Rules';
 
 export interface StatLine {
   label: string;

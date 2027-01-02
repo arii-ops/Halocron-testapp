@@ -19,7 +19,7 @@ export interface ArmorMaterial {
 
 export interface EnhancedModification {
   name: string;
-  slot: 'Blaster' | 'Vibroweapon' | 'Lightweapon' | 'Armor' | 'Universal Augment';
+  slot: 'Blaster' | 'Vibroweapon' | 'Lightweapon' | 'Armor' | 'Focus Generator' | 'Wristpad' | 'Universal Augment';
   rarity: EnhancedRarity;
   effect: string;
 }
@@ -58,6 +58,14 @@ export const ARMOR_MATERIALS: ArmorMaterial[] = [
   { name: 'Fiberweave', rarity: 'Premium', costMult: 1.8, property: 'Insulated', effect: 'Grants resistance to either fire or cold environmental exposure.' },
   { name: 'Laminanium', rarity: 'Advanced', costMult: 4.0, property: 'Regulated', effect: 'Self-repairing micro-alloy mends armor breaches during short rests.' },
   { name: 'Beskar Alloy', rarity: 'Legendary', costMult: 8.0, property: 'Impermeable', effect: 'Resistance against energy/lightsaber glancing strikes; critical hits negated on high roll.' },
+  { name: 'Desh', rarity: 'Standard', costMult: 1.2, property: 'Lightweight', effect: 'Reduces armor weight by 25% without sacrificing baseline AC.' },
+  { name: 'Alusteel', rarity: 'Premium', costMult: 1.6, property: 'Durable', effect: 'Ignores minor corrosion, salt spray, and acid splatter effects.' },
+  { name: 'Quadranium', rarity: 'Prototype', costMult: 2.8, property: 'Reinforced', effect: 'Reduce non-enhanced kinetic damage taken by 1 point per attack.' },
+  { name: 'Cortosis', rarity: 'Advanced', costMult: 5.5, property: 'Disruptive', effect: 'Blunts lightsaber strikes; melee attackers rolling natural 1 risk momentary blade short-out.' },
+  { name: 'Phrik', rarity: 'Advanced', costMult: 6.0, property: 'Impervious', effect: 'Resists lightsaber heat and explosive plasma shrapnel; immune to sundering.' },
+  { name: 'Songsteel', rarity: 'Legendary', costMult: 7.5, property: 'Agile', effect: 'Ultra-light radiant metal removing Bulky penalties and granting +5 ft. walking speed.' },
+  { name: 'Neuranium', rarity: 'Prototype', costMult: 3.5, property: 'Sensor-Opaque', effect: 'Extremely dense plating shielding wearer from life-form scanners and radiation.' },
+  { name: 'Ultrachrome', rarity: 'Legendary', costMult: 9.0, property: 'Reflective', effect: 'Redirects thermal energy across the hull; grants fire and energy resistance.' },
 ];
 
 export const ENHANCED_MODS: EnhancedModification[] = [
@@ -73,6 +81,43 @@ export const ENHANCED_MODS: EnhancedModification[] = [
   { name: 'Reactive Shield Capacitor', slot: 'Armor', rarity: 'Prototype', effect: 'Reaction: reduce incoming energy or kinetic hit by 1d6+2 (1/short rest).' },
   { name: 'Stabilizer Gyro Augment', slot: 'Universal Augment', rarity: 'Prototype', effect: '+1 to DEX saving throws and checks while attuned/equipped.' },
   { name: 'Neural Reflex Augment', slot: 'Universal Augment', rarity: 'Advanced', effect: '+1 to AC or +2 to initiative; fills 1 augment slot on Prototype+ chassis.' },
+  { name: 'Galven Pattern Barrel', slot: 'Blaster', rarity: 'Premium', effect: 'Extends normal and long blaster range increments by +20/+80 ft.' },
+  { name: 'Reciprocating Quad-Chamber', slot: 'Blaster', rarity: 'Prototype', effect: 'Increases Burst/Rapid die damage by one step once per short rest.' },
+  { name: 'Ionizing Capacitor', slot: 'Blaster', rarity: 'Premium', effect: 'Once per turn, convert shot damage to Ion against droids and shields.' },
+  { name: 'Recoil Compensator', slot: 'Blaster', rarity: 'Standard', effect: 'Lowers Strength requirement on Heavy blasters by 2.' },
+  { name: 'Smart-Link Targeting Chip', slot: 'Blaster', rarity: 'Prototype', effect: 'Ignores half cover when paired with an ocular implant or visor.' },
+  { name: 'Thermal Venting Shroud', slot: 'Blaster', rarity: 'Advanced', effect: '+2 attack/damage; immune to overheat jams during sustained Rapid fire.' },
+  { name: 'Amplifying Energy Cell', slot: 'Blaster', rarity: 'Advanced', effect: 'Deals +1d4 energy damage on every hit against shields or unarmored targets.' },
+  { name: 'Beskar-Edged Core', slot: 'Vibroweapon', rarity: 'Legendary', effect: '+3 attack/damage; ignores non-enhanced kinetic resistances and lightsabers.' },
+  { name: 'Mono-Molecular Edge', slot: 'Vibroweapon', rarity: 'Prototype', effect: 'Increases Brutal critical die count by 1 and shreds soft webbing.' },
+  { name: 'Cryo-Edge Coil', slot: 'Vibroweapon', rarity: 'Prototype', effect: 'Adds +1d4 cold damage and trims target speed by 5 ft. on a hit.' },
+  { name: 'Electro-Shock Emitter', slot: 'Vibroweapon', rarity: 'Premium', effect: 'Adds +1d4 lightning damage once per turn; stuns vulnerable droids on crit.' },
+  { name: 'Weighted Counter-Balance', slot: 'Vibroweapon', rarity: 'Standard', effect: '+1 bonus to disarm or shove checks made while wielding this weapon.' },
+  { name: 'Kinetic Damping Grip', slot: 'Vibroweapon', rarity: 'Premium', effect: '+1 to attack and damage rolls; resists disarm attempts.' },
+  { name: 'Diatium Power Cell', slot: 'Lightweapon', rarity: 'Standard', effect: 'Doubles battery endurance and guarantees activation underwater.' },
+  { name: 'Bifurcating Cyclical Lens', slot: 'Lightweapon', rarity: 'Premium', effect: 'Blade operates seamlessly submerged or inside heavy acid rain.' },
+  { name: 'Pontite Focusing Crystal', slot: 'Lightweapon', rarity: 'Prototype', effect: 'Calming aura grants advantage on saves vs frightened while drawn.' },
+  { name: 'Synthetic Crimson Crystal', slot: 'Lightweapon', rarity: 'Advanced', effect: '+2 attack/damage and +1d4 fire/energy surge on critical hits.' },
+  { name: 'Krayt Dragon Pearl', slot: 'Lightweapon', rarity: 'Legendary', effect: '+3 attack/damage, Keen 1, and booming thunder-snap on blade clashes.' },
+  { name: 'Darksaber Matrix', slot: 'Lightweapon', rarity: 'Artifact', effect: 'Flat matte-black blade granting +3, intimidation advantage, and heavy cleave.' },
+  { name: 'Bacta Auto-Injector Harness', slot: 'Armor', rarity: 'Prototype', effect: 'When dropping below half HP, auto-injects 2d6+4 HP (1/long rest).' },
+  { name: 'Environmental Seal Kit', slot: 'Armor', rarity: 'Standard', effect: 'Provides breathable air and vacuum/toxic gas protection for 4 hours.' },
+  { name: 'Magnetic Boot Locks', slot: 'Armor', rarity: 'Standard', effect: 'Zero-G hull traction; advantage vs shove/prone on metallic decks.' },
+  { name: 'Ablative Deflector Plates', slot: 'Armor', rarity: 'Advanced', effect: '+2 AC vs the first energy attack each combat round.' },
+  { name: 'Integrated Jetpack Thrusters', slot: 'Armor', rarity: 'Prototype', effect: 'Grants 30 ft. fly speed (10 charges/fuel cell) with brief hover.' },
+  { name: 'Personal Cloaking Weave', slot: 'Armor', rarity: 'Legendary', effect: 'Active optical shimmer grants advantage on Stealth and imposes disadvantage on ranged attacks (1/short rest).' },
+  { name: 'Threat-Response Telemetry', slot: 'Universal Augment', rarity: 'Premium', effect: '+1 to Perception checks and passive Perception while equipped.' },
+  { name: 'Bio-Stabilizer Core', slot: 'Universal Augment', rarity: 'Prototype', effect: '+1 to CON saving throws and advantage vs disease.' },
+  { name: 'Harmonic Resonance Chip', slot: 'Universal Augment', rarity: 'Advanced', effect: 'Once per short rest, reroll a failed Force or Tech casting concentration save.' },
+  { name: 'Masterwork Calibration Suite', slot: 'Universal Augment', rarity: 'Legendary', effect: '+1 to all saving throws and attack rolls using the linked chassis.' },
+  { name: 'Absorbing Conductor', slot: 'Focus Generator', rarity: 'Premium', effect: 'Reaction: absorb a sliver of incoming Force/Energy surge to reduce damage taken by 1d4 (1/short rest).' },
+  { name: 'Accessing Cycler', slot: 'Focus Generator', rarity: 'Prototype', effect: 'Grants +1 to Force power attack rolls and lowers focus recovery time slightly.' },
+  { name: 'Harmonic Focusing Coil', slot: 'Focus Generator', rarity: 'Advanced', effect: '+1 bonus to Force Save DC and advantage on checks to maintain concentration in storms.' },
+  { name: 'Kyber Attunement Array', slot: 'Focus Generator', rarity: 'Legendary', effect: '+2 to Force power attack rolls and Save DC; stores 1 free 2nd-level Force cast/long rest.' },
+  { name: 'Overclocked Uplink', slot: 'Wristpad', rarity: 'Standard', effect: '+1 bonus to Technology checks made while wirelessly linked within 30 ft.' },
+  { name: 'Diagnostic Scanner Module', slot: 'Wristpad', rarity: 'Premium', effect: 'Bonus action: scan a droid or construct within 30 ft. to learn its AC and current damage vulnerabilities.' },
+  { name: 'Quantum Encryption Chip', slot: 'Wristpad', rarity: 'Prototype', effect: '+1 to Tech Save DC and imposes disadvantage on attempts to slice your comms.' },
+  { name: 'Aegis Power Relay', slot: 'Wristpad', rarity: 'Advanced', effect: '+2 to Tech power attack rolls; restores 2 extra Tech points once per long rest.' },
 ];
 
 export const CYBERNETIC_AUGMENTATIONS: CyberneticItem[] = [
@@ -82,6 +127,24 @@ export const CYBERNETIC_AUGMENTATIONS: CyberneticItem[] = [
   { name: 'Reinforced Bionic Arm', slot: 'Limb', rarity: 'Standard', cost: 900, installTime: '4 hours', effect: 'Advantage on Strength checks to grip, lift, or pry doors.' },
   { name: 'Rapid-Reflex Neural Link', slot: 'Neural', rarity: 'Advanced', cost: 18500, installTime: '2 days', effect: '+2 to initiative and advantage vs surprised condition.' },
   { name: 'Synthetic Cardio-Regulator', slot: 'Cardio', rarity: 'Prototype', cost: 6400, installTime: '1 day', effect: 'Advantage on CON saves vs poison, toxins, and exhaustion.' },
+  { name: 'Thermal-Imaging Optics', slot: 'Ocular', rarity: 'Premium', cost: 2400, installTime: '8 hours', effect: 'Detect warm-blooded targets through light smoke, mist, or thin partitions within 60 ft.' },
+  { name: 'Rangefinder Eye Upgrade', slot: 'Ocular', rarity: 'Standard', cost: 850, installTime: '4 hours', effect: 'Exact distance/velocity readout; removes disadvantage on one long-range shot/rest.' },
+  { name: 'Truesight Cyber-Lens', slot: 'Ocular', rarity: 'Legendary', cost: 54000, installTime: '4 days', effect: 'See invisible/cloaked foes and pierce optical holograms within 30 ft.' },
+  { name: 'Subdermal Cortosis Lattice', slot: 'Subdermal', rarity: 'Advanced', cost: 22000, installTime: '2 days', effect: 'Grants resistance against non-enhanced energy melee strikes.' },
+  { name: 'Subdermal Bio-Barrier', slot: 'Subdermal', rarity: 'Prototype', cost: 7200, installTime: '1 day', effect: 'Gain 10 temporary HP whenever completing a short rest.' },
+  { name: 'Adaptive Chameleon Skin', slot: 'Subdermal', rarity: 'Advanced', cost: 19500, installTime: '2 days', effect: 'Shift pigmentation to blend into terrain; advantage on stationary Stealth checks.' },
+  { name: 'Cybernetic Grip Hands', slot: 'Limb', rarity: 'Standard', cost: 650, installTime: '4 hours', effect: 'Cannot be disarmed involuntarily unless knocked unconscious.' },
+  { name: 'Hydraulic Jump Legs', slot: 'Limb', rarity: 'Premium', cost: 3400, installTime: '8 hours', effect: '+5 ft. walking speed and double vertical/horizontal jump distances.' },
+  { name: 'Integrated Wrist-Launcher', slot: 'Limb', rarity: 'Prototype', cost: 6800, installTime: '1 day', effect: 'Concealed dart, grappling cable, or micro-blaster inside prosthetic forearm.' },
+  { name: 'Titan Prosthetic Frame', slot: 'Limb', rarity: 'Advanced', cost: 24000, installTime: '2 days', effect: 'Counts as Large for lifting/pushing and adds +2 melee damage with bionic arm.' },
+  { name: 'Memory Enhancer Co-Processor', slot: 'Neural', rarity: 'Standard', cost: 950, installTime: '4 hours', effect: 'Photographic recall of data readouts, maps, and conversations for 30 days.' },
+  { name: 'Encrypted Comlink Implant', slot: 'Neural', rarity: 'Premium', cost: 1800, installTime: '8 hours', effect: 'Silent sub-vocal planetary radio transmission immune to casual eavesdropping.' },
+  { name: 'Tactical Battle Computer', slot: 'Neural', rarity: 'Prototype', cost: 8200, installTime: '1 day', effect: 'Bonus action: calculate target AC and one vulnerability within 60 ft.' },
+  { name: 'Slicer Neural Jack', slot: 'Neural', rarity: 'Prototype', cost: 5900, installTime: '1 day', effect: 'Direct-link to terminals; advantage on Technology/Slicing checks while plugged in.' },
+  { name: 'Secondary Adrenal Synth', slot: 'Cardio', rarity: 'Premium', cost: 3600, installTime: '8 hours', effect: '1/short rest: gain Dash as a free action and +1d6 temporary HP.' },
+  { name: 'Toxin Scrubber Liver', slot: 'Cardio', rarity: 'Standard', cost: 900, installTime: '4 hours', effect: 'Neutralizes ingested poisons and cuts alcohol/spice impairment sharply.' },
+  { name: 'Redundant Circulatory Pump', slot: 'Cardio', rarity: 'Advanced', cost: 21000, installTime: '2 days', effect: 'Auto-stabilize once per long rest upon dropping to 0 HP.' },
+  { name: 'Deep-Space Lung Filter', slot: 'Cardio', rarity: 'Premium', cost: 2900, installTime: '8 hours', effect: 'Hold breath up to 30 minutes; immune to smoke and mild airborne toxins.' },
 ];
 
 export const DOWNTIME_ACTIVITIES: DowntimeActivity[] = [
@@ -250,4 +313,12 @@ export const WEAPON_PROPERTY_DEFS: { name: string; rule: string }[] = [
   { name: 'Double', rule: 'Two-ended weapon eligible for Double-Weapon Fighting bonus action strike.' },
   { name: 'Luminous', rule: 'Sheds dim light in a 5-ft. radius (typical of lightsabers and lightfoils).' },
   { name: 'Bulky / Obtrusive', rule: 'Armor/shields imposing disadvantage on sound-based (Bulky) or sight-based (Obtrusive) Stealth.' },
+  { name: 'Defensive X', rule: 'Gain +X AC against melee attacks as a reaction while wielding the weapon.' },
+  { name: 'Disarming', rule: 'Advantage on disarm attempts against a target holding a weapon.' },
+  { name: 'Disintegrate', rule: 'Targets reduced to 0 HP crumble to ash, leaving equipment charred or intact.' },
+  { name: 'Fixed', rule: 'Mounted to forearm, armor, or tripod; cannot be involuntarily dropped or disarmed.' },
+  { name: 'Hidden', rule: 'Advantage on Sleight of Hand checks made to conceal the weapon on your person.' },
+  { name: 'Mighty', rule: 'Uses STR modifier for damage and resists deflection by light armor.' },
+  { name: 'Silent', rule: 'Disadvantage on hearing Perception checks made to pinpoint shots beyond 15 ft.' },
+  { name: 'Vicious X', rule: 'Deals X extra damage dice of the weapon type on a critical hit.' },
 ];
