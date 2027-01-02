@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Bookmark, Check, Copy, Search } from 'lucide-react';
+import { Bookmark, Check, Copy, Search, Swords } from 'lucide-react';
 import type { GeneratedPayload, Sw5eSourceBook } from '../types';
 import {
   REFERENCE_ENTRIES,
@@ -10,6 +10,7 @@ import {
 import { SW5E_DAMAGE_TYPES } from '../lib/sw5e/phbData';
 import { ENHANCED_RARITIES } from '../lib/sw5e/wretchedData';
 import { formatMod } from '../lib/generators';
+import { addCreatureToStoredTracker, findCreatureByName } from '../lib/sw5e/combatHelper';
 
 const CATEGORY_TABS: { id: ReferenceCategory; label: string }[] = [
   { id: 'all', label: 'All' },
@@ -52,6 +53,8 @@ export function ReferenceView({ onSave, isSaving }: ReferenceViewProps) {
   const [selectedId, setSelectedId] = useState<string>(REFERENCE_ENTRIES[0]?.id ?? '');
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [savedId, setSavedId] = useState<string | null>(null);
+  const [trackerQty, setTrackerQty] = useState<string>('1');
+  const [addedToTrackerId, setAddedToTrackerId] = useState<string | null>(null);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -100,6 +103,16 @@ export function ReferenceView({ onSave, isSaving }: ReferenceViewProps) {
     if (ok) {
       setSavedId(entry.id);
       window.setTimeout(() => setSavedId(null), 1800);
+    }
+  };
+
+  const handleAddToTracker = (entry: ReferenceEntry) => {
+    const tpl = findCreatureByName(entry.title);
+    if (!tpl) return;
+    const qty = Math.max(1, Math.min(12, Number.parseInt(trackerQty, 10) || 1));
+    if (addCreatureToStoredTracker(tpl, qty)) {
+      setAddedToTrackerId(entry.id);
+      window.setTimeout(() => setAddedToTrackerId(null), 2000);
     }
   };
 
@@ -318,7 +331,34 @@ export function ReferenceView({ onSave, isSaving }: ReferenceViewProps) {
                   )}
                 </div>
 
-                <div className="flex items-center gap-2 shrink-0">
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  {selected.category === 'creatures' && findCreatureByName(selected.title) && (
+                    <div className="inline-flex items-center gap-1">
+                      <input
+                        type="number"
+                        min={1}
+                        max={12}
+                        aria-label="Quantity to add to combat tracker"
+                        value={trackerQty}
+                        onChange={(e) => setTrackerQty(e.target.value)}
+                        className="h-9 w-12 rounded-lg border border-[#283141] bg-[#0C0F14] text-center font-mono text-xs tabular-nums text-[#F1F3F5] focus:border-[#69B3A2] focus:outline-none"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => handleAddToTracker(selected)}
+                        className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#69B3A2]/45 bg-[#69B3A2]/12 px-3 text-xs font-medium text-[#9CD8CA] hover:bg-[#69B3A2]/22 whitespace-nowrap shrink-0 cursor-pointer"
+                      >
+                        {addedToTrackerId === selected.id ? (
+                          <Check className="h-3.5 w-3.5" />
+                        ) : (
+                          <Swords className="h-3.5 w-3.5" />
+                        )}
+                        <span>
+                          {addedToTrackerId === selected.id ? 'Added to Tracker' : 'Add to Tracker'}
+                        </span>
+                      </button>
+                    </div>
+                  )}
                   <button
                     type="button"
                     onClick={() => handleCopy(selected)}

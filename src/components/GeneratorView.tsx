@@ -534,6 +534,46 @@ export function GeneratorView({
                       <option value="deadly">Deadly</option>
                     </select>
                   </label>
+                  <label className="flex flex-col gap-1.5 text-xs text-[#9AA4B2]">
+                    <span>Encounter Shape</span>
+                    <select
+                      value={options.encounterShape}
+                      onChange={(e) =>
+                        update('encounterShape', e.target.value as GeneratorOptions['encounterShape'])
+                      }
+                      className="h-9 rounded-lg border border-[#283141] bg-[#131821] px-3 text-sm text-[#F1F3F5] focus:border-[#D99B38] focus:outline-none"
+                    >
+                      <option value="auto">Auto (Balanced)</option>
+                      <option value="solo">Solo Threat (1)</option>
+                      <option value="boss_minions">Boss & Minions</option>
+                      <option value="squad">Tactical Squad (3–5)</option>
+                      <option value="skirmish">Paired Skirmish (2 Types)</option>
+                      <option value="horde">Swarm / Horde (5–8+)</option>
+                    </select>
+                  </label>
+                  <label className="flex flex-col gap-1.5 text-xs text-[#9AA4B2]">
+                    <span>Creature Type</span>
+                    <select
+                      value={options.encounterCreatureType}
+                      onChange={(e) =>
+                        update(
+                          'encounterCreatureType',
+                          e.target.value as GeneratorOptions['encounterCreatureType']
+                        )
+                      }
+                      className="h-9 rounded-lg border border-[#283141] bg-[#131821] px-3 text-sm text-[#F1F3F5] focus:border-[#D99B38] focus:outline-none"
+                    >
+                      <option value="Any">Any Type</option>
+                      <option value="Trooper / Garrison">Trooper / Garrison</option>
+                      <option value="Scum / Syndicate">Scum / Syndicate</option>
+                      <option value="Humanoid">Humanoid</option>
+                      <option value="Droid">Droid</option>
+                      <option value="Beast">Beast</option>
+                      <option value="Vehicle / Construct">Vehicle / Construct</option>
+                      <option value="Force User">Force User</option>
+                      <option value="Swarm">Swarm</option>
+                    </select>
+                  </label>
                 </>
               )}
 
@@ -1035,41 +1075,57 @@ export function GeneratorView({
         {/* Encounter Squad Table */}
         {current.enemies && current.enemies.length > 0 && (
           <div className="border-b border-[#1E2532] overflow-x-auto">
-            <table className="w-full min-w-[600px] text-left text-sm">
+            <table className="w-full min-w-[640px] text-left text-sm">
               <thead>
                 <tr className="border-b border-[#1E2532] text-xs font-medium text-[#8D97A6]">
                   <th className="px-6 py-3">Combatant</th>
                   <th className="px-4 py-3 text-right">Qty</th>
                   <th className="px-4 py-3 text-right">CR</th>
+                  <th className="px-4 py-3 text-right">XP ea.</th>
                   <th className="px-4 py-3 text-right">AC</th>
                   <th className="px-4 py-3 text-right">HP</th>
+                  <th className="px-4 py-3 text-right">Init</th>
                   <th className="px-6 py-3">Signature Action</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#1A202B]">
-                {current.enemies.map((enemy) => (
-                  <tr key={enemy.name} className="hover:bg-[#171C26]/70 transition-colors">
-                    <td className="px-6 py-3">
-                      <div className="font-medium text-[#F1F3F5]">{enemy.name}</div>
-                      <div className="text-xs text-[#8D97A6]">{enemy.role}</div>
-                    </td>
-                    <td className="px-4 py-3 text-right font-mono tabular-nums text-[#E5E8EE]">
-                      {enemy.count}
-                    </td>
-                    <td className="px-4 py-3 text-right font-mono tabular-nums text-[#D99B38]">
-                      {enemy.cr}
-                    </td>
-                    <td className="px-4 py-3 text-right font-mono tabular-nums text-[#E5E8EE]">
-                      {enemy.ac}
-                    </td>
-                    <td className="px-4 py-3 text-right font-mono tabular-nums text-[#E5E8EE]">
-                      {enemy.hp}
-                    </td>
-                    <td className="px-6 py-3 text-xs text-[#C0C8D4] max-w-xs">
-                      {enemy.signatureAction}
-                    </td>
-                  </tr>
-                ))}
+                {current.enemies.map((enemy) => {
+                  const dex = enemy.dexMod ?? 0;
+                  const initLabel = dex >= 0 ? `+${dex}` : String(dex);
+                  return (
+                    <tr key={enemy.name} className="hover:bg-[#171C26]/70 transition-colors">
+                      <td className="px-6 py-3">
+                        <div className="font-medium text-[#F1F3F5]">{enemy.name}</div>
+                        <div className="text-xs text-[#8D97A6]">
+                          {enemy.role}
+                          {enemy.creatureType ? ` · ${enemy.creatureType}` : ''}
+                          {enemy.speed ? ` · ${enemy.speed}` : ''}
+                        </div>
+                      </td>
+                      <td className="px-4 py-3 text-right font-mono tabular-nums text-[#E5E8EE]">
+                        {enemy.count}
+                      </td>
+                      <td className="px-4 py-3 text-right font-mono tabular-nums text-[#D99B38]">
+                        {enemy.cr}
+                      </td>
+                      <td className="px-4 py-3 text-right font-mono tabular-nums text-[#9AA4B2]">
+                        {enemy.xpEach.toLocaleString()}
+                      </td>
+                      <td className="px-4 py-3 text-right font-mono tabular-nums text-[#E5E8EE]">
+                        {enemy.ac}
+                      </td>
+                      <td className="px-4 py-3 text-right font-mono tabular-nums text-[#E5E8EE]">
+                        {enemy.hp}
+                      </td>
+                      <td className="px-4 py-3 text-right font-mono tabular-nums text-[#69B3A2]">
+                        {initLabel}
+                      </td>
+                      <td className="px-6 py-3 text-xs text-[#C0C8D4] max-w-xs">
+                        {enemy.signatureAction}
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>

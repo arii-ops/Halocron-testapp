@@ -58,6 +58,22 @@ export interface EncounterEnemy {
   hp: number;
   role: string;
   signatureAction: string;
+  dexMod?: number;
+  speed?: string;
+  size?: string;
+  creatureType?: string;
+  armorNote?: string;
+  hitDice?: string;
+  abilities?: AbilityScores;
+  skills?: string;
+  resistances?: string;
+  immunities?: string;
+  vulnerabilities?: string;
+  senses?: string;
+  saves?: string;
+  languages?: string;
+  traits?: { name: string; detail: string }[];
+  actions?: { name: string; tag?: string; detail: string }[];
 }
 
 export interface GeneratedPayload {

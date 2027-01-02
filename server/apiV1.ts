@@ -317,6 +317,29 @@ function coerceGeneratorOptions(raw: Record<string, unknown>): GeneratorOptions 
   ) {
     opts.encounterDifficulty = raw.encounterDifficulty;
   }
+  if (
+    raw.encounterShape === 'auto' ||
+    raw.encounterShape === 'solo' ||
+    raw.encounterShape === 'boss_minions' ||
+    raw.encounterShape === 'squad' ||
+    raw.encounterShape === 'horde' ||
+    raw.encounterShape === 'skirmish'
+  ) {
+    opts.encounterShape = raw.encounterShape;
+  }
+  if (
+    raw.encounterCreatureType === 'Any' ||
+    raw.encounterCreatureType === 'Trooper / Garrison' ||
+    raw.encounterCreatureType === 'Scum / Syndicate' ||
+    raw.encounterCreatureType === 'Humanoid' ||
+    raw.encounterCreatureType === 'Droid' ||
+    raw.encounterCreatureType === 'Beast' ||
+    raw.encounterCreatureType === 'Vehicle / Construct' ||
+    raw.encounterCreatureType === 'Force User' ||
+    raw.encounterCreatureType === 'Swarm'
+  ) {
+    opts.encounterCreatureType = raw.encounterCreatureType;
+  }
   if (raw.powerTradition === 'any' || raw.powerTradition === 'Force' || raw.powerTradition === 'Tech') {
     opts.powerTradition = raw.powerTradition;
   }

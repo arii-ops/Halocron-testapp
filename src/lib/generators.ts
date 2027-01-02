@@ -46,6 +46,9 @@ import {
   ALL_WH_ENHANCED_GEAR,
   ALL_WH_SUBSTANCES,
   creatureMatchesEnv,
+  isGenuineForceUser,
+  isScumOrSyndicate,
+  isTrooperOrGarrison,
 } from './sw5e/fullPools';
 import { SHIELD_PROFILES, SHIP_DEPLOYMENTS, SHIP_NOUNS, SHIP_PREFIXES, SHIP_QUIRKS } from './sw5e/starshipsData';
 import { ARMOR_MATERIALS, ENHANCED_RARITIES, type EnhancedRarity } from './sw5e/wretchedData';
@@ -147,6 +150,17 @@ export interface GeneratorOptions {
   partyLevel: number;
   encounterMode: 'combat' | 'space' | 'travel';
   encounterDifficulty: 'easy' | 'medium' | 'hard' | 'deadly';
+  encounterShape: 'auto' | 'solo' | 'boss_minions' | 'squad' | 'horde' | 'skirmish';
+  encounterCreatureType:
+    | 'Any'
+    | 'Trooper / Garrison'
+    | 'Scum / Syndicate'
+    | 'Humanoid'
+    | 'Droid'
+    | 'Beast'
+    | 'Vehicle / Construct'
+    | 'Force User'
+    | 'Swarm';
   encounterEnv: string;
   spaceEnv: string;
   // Starship
@@ -200,6 +214,8 @@ export const DEFAULT_OPTIONS: GeneratorOptions = {
   partyLevel: 3,
   encounterMode: 'combat',
   encounterDifficulty: 'medium',
+  encounterShape: 'auto',
+  encounterCreatureType: 'Any',
   encounterEnv: 'Spaceport',
   spaceEnv: 'Any',
   shipFaction: 'Any',
@@ -954,13 +970,168 @@ const XP_THRESHOLDS: Record<number, [number, number, number, number]> = {
   20: [2800, 5700, 8500, 12700],
 };
 
-function encounterMultiplier(count: number): number {
-  if (count <= 1) return 1;
-  if (count === 2) return 1.5;
-  if (count <= 6) return 2;
-  if (count <= 10) return 2.5;
-  return 3;
+const MULTIPLIER_TIERS = [0.5, 1, 1.5, 2, 2.5, 3, 4] as const;
+
+function encounterMultiplier(count: number, partySize = 4): number {
+  let tier = 1;
+  if (count <= 1) tier = 1;
+  else if (count === 2) tier = 2;
+  else if (count <= 6) tier = 3;
+  else if (count <= 10) tier = 4;
+  else if (count <= 14) tier = 5;
+  else tier = 6;
+
+  // Standard 5e / SW5E DMG party-size adjustment
+  if (partySize <= 2) tier = Math.min(MULTIPLIER_TIERS.length - 1, tier + 1);
+  else if (partySize >= 6) tier = Math.max(0, tier - 1);
+
+  return MULTIPLIER_TIERS[tier];
 }
+
+function rateEncounter(adjustedXp: number, partySize: number, level: number): string {
+  const [easy, med, hard, deadly] = XP_THRESHOLDS[level].map((v) => v * partySize);
+  if (adjustedXp < easy * 0.75) return 'Trivial';
+  if (adjustedXp < med) return 'Easy';
+  if (adjustedXp < hard) return 'Medium';
+  if (adjustedXp < deadly) return 'Hard';
+  if (adjustedXp <= deadly * 1.35) return 'Deadly';
+  return 'Beyond Deadly';
+}
+
+type EncounterFamily = 'humanoid' | 'droid' | 'beast' | 'swarm' | 'construct' | 'exotic';
+
+function creatureFamily(c: (typeof ALL_CREATURES)[number]): EncounterFamily {
+  const ct = (c.creatureType || '').toLowerCase();
+  const name = (c.name || '').toLowerCase();
+  if (ct.includes('swarm') || c.role === 'Swarm') return 'swarm';
+  if (ct.includes('droid') || /\bdroid\b/.test(name)) return 'droid';
+  if (ct.includes('construct') || /\b(tank|walker|turret|speeder|mech|at-st|at-at|aat)\b/.test(name)) {
+    return 'construct';
+  }
+  if (ct.includes('beast')) return 'beast';
+  if (ct.includes('humanoid') || ct === 'human') return 'humanoid';
+  return 'exotic';
+}
+
+function matchesCreatureTypeFilter(
+  c: (typeof ALL_CREATURES)[number],
+  filter: GeneratorOptions['encounterCreatureType']
+): boolean {
+  if (filter === 'Any') return true;
+  const ct = (c.creatureType || '').toLowerCase();
+  const name = (c.name || '').toLowerCase();
+  switch (filter) {
+    case 'Trooper / Garrison':
+      return isTrooperOrGarrison(c);
+    case 'Scum / Syndicate':
+      return isScumOrSyndicate(c);
+    case 'Humanoid':
+      return ct.includes('humanoid') || ct === 'human';
+    case 'Droid':
+      return ct.includes('droid') || /\bdroid\b/.test(name);
+    case 'Beast':
+      return ct === 'beast' || (c.role === 'Beast' && !ct.includes('swarm'));
+    case 'Vehicle / Construct':
+      return (
+        ct.includes('construct') ||
+        /\b(tank|walker|turret|speeder|mech|at-st|at-at|at-rt|at-te|aat|probe|gunship|bomber|vulture|hailfire)\b/.test(name)
+      );
+    case 'Force User':
+      return isGenuineForceUser(c);
+    case 'Swarm':
+      return ct.includes('swarm') || c.role === 'Swarm';
+    default:
+      return true;
+  }
+}
+
+function cleanActionText(text: string): string {
+  return text
+    .replace(/\s+MONSTERS\s+\d+.*$/i, '')
+    .replace(/\s+AIWHA?.*$/i, '')
+    .replace(/\s+consider\.\.\.\s*unnatural\.?/i, '')
+    .replace(/\s+STR DEX CON INT WIS.*$/i, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function isUsefulAction(a: { name: string; detail: string }): boolean {
+  const n = a.name.toLowerCase();
+  if (/^(ac|speed|hp|str|dex|con|int|wis|cha)\b/.test(n)) return false;
+  if (/^STR DEX CON INT WIS/.test(a.detail.trim())) return false;
+  return a.detail.trim().length > 0;
+}
+
+function creatureFloorXp(level: number): number {
+  if (level <= 1) return 10;
+  if (level === 2) return 25;
+  if (level <= 4) return 50;
+  if (level <= 6) return 100;
+  if (level <= 9) return 200;
+  if (level <= 12) return 450;
+  if (level <= 16) return 700;
+  return 1100;
+}
+
+function toEncounterEnemy(tpl: (typeof ALL_CREATURES)[number], count: number): EncounterEnemy {
+  const dexMod = tpl.abilities ? Math.floor((tpl.abilities.dex - 10) / 2) : 0;
+  const cleanedActions = tpl.actions
+    .filter(isUsefulAction)
+    .map((a) => ({ ...a, detail: cleanActionText(a.detail) }));
+  // Deduplicate repeated OCR action entries by name + first 35 chars
+  const seenAct = new Set<string>();
+  const uniqueActions = cleanedActions.filter((a) => {
+    const key = `${a.name.toLowerCase()}:${a.detail.slice(0, 35).toLowerCase()}`;
+    if (seenAct.has(key)) return false;
+    seenAct.add(key);
+    return true;
+  });
+  const finalActions = (uniqueActions.length > 0 ? uniqueActions : tpl.actions).slice(0, 10);
+  const sig = finalActions[0];
+
+  return {
+    name: tpl.name,
+    count,
+    cr: tpl.cr,
+    xpEach: tpl.xp,
+    ac: tpl.ac,
+    hp: tpl.hp,
+    role: tpl.role,
+    signatureAction: sig ? `${sig.name}: ${sig.detail}` : 'Standard attack',
+    dexMod,
+    speed: tpl.speed,
+    size: tpl.size,
+    creatureType: tpl.creatureType,
+    armorNote: tpl.armorNote,
+    hitDice: tpl.hitDice,
+    abilities: tpl.abilities,
+    skills: tpl.skills,
+    resistances: tpl.resistances,
+    immunities: tpl.immunities,
+    vulnerabilities: tpl.vulnerabilities,
+    senses: tpl.senses,
+    saves: tpl.saves,
+    languages: tpl.languages,
+    traits: tpl.traits.slice(0, 8),
+    actions: finalActions,
+  };
+}
+
+const SHAPE_LABELS: Record<Exclude<GeneratorOptions['encounterShape'], 'auto'>, string> = {
+  solo: 'Solo Threat',
+  boss_minions: 'Boss & Minions',
+  squad: 'Tactical Squad',
+  horde: 'Swarm / Horde',
+  skirmish: 'Paired Skirmish',
+};
+
+const SHAPE_TITLE_SUFFIX: Record<Exclude<GeneratorOptions['encounterShape'], 'auto'>, string[]> = {
+  solo: ['Apex Threat', 'Lone Hunter', 'Single-Unit Confrontation'],
+  boss_minions: ['Commander & Escort', 'Alpha & Pack', 'Leader & Guard'],
+  squad: ['Patrol Squad', 'Strike Team', 'Kill-Squad'],
+  horde: ['Pack Rush', 'Outbreak Wave', 'Overwhelming Swarm'],
+  skirmish: ['Crossfire Skirmish', 'Ambush Pair', 'Perimeter Clash'],
+};
 
 export function generateEncounter(opts: GeneratorOptions): GeneratedPayload {
   if (opts.encounterMode === 'space') {
@@ -1067,62 +1238,286 @@ export function generateEncounter(opts: GeneratorOptions): GeneratedPayload {
 
   const level = Math.max(1, Math.min(20, opts.partyLevel));
   const partySize = Math.max(1, Math.min(8, opts.partySize));
-  const diffIdx = opts.encounterDifficulty === 'easy' ? 0 : opts.encounterDifficulty === 'medium' ? 1 : opts.encounterDifficulty === 'hard' ? 2 : 3;
+  const diffIdx =
+    opts.encounterDifficulty === 'easy'
+      ? 0
+      : opts.encounterDifficulty === 'medium'
+        ? 1
+        : opts.encounterDifficulty === 'hard'
+          ? 2
+          : 3;
   const budget = XP_THRESHOLDS[level][diffIdx] * partySize;
 
-  const envCandidates = ALL_CREATURES.filter((e) => creatureMatchesEnv(e, opts.encounterEnv));
-  const pool = envCandidates.length >= 3 ? envCandidates : ALL_CREATURES;
+  // Determine encounter shape
+  type ConcreteShape = Exclude<GeneratorOptions['encounterShape'], 'auto'>;
+  let shape: ConcreteShape;
+  if (opts.encounterShape !== 'auto') {
+    shape = opts.encounterShape;
+  } else {
+    const bag: ConcreteShape[] =
+      level <= 2 && (opts.encounterDifficulty === 'easy' || opts.encounterDifficulty === 'medium')
+        ? ['squad', 'squad', 'skirmish', 'skirmish', 'boss_minions', 'horde']
+        : opts.encounterDifficulty === 'deadly'
+          ? ['boss_minions', 'boss_minions', 'solo', 'squad', 'skirmish']
+          : ['boss_minions', 'squad', 'squad', 'skirmish', 'solo', 'horde'];
+    shape = pick(bag);
+  }
 
-  const maxSingleXp = budget * 0.9;
-  const viable = pool.filter((e) => e.xp <= Math.max(100, maxSingleXp));
-  const leaderPool = (viable.length > 0 ? viable : [pool[0]]).sort((a, b) => b.xp - a.xp);
+  // Build candidate pool honoring Creature Type -> Environment -> full fallback
+  const typeFiltered = ALL_CREATURES.filter((c) => matchesCreatureTypeFilter(c, opts.encounterCreatureType));
+  const envAndType = typeFiltered.filter((c) => creatureMatchesEnv(c, opts.encounterEnv));
+  const envOnly = ALL_CREATURES.filter((c) => creatureMatchesEnv(c, opts.encounterEnv));
 
-  const squadMap = new Map<string, EncounterEnemy>();
-  const addEnemy = (tpl: typeof ALL_CREATURES[number], qty: number) => {
-    const existing = squadMap.get(tpl.name);
-    if (existing) {
-      existing.count += qty;
+  let basePool = envAndType;
+  let filterNote = '';
+  if (opts.encounterCreatureType !== 'Any' && envAndType.length < 2) {
+    if (typeFiltered.length >= 1) {
+      basePool = typeFiltered;
+      filterNote = `Broadened ${opts.encounterCreatureType} pool beyond ${opts.encounterEnv}`;
     } else {
-      squadMap.set(tpl.name, {
-        name: tpl.name,
-        count: qty,
-        cr: tpl.cr,
-        xpEach: tpl.xp,
-        ac: tpl.ac,
-        hp: tpl.hp,
-        role: tpl.role,
-        signatureAction: tpl.actions[0] ? `${tpl.actions[0].name}: ${tpl.actions[0].detail}` : '',
-      });
+      basePool = envOnly.length >= 2 ? envOnly : ALL_CREATURES;
+      filterNote = `No ${opts.encounterCreatureType} matches found; used ${opts.encounterEnv} pool`;
+    }
+  } else if (basePool.length < 2) {
+    basePool = envOnly.length >= 2 ? envOnly : ALL_CREATURES;
+  }
+
+  // On interior/civilized environments, keep "Any" focused on plausible crews/troopers/scum/droids instead of stray stowaway beasts
+  if (
+    opts.encounterCreatureType === 'Any' &&
+    (opts.encounterEnv === 'Ship' ||
+      opts.encounterEnv === 'Base' ||
+      opts.encounterEnv === 'Cantina' ||
+      opts.encounterEnv === 'Spaceport')
+  ) {
+    const civilized = basePool.filter(
+      (c) =>
+        isTrooperOrGarrison(c) ||
+        isScumOrSyndicate(c) ||
+        c.creatureType.toLowerCase().includes('droid') ||
+        c.creatureType.toLowerCase().includes('construct') ||
+        isGenuineForceUser(c)
+    );
+    if (civilized.length >= 6) basePool = civilized;
+  }
+
+  // Apply sensible CR/XP floor for party level so high-level fights don't get CR 0 padding
+  const minFloor = creatureFloorXp(level);
+  const floored = basePool.filter((c) => c.xp >= minFloor);
+  const pool = floored.length >= 2 ? floored : basePool;
+
+  // Score helper: prefers adjusted XP right near target budget (slight under preferred over huge over)
+  const scoreAdj = (adj: number, target: number): number => {
+    const ratio = adj / Math.max(1, target);
+    const diff = Math.abs(ratio - 1);
+    const overPenalty = ratio > 1.08 ? (ratio - 1.08) * 1.6 : 0;
+    return diff + overPenalty;
+  };
+
+  interface Plan {
+    score: number;
+    entries: { tpl: (typeof ALL_CREATURES)[number]; count: number }[];
+  }
+
+  const pickBestPlan = (plans: Plan[]): Plan | null => {
+    if (plans.length === 0) return null;
+    plans.sort((a, b) => a.score - b.score);
+    const bestScore = plans[0].score;
+    const closeBand = plans.filter((p) => p.score <= bestScore + 0.14).slice(0, 6);
+    return pick(closeBand);
+  };
+
+  const compatibleWith = (anchor: (typeof ALL_CREATURES)[number]) => {
+    const fam = creatureFamily(anchor);
+    const sameFam = pool.filter((c) => c.name !== anchor.name && creatureFamily(c) === fam);
+    return sameFam.length >= 1 ? sameFam : pool.filter((c) => c.name !== anchor.name);
+  };
+
+  const buildSolo = (): Plan[] => {
+    const mult = encounterMultiplier(1, partySize);
+    return pool
+      .map((tpl) => {
+        const adj = tpl.xp * mult;
+        return { score: scoreAdj(adj, budget), entries: [{ tpl, count: 1 }] };
+      })
+      .sort((a, b) => a.score - b.score)
+      .slice(0, 12);
+  };
+
+  const buildHorde = (): Plan[] => {
+    const minN = partySize <= 2 ? 4 : partySize >= 6 ? 6 : 5;
+    const maxN = partySize <= 2 ? 6 : partySize >= 6 ? 10 : 8;
+    const plans: Plan[] = [];
+    for (const tpl of pool) {
+      if (tpl.xp <= 0) continue;
+      for (let n = minN; n <= maxN; n++) {
+        const adj = tpl.xp * n * encounterMultiplier(n, partySize);
+        if (adj >= budget * 0.55 && adj <= budget * 1.45) {
+          plans.push({ score: scoreAdj(adj, budget), entries: [{ tpl, count: n }] });
+        }
+      }
+    }
+    if (plans.length === 0) {
+      // Relax lower bound slightly so low-XP or very high-level pools still find a clean wave
+      for (const tpl of pool) {
+        if (tpl.xp <= 0) continue;
+        for (let n = 4; n <= 12; n++) {
+          const adj = tpl.xp * n * encounterMultiplier(n, partySize);
+          plans.push({ score: scoreAdj(adj, budget), entries: [{ tpl, count: n }] });
+        }
+      }
+    }
+    return plans.sort((a, b) => a.score - b.score).slice(0, 16);
+  };
+
+  const buildSquad = (): Plan[] => {
+    const minN = partySize <= 2 ? 2 : partySize >= 6 ? 4 : 3;
+    const maxN = partySize <= 2 ? 4 : partySize >= 6 ? 6 : 5;
+    const plans: Plan[] = [];
+
+    // Option A: Uniform squad (e.g., 4x Stormtroopers)
+    for (const tpl of pool) {
+      for (let n = minN; n <= maxN; n++) {
+        const adj = tpl.xp * n * encounterMultiplier(n, partySize);
+        if (adj >= budget * 0.65 && adj <= budget * 1.35) {
+          plans.push({ score: scoreAdj(adj, budget) + 0.03, entries: [{ tpl, count: n }] });
+        }
+      }
+    }
+
+    // Option B: 1 Sergeant / Specialist + (minN-1 .. maxN-1) matched troopers
+    const sorted = [...pool].sort((a, b) => b.xp - a.xp);
+    for (const leader of sorted) {
+      if (leader.xp * encounterMultiplier(3, partySize) > budget * 0.85) continue;
+      const mates = compatibleWith(leader).filter((m) => m.xp < leader.xp && m.xp >= leader.xp * 0.15);
+      for (const mate of mates.slice(0, 10)) {
+        for (let mCount = Math.max(2, minN - 1); mCount <= maxN - 1; mCount++) {
+          const total = 1 + mCount;
+          const adj = (leader.xp + mate.xp * mCount) * encounterMultiplier(total, partySize);
+          if (adj >= budget * 0.65 && adj <= budget * 1.3) {
+            plans.push({
+              score: scoreAdj(adj, budget),
+              entries: [
+                { tpl: leader, count: 1 },
+                { tpl: mate, count: mCount },
+              ],
+            });
+          }
+        }
+      }
+    }
+    return plans.sort((a, b) => a.score - b.score).slice(0, 18);
+  };
+
+  const buildBossMinions = (): Plan[] => {
+    const minM = partySize <= 2 ? 2 : 2;
+    const maxM = partySize <= 2 ? 3 : partySize >= 6 ? 5 : 4;
+    const plans: Plan[] = [];
+    const sorted = [...pool].sort((a, b) => b.xp - a.xp);
+
+    for (const boss of sorted) {
+      const approxRawShare = boss.xp * encounterMultiplier(3, partySize);
+      if (approxRawShare < budget * 0.35 || approxRawShare > budget * 0.92) continue;
+      const mates = compatibleWith(boss).filter((m) => m.xp <= boss.xp * 0.55 && m.xp >= boss.xp * 0.08);
+      const matePool = mates.length > 0 ? mates : pool.filter((m) => m.name !== boss.name && m.xp < boss.xp);
+      for (const minion of matePool.slice(0, 12)) {
+        for (let mCount = minM; mCount <= maxM; mCount++) {
+          const total = 1 + mCount;
+          const adj = (boss.xp + minion.xp * mCount) * encounterMultiplier(total, partySize);
+          if (adj >= budget * 0.7 && adj <= budget * 1.3) {
+            plans.push({
+              score: scoreAdj(adj, budget),
+              entries: [
+                { tpl: boss, count: 1 },
+                { tpl: minion, count: mCount },
+              ],
+            });
+          }
+        }
+      }
+    }
+    return plans.sort((a, b) => a.score - b.score).slice(0, 18);
+  };
+
+  const buildSkirmish = (): Plan[] => {
+    const plans: Plan[] = [];
+    for (const a of pool) {
+      const buddies = compatibleWith(a).filter(
+        (b) => b.xp >= a.xp * 0.4 && b.xp <= a.xp * 1.0 && b.name !== a.name
+      );
+      for (const b of buddies.slice(0, 8)) {
+        for (let ca = 1; ca <= 3; ca++) {
+          for (let cb = 1; cb <= 3; cb++) {
+            const total = ca + cb;
+            if (total < 2 || total > (partySize >= 6 ? 6 : 5)) continue;
+            const adj = (a.xp * ca + b.xp * cb) * encounterMultiplier(total, partySize);
+            if (adj >= budget * 0.7 && adj <= budget * 1.3) {
+              plans.push({
+                score: scoreAdj(adj, budget),
+                entries: [
+                  { tpl: a, count: ca },
+                  { tpl: b, count: cb },
+                ],
+              });
+            }
+          }
+        }
+      }
+    }
+    return plans.sort((a, b) => a.score - b.score).slice(0, 18);
+  };
+
+  let chosenShape: ConcreteShape = shape;
+  let plan: Plan | null = null;
+
+  const tryShape = (s: ConcreteShape): Plan | null => {
+    switch (s) {
+      case 'solo':
+        return pickBestPlan(buildSolo());
+      case 'boss_minions':
+        return pickBestPlan(buildBossMinions());
+      case 'squad':
+        return pickBestPlan(buildSquad());
+      case 'horde':
+        return pickBestPlan(buildHorde());
+      case 'skirmish':
+        return pickBestPlan(buildSkirmish());
     }
   };
 
-  const leader = pick(leaderPool.slice(0, Math.min(3, leaderPool.length)));
-  addEnemy(leader, 1);
-
-  const calcTotals = () => {
-    let raw = 0;
-    let count = 0;
-    squadMap.forEach((e) => {
-      raw += e.xpEach * e.count;
-      count += e.count;
-    });
-    return { raw, count, adjusted: Math.round(raw * encounterMultiplier(count)) };
-  };
-
-  const supportPool = viable.length > 1 ? viable : pool;
-  for (let i = 0; i < 6; i++) {
-    const totals = calcTotals();
-    if (totals.adjusted >= budget * 0.78 || totals.count >= 8) break;
-    const candidate = pick(supportPool);
-    const nextRaw = totals.raw + candidate.xp;
-    const nextAdj = nextRaw * encounterMultiplier(totals.count + 1);
-    if (nextAdj <= budget * 1.25 || totals.count < 2) {
-      addEnemy(candidate, 1);
+  plan = tryShape(shape);
+  if (!plan) {
+    // Sensible fallback cascade when a narrow type/CR pool can't fill the exact shape
+    const fallbacks: ConcreteShape[] = ['squad', 'skirmish', 'boss_minions', 'horde', 'solo'];
+    for (const fb of fallbacks) {
+      if (fb === shape) continue;
+      plan = tryShape(fb);
+      if (plan) {
+        chosenShape = fb;
+        break;
+      }
     }
   }
 
-  const enemies = Array.from(squadMap.values());
-  const { raw, count, adjusted } = calcTotals();
+  // Final safety net: single closest creature from pool
+  if (!plan) {
+    const closest = [...pool].sort(
+      (a, b) => Math.abs(a.xp - budget) - Math.abs(b.xp - budget)
+    )[0];
+    plan = { score: 0, entries: [{ tpl: closest, count: 1 }] };
+    chosenShape = 'solo';
+  }
+
+  const enemies: EncounterEnemy[] = plan.entries
+    .sort((a, b) => b.tpl.xp - a.tpl.xp)
+    .map((entry) => toEncounterEnemy(entry.tpl, entry.count));
+
+  const count = enemies.reduce((sum, e) => sum + e.count, 0);
+  const raw = enemies.reduce((sum, e) => sum + e.xpEach * e.count, 0);
+  const mult = encounterMultiplier(count, partySize);
+  const adjusted = Math.round(raw * mult);
+  const actualRating = rateEncounter(adjusted, partySize, level);
+
   const opener = pick(READ_ALOUD_OPENERS);
   const twist = pick(TERRAIN_TWISTS);
   const escalation = pick(ROUND_ESCALATIONS);
@@ -1130,10 +1525,11 @@ export function generateEncounter(opts: GeneratorOptions): GeneratedPayload {
   const parley = pick(PARLEY_OR_ESCAPE_OPTIONS);
   const loot = pick(QUICK_LOOT_DROPS);
   const diffLabel = opts.encounterDifficulty.charAt(0).toUpperCase() + opts.encounterDifficulty.slice(1);
+  const shapeLabel = SHAPE_LABELS[chosenShape];
 
-  const title = `${opts.encounterEnv} Ambush`;
-  const subtitle = `${diffLabel} Ground Encounter · ${partySize} PCs at Level ${level}`;
-  const summary = `${opener} (${count} hostiles, ${raw.toLocaleString()} raw XP / ${adjusted.toLocaleString()} adjusted vs ${budget.toLocaleString()} budget).`;
+  const title = `${opts.encounterEnv} ${pick(SHAPE_TITLE_SUFFIX[chosenShape])}`;
+  const subtitle = `${actualRating} ${shapeLabel} · ${partySize} PCs at Level ${level} (target ${diffLabel})`;
+  const summary = `${opener} (${count} hostile${count === 1 ? '' : 's'}, ${raw.toLocaleString()} raw XP × ${mult} = ${adjusted.toLocaleString()} adjusted vs ${budget.toLocaleString()} budget).`;
 
   const markdown = [
     `### ${title}`,
@@ -1141,8 +1537,11 @@ export function generateEncounter(opts: GeneratorOptions): GeneratedPayload {
     '',
     `> ${opener}`,
     '',
-    `- **XP Budget:** ${budget.toLocaleString()} | **Raw XP:** ${raw.toLocaleString()} | **Adjusted XP:** ${adjusted.toLocaleString()}`,
-    ...enemies.map((e) => `- **${e.count}x ${e.name}** (CR ${e.cr}, AC ${e.ac}, HP ${e.hp}) — ${e.signatureAction}`),
+    `- **Shape:** ${shapeLabel} | **Actual Rating:** ${actualRating} (target ${diffLabel})`,
+    `- **XP Budget:** ${budget.toLocaleString()} | **Raw XP:** ${raw.toLocaleString()} | **Multiplier:** ×${mult} | **Adjusted XP:** ${adjusted.toLocaleString()}`,
+    ...enemies.map(
+      (e) => `- **${e.count}x ${e.name}** (CR ${e.cr}, AC ${e.ac}, HP ${e.hp}, ${e.xpEach.toLocaleString()} XP each) — ${e.signatureAction}`
+    ),
     `- **Terrain Twist:** ${twist}`,
     `- **Escalation:** ${escalation}`,
     `- **Objective:** ${objective}`,
@@ -1150,20 +1549,24 @@ export function generateEncounter(opts: GeneratorOptions): GeneratedPayload {
     `- **Quick Loot Drop:** ${loot}`,
   ].join('\n');
 
+  const metaTags = [opts.encounterEnv, shapeLabel, `${count} hostile${count === 1 ? '' : 's'}`, `×${mult} mult`];
+  if (opts.encounterCreatureType !== 'Any') metaTags.push(opts.encounterCreatureType);
+
   return {
     title,
     subtitle,
     category: 'encounter',
     sourceBook: 'Scum & Villainy',
     summary,
-    meta: [opts.encounterEnv, `${count} hostiles`, `Budget ${budget.toLocaleString()} XP`],
+    meta: metaTags,
     stats: [
-      { label: 'Raw XP', value: raw.toLocaleString() },
-      { label: 'Adjusted XP', value: adjusted.toLocaleString() },
-      { label: 'Target Budget', value: budget.toLocaleString() },
-      { label: 'Combatants', value: String(count) },
+      { label: 'Rating', value: actualRating },
+      { label: 'Adjusted XP', value: `${adjusted.toLocaleString()} / ${budget.toLocaleString()}` },
+      { label: 'Raw XP', value: `${raw.toLocaleString()} (×${mult})` },
+      { label: 'Hostiles', value: String(count) },
     ],
     traitRows: [
+      { label: 'Encounter Shape', value: `${shapeLabel}${filterNote ? ` · ${filterNote}` : ''}` },
       { label: 'Round Escalation', value: escalation },
       { label: 'Parley / Escape', value: parley },
       { label: 'Quick Loot Drop', value: loot },

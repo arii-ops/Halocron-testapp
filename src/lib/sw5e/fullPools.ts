@@ -137,12 +137,19 @@ export const ALL_ARMOR: Sw5eArmorDetail[] = mergeByKey(
   (a) => a.name
 );
 
-// 5. Creatures (280 SnV + extra Scum & Villainy stat blocks = 333 unique)
+// 5. Creatures (280 SnV + extra Scum & Villainy stat blocks, deduplicated & cleaned of PDF artifacts)
+const BAD_CREATURE_NAMES = new Set([
+  'pdfpage57trooper',
+  'itointerrogunit',
+  'ig227hailfireclassdroid',
+  'fcondordragon',
+]);
+
 export const ALL_CREATURES: ScumStatBlock[] = mergeByKey(
   BOOK_SNV_CREATURES,
   SCUM_STAT_BLOCKS,
   (m) => m.name
-);
+).filter((c) => !BAD_CREATURE_NAMES.has(normKey(c.name)));
 
 // 6. Starships: Tiny–Huge + Gargantuan, 111+ mods, 60+ ship weapons, hyperdrives, reactors, ordnance, deployments
 export const ALL_SHIP_SIZES: FullShipSizeRule[] = [
@@ -227,23 +234,188 @@ export const ALL_DOWNTIME_ACTIVITIES: DowntimeActivity[] = mergeByKey(
   (d) => d.name
 );
 
-// Helper: Match UI encounter environment labels cleanly against both legacy and book SnV tags
-const ENV_ALIASES: Record<string, string[]> = {
-  Spaceport: ['Spaceport', 'Urban / Garrison', 'Space / Station'],
-  Underlevel: ['Underlevel', 'Urban / Garrison', 'Dark Side Ruins'],
-  Cantina: ['Cantina', 'Urban / Garrison'],
-  Wasteland: ['Wasteland', 'Desert', 'Outer Rim'],
-  Ship: ['Ship', 'Space / Station', 'Urban / Garrison'],
-  Base: ['Base', 'Urban / Garrison'],
-  Desert: ['Desert', 'Wasteland'],
-  Arctic: ['Arctic'],
-  'Forest / Jungle': ['Forest / Jungle'],
-  'Aquatic / Swamp': ['Aquatic / Swamp'],
-  'Dark Side Ruins': ['Dark Side Ruins'],
-  'Space / Station': ['Space / Station'],
-};
+// Helper: Lore-accurate creature-to-environment matching (fixes noisy PDF-extracted tags)
+function isTrooperOrGarrison(c: ScumStatBlock): boolean {
+  const n = c.name.toLowerCase();
+  if (c.role === 'Trooper') return true;
+  return /\b(trooper|officer|captain|sergeant|soldier|scout|sniper|isb|security|navy|pilot|grand admiral|combat engineer|field medic|explosives specialist|squad of troopers|riot|purge|death trooper|shore trooper|flame trooper|jetpack|heavy trooper|demolitions|mounted trooper|headhunter trooper)\b/.test(
+    n
+  );
+}
+
+function isScumOrSyndicate(c: ScumStatBlock): boolean {
+  const n = c.name.toLowerCase();
+  const ct = c.creatureType.toLowerCase();
+  return (
+    /\b(thug|smuggler|pirate|bounty|merc|assassin|spy|enforcer|gamorrean|trandoshan|aqualish|mistryl|gladiator|cantina brawl|mob|kolkpravis|jawa|tusken|berserker|bandit|gang|cartel|syndicate|raider|slicer|gunslinger|bodyguard)\b/.test(
+      n
+    ) ||
+    ct.includes('gamorrean') ||
+    ct.includes('trandoshan') ||
+    ct.includes('aqualish') ||
+    ct.includes('kaleesh')
+  );
+}
+
+function isShipboardDroid(c: ScumStatBlock): boolean {
+  const n = c.name.toLowerCase();
+  const ct = c.creatureType.toLowerCase();
+  if (!ct.includes('droid') && !n.includes('turret') && !n.includes('droid')) return false;
+  if (c.size === 'Huge' || c.size === 'Gargantuan') return false;
+  if (/\b(tank|walker|hailfire|spider droid|at-|aat|bomber|vulture|junk behemoth|hyena)\b/.test(n)) {
+    return false;
+  }
+  return true;
+}
+
+function isGenuineForceUser(c: ScumStatBlock): boolean {
+  const n = c.name.toLowerCase();
+  const ct = c.creatureType.toLowerCase();
+  if (ct.includes('droid') || ct.includes('construct') || ct.includes('swarm') || ct.includes('beast')) {
+    return false;
+  }
+  if (/\b(field medic|explosives specialist|combat engineer|uprising|riots)\b/.test(n)) return false;
+  return /\b(jedi|sith|inquisitor|acolyte|apprentice|padawan|dark aspirant|dark lord|dark side|force|nightsister|juggernaut|sage|seer|avatar of abeloth|manifestation of abeloth|purge trooper)\b/.test(
+    n
+  );
+}
+
+function isOutdoorVehicle(c: ScumStatBlock): boolean {
+  const n = c.name.toLowerCase();
+  return /\b(at-at|at-te|at-st|at-rt|aat|armored assault tank|occupier tank|hailfire|hyena|vulture|speeder bike|dsd1|dwarf spider)\b/.test(
+    n
+  );
+}
 
 export function creatureMatchesEnv(creature: ScumStatBlock, env: string): boolean {
-  const targets = ENV_ALIASES[env] ?? [env];
-  return creature.environments.some((ce) => targets.includes(ce));
+  const n = creature.name.toLowerCase();
+  const ct = creature.creatureType.toLowerCase();
+  const sz = creature.size;
+  const isHumanLike = ct.includes('humanoid') || ct === 'human';
+  const isBeast = ct === 'beast' || (ct.includes('swarm') && ct.includes('beast'));
+  const isHugePlus = sz === 'Huge' || sz === 'Gargantuan';
+
+  switch (env) {
+    case 'Ship': {
+      // Strictly shipboard-plausible combatants: crew, troopers, boarders, droids, turrets, small stowaways
+      if (isHugePlus) return false;
+      if (isOutdoorVehicle(creature)) return false;
+      if (/\b(mounted trooper|shore trooper|tusken|jawa|fambaa|ewok|bantha|dewback|gorax|wookiee|kolkpravis|sand|jungle|snow|swamp)\b/.test(n)) {
+        return false;
+      }
+      if (isShipboardDroid(creature)) return true;
+      if (isTrooperOrGarrison(creature) || isScumOrSyndicate(creature) || isGenuineForceUser(creature)) {
+        return true;
+      }
+      // Classic starship pests & boarding horrors only (no random wildlife)
+      return /\b(mynock|gizka|brain worm|energy spider|dianoga|rathtar|starweird|orbalisk|fexian skullborer|porg|monkey-lizard)\b/.test(
+        n
+      );
+    }
+
+    case 'Spaceport': {
+      if (/\b(at-at|at-te|krayt|sarlacc|rancor|sando|opee|exogorth|swamp slug|dragonsnake|avatar of abeloth|dark lord spirit)\b/.test(n)) {
+        return false;
+      }
+      if (isHugePlus && !/\b(mob|cantina brawl|riot|squad of troopers)\b/.test(n)) return false;
+      if (isTrooperOrGarrison(creature) || isScumOrSyndicate(creature) || isShipboardDroid(creature)) {
+        return true;
+      }
+      if (isHumanLike && !/\b(b'omarr|dark lord)\b/.test(n)) return true;
+      return /\b(mynock|sketto|gizka|monkey-lizard|scurrier|nuna|jakrab|porg|massiff|anooba|womp rat)\b/.test(n);
+    }
+
+    case 'Cantina': {
+      if (isHugePlus && !/\b(cantina brawl|mob)\b/.test(n)) return false;
+      if (isOutdoorVehicle(creature) || isBeast) {
+        return /\b(monkey-lizard|gizka|porg|massiff|nuna)\b/.test(n);
+      }
+      if (isScumOrSyndicate(creature)) return true;
+      if (/\b(trooper|security|officer|scout|spy|assassin|bounty|smuggler|thug|enforcer|protocol|3po|0-0-0|lom|astromech|gonk|b1|b2|ig-86|ig-88|hk-47|cantina brawl|mob|acolyte|apprentice|padawan)\b/.test(
+        n
+      )) {
+        return true;
+      }
+      return false;
+    }
+
+    case 'Base': {
+      // Garrison Base: military personnel, droids, turrets, occasional AT-ST/AT-RT/Occupier Tank/Speeder
+      if (isTrooperOrGarrison(creature) || isShipboardDroid(creature) || isGenuineForceUser(creature)) {
+        return true;
+      }
+      if (/\b(at-st|at-rt|occupier tank|74-z speeder|auto-turret|hidden turret|viper probe|destroyer droid|dsd1|hailfire|aat|armored assault tank)\b/.test(n)) {
+        return true;
+      }
+      return /\b(assassin|spy|bounty|gamorrean guard|sniper|saboteur|droid)\b/.test(n);
+    }
+
+    case 'Underlevel': {
+      if (isOutdoorVehicle(creature)) return false;
+      if (/\b(bantha|dewback|krayt|tauntaun|wampa|sarlacc|opee|sando|exogorth|fambaa|ronto|eopie|tusken|jawa|shore trooper)\b/.test(n)) {
+        return false;
+      }
+      if (isScumOrSyndicate(creature) || isShipboardDroid(creature)) return true;
+      if (isTrooperOrGarrison(creature) && !/\b(shore|mounted)\b/.test(n)) return true;
+      if (isGenuineForceUser(creature)) return true;
+      return /\b(dianoga|energy spider|mynock|hive rat|womp rat|rakghoul|gundark|sketto|gizka|swamp slug|flesh raider|porg|monkey-lizard)\b/.test(n);
+    }
+
+    case 'Desert': {
+      if (/\b(snow|arctic|tauntaun|wampa|swamp|aquatic|opee|sando|ghest|dragonsnake|dianoga|shore trooper|forest nexu|wookiee|ewok|aiwha)\b/.test(n)) {
+        return false;
+      }
+      return /\b(tusken|jawa|bantha|dewback|krayt|womp rat|anooba|massiff|sarlacc|ronto|eopie|condor dragon|scrange|sketto|rock wart|worrt|scurrier|clodhopper|jakrab|mynock|trooper|scout|speeder bike|at-st|at-rt|aat|b1|b2|probe|ig-|hk-|thug|pirate|smuggler|bounty|raider|merc|rancor|flesh raider|gutkurr|wraid|k'lor'slug|knobby|jundland)\b/.test(
+        n
+      );
+    }
+
+    case 'Arctic': {
+      if (/\b(desert|tusken|jawa|bantha|dewback|krayt|sarlacc|swamp|shore trooper|forest|jungle|acklay|rancor|nexu|fambaa|gungan|opee|sando|dragonsnake)\b/.test(n)) {
+        return false;
+      }
+      return /\b(snow|wampa|tauntaun|vulptex|cliff wampa|boar-wolf|aryx|narglatch|trooper|isb|officer|captain|sergeant|scout|heavy|death|probe|viper|at-at|at-st|at-te|speeder bike|destroyer|b1|b2|bx|tactical|assassin|inquisitor|hunter|bounty|sniper|combat engineer|field medic|hoth)\b/.test(
+        n
+      );
+    }
+
+    case 'Forest / Jungle': {
+      if (/\b(snow|arctic|tauntaun|krayt|sarlacc|tusken|jawa|dewback|bantha|opee|sando|navy|starweird)\b/.test(n)) {
+        return false;
+      }
+      return /\b(acklay|nexu|katarn|lylek|gundark|rancor|bogwing|vornskr|fambaa|kaadu|shaak|nerf|veermok|wyyyschokk|ysalamir|woodoo|whisper bird|twirrl|tusk cat|varactyl|fathier|hssiss|reek|shyrack|sketto|monkey-lizard|wookiee|ewok|trandoshan|kolkpravis|scout|trooper|at-rt|speeder bike|at-st|b1|b2|bx|probe|auto-turret|pirate|bounty|assassin|flesh raider|plant|shrub|tree|vines|awakened|bor gullet)\b/.test(
+        n
+      );
+    }
+
+    case 'Aquatic / Swamp': {
+      if (/\b(snow|arctic|tauntaun|tusken|jawa|dewback|bantha|krayt|sarlacc|at-at|at-te)\b/.test(n)) {
+        return false;
+      }
+      return /\b(dianoga|dragonsnake|ghest|swamp|bogwing|mucous|sando|opee|aiwha|fambaa|kaadu|bor gullet|gigant|worrt|sketto|pelko|k'lor'slug|zalaaca|stintaril|rock wart|shore trooper|scout|trooper|pirate|smuggler|bounty|trandoshan|gamorrean|b1|b2|probe|awakened|vines|plant|rancor)\b/.test(
+        n
+      );
+    }
+
+    case 'Dark Side Ruins': {
+      if (isGenuineForceUser(creature)) return true;
+      return /\b(hssiss|terentatek|tuk'ata|voxyn|maalraas|rakghoul|orbalisk|shyrack|starweird|sith|dark|inquisitor|purge|battle hydra|war wyrm|flesh raider|fyrnock|gundark|knobby|dianoga|undead|spirit|abeloth|b'omarr|probe|assassin|hk-47|ig-88|bt-1|magnaguard|bx)\b/.test(
+        n
+      ) || ct.includes('undead') || ct.includes('aberration');
+    }
+
+    case 'Wasteland': {
+      if (/\b(snow|arctic|tauntaun|opee|sando|aiwha|shore trooper|grand admiral)\b/.test(n)) {
+        return false;
+      }
+      return /\b(junk|tusken|jawa|raider|pirate|thug|bounty|merc|scav|trandoshan|gamorrean|kolkpravis|gundark|rancor|massiff|anooba|womp rat|scrange|gutkurr|wraid|sketto|mynock|shyrack|k'lor'slug|condor dragon|reek|acklay|flesh raider|rakghoul|b1|b2|bx|probe|auto-turret|trooper|scout|speeder bike|at-st|occupier)\b/.test(
+        n
+      );
+    }
+
+    default:
+      return creature.environments.includes(env);
+  }
 }
+
+export { isTrooperOrGarrison, isScumOrSyndicate, isGenuineForceUser, isOutdoorVehicle };
